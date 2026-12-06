@@ -77,37 +77,50 @@
         const normalizeClass = (typeof root.normalizeClass === 'function') ? root.normalizeClass : (v => String(v ?? ''));
         const safeGet = (typeof root.safeGet === 'function') ? root.safeGet : ((obj, path, dflt) => dflt);
         if (!RAW_DATA.length) return showAlert('请先上传数据');
-        const scope = root.document.getElementById('potSchoolSelect').value;
+        const scopeEl = root.document.getElementById('potSchoolSelect');
+        const topEl = root.document.getElementById('potTopSelect');
+        const resultsEl = root.document.getElementById('potential-results');
+        if (!scopeEl || !resultsEl) return;
+        const scope = scopeEl.value || 'ALL';
         const selectedClass = root.document.getElementById('potClassSelect')?.value || 'ALL';
-        const topRatio = parseFloat(root.document.getElementById('potTopSelect').value);
+        const parsedTopRatio = parseFloat(topEl?.value);
+        const topRatio = Number.isFinite(parsedTopRatio) && parsedTopRatio > 0 && parsedTopRatio <= 1 ? parsedTopRatio : 0.3;
 
         let candidates = [];
         const townshipRows = (typeof root.filterRowsToTownshipSchools === 'function')
             ? root.filterRowsToTownshipSchools(RAW_DATA || [])
             : (Array.isArray(RAW_DATA) ? RAW_DATA : []);
-        let scopeStudents = (scope === 'ALL') ? townshipRows : (SCHOOLS[scope]?.students || []);
+        const scopeSchoolRec = scope === 'ALL'
+            ? null
+            : (typeof root.getAppSchoolRecord === 'function' ? root.getAppSchoolRecord(scope) : SCHOOLS[scope]);
+        let scopeStudents = (scope === 'ALL') ? townshipRows : (scopeSchoolRec?.students || []);
         const normalizedSelectedClass = normalizeClass(selectedClass);
         if (normalizedSelectedClass && normalizedSelectedClass.toLowerCase() !== 'all') {
             scopeStudents = scopeStudents.filter(s => normalizeClass(s.class || '') === normalizedSelectedClass);
         }
 
         if (!scopeStudents.length) {
-            root.document.getElementById('potential-results').innerHTML = '<div class="info-bar">当前学校/班级范围没有可分析的学生成绩。</div>';
+            resultsEl.innerHTML = '<div class="info-bar">当前学校/班级范围没有可分析的学生成绩。</div>';
             POTENTIAL_STUDENTS_CACHE = [];
             return;
         }
 
-        // The raw cloud rows may omit pre-computed ranks.  Build an in-memory
-        // index for this view only so analysis remains available without changing
-        // scores, stored ranks, or any published evaluation formula.
-        const rankIndex = root.RankingDataService?.buildStudentRankIndex(RAW_DATA, SUBJECTS) || null;
+        // The raw cloud rows may omit pre-computed ranks. Build an in-memory
+        // index over the scoped student pool so analysis remains accurate without
+        // changing scores, stored ranks, or any published evaluation formula.
+        const rankIndex = root.RankingDataService?.buildStudentRankIndex(scopeStudents, SUBJECTS) || null;
         const rankScope = normalizedSelectedClass && normalizedSelectedClass.toLowerCase() !== 'all'
             ? 'class'
             : (scope === 'ALL' ? 'township' : 'school');
         const rankScopeLabel = rankScope === 'class' ? '班级' : (rankScope === 'school' ? '学校' : '全镇');
         const totalCount = scopeStudents.length;
         const topRankThreshold = Math.max(1, Math.ceil(totalCount * topRatio));
-        const rankGapThreshold = Math.max(5, Math.ceil(totalCount * 0.15));
+        const subjectValidCounts = {};
+        SUBJECTS.forEach(sub => {
+            subjectValidCounts[sub] = scopeStudents.filter(s => typeof s.scores?.[sub] === 'number' && Number.isFinite(s.scores[sub])).length || totalCount;
+        });
+        const pctGapThreshold = 0.15;
+        const rankGapThreshold = Math.max(5, Math.ceil(totalCount * pctGapThreshold));
         const readRank = (student, subject) => {
             const stored = Number(safeGet(student, `ranks.${subject}.${rankScope}`, 0));
             if (Number.isFinite(stored) && stored > 0) return stored;
@@ -115,13 +128,27 @@
             return Number.isFinite(computed) && computed > 0 ? computed : 0;
         };
 
-        scopeStudents.forEach(stu => {
+        // Determine cohort-level model consistently so sortVal scales are never mixed.
+        const topStudents = scopeStudents.filter(stu => {
             const tRank = readRank(stu, 'total');
-            if (!tRank || tRank > topRankThreshold) return;
+            return tRank > 0 && tRank <= topRankThreshold;
+        });
+        const advancedCoverage = topStudents.filter(stu => stu.tScores && Number.isFinite(Number(stu.totalTScore)) && Number(stu.totalTScore) > 0).length;
+        const useAdvancedModel = topStudents.length > 0 && (advancedCoverage / topStudents.length) >= 0.8;
 
-            const useAdvancedMetrics = (stu.tScores && stu.totalTScore);
+        topStudents.forEach(stu => {
+            const tRank = readRank(stu, 'total');
+            const totalPct = tRank / Math.max(1, totalCount);
+            const validTValues = useAdvancedModel && stu.tScores
+                ? SUBJECTS.map(s => stu.tScores[s]).filter(v => typeof v === 'number' && Number.isFinite(v) && v > 0)
+                : [];
+            const selfAvgT = validTValues.length
+                ? validTValues.reduce((a, b) => a + b, 0) / validTValues.length
+                : 0;
 
             SUBJECTS.forEach(sub => {
+                const subScore = stu.scores?.[sub];
+                if (typeof subScore !== 'number' || !Number.isFinite(subScore)) return;
                 const subRank = readRank(stu, sub);
                 if (!subRank) return;
 
@@ -129,22 +156,22 @@
                 let gapVal = 0;
                 let gapLabel = '';
 
-                if (useAdvancedMetrics) {
-                    const subT = stu.tScores[sub];
-                    const validSubCount = Object.values(stu.tScores).filter(v => v > 0).length || 1;
-                    const selfAvgT = stu.totalTScore / validSubCount;
-
-                    if ((selfAvgT - subT) > 8) {
+                if (useAdvancedModel && selfAvgT > 0) {
+                    const subT = stu.tScores?.[sub];
+                    if (typeof subT === 'number' && Number.isFinite(subT) && subT > 0 && (selfAvgT - subT) > 8) {
                         isPotential = true;
-                        gapVal = (selfAvgT - subT).toFixed(1);
-                        gapLabel = `相对偏离 -${gapVal}`;
+                        gapVal = Number((selfAvgT - subT).toFixed(1));
+                        gapLabel = `相对偏离 -${gapVal.toFixed(1)}`;
                     }
                 } else {
-                    const gap = subRank - tRank;
-                    if (gap >= rankGapThreshold) {
+                    const subTotal = Math.max(1, subjectValidCounts[sub] || totalCount);
+                    const subPct = subRank / subTotal;
+                    const pctGap = subPct - totalPct;
+                    if (pctGap >= pctGapThreshold) {
+                        const rawGap = subRank - tRank;
                         isPotential = true;
-                        gapVal = gap;
-                        gapLabel = `名次落差 ${gap}`;
+                        gapVal = Number((pctGap * 100).toFixed(1));
+                        gapLabel = `百分位落差 +${gapVal.toFixed(1)}% (${rawGap >= 0 ? `+${rawGap}` : rawGap}名)`;
                     }
                 }
 
@@ -152,9 +179,9 @@
                     candidates.push({
                         school: stu.school, class: stu.class, name: stu.name,
                         totalScore: stu.total, totalRank: tRank, rankScope,
-                        subject: sub, subScore: stu.scores[sub], subRank: subRank,
-                        gap: gapLabel, // 显示文本
-                        sortVal: parseFloat(gapVal) // 用于排序
+                        subject: sub, subScore, subRank: subRank,
+                        gap: gapLabel,
+                        sortVal: gapVal
                     });
                 }
             });
@@ -164,9 +191,9 @@
         POTENTIAL_STUDENTS_CACHE = candidates;
 
         let html = `<div class="info-bar">
-                <strong>💡 分析模型升级：</strong>
-                系统已自动启用 <b>${candidates.length > 0 && candidates[0].gap.includes('相对偏离') ? '相对偏离模型' : '名次落差模型'}</b>。
-                <br>筛选范围：当前${rankScopeLabel}总分前 ${(topRatio * 100).toFixed(0)}%（前 ${topRankThreshold} 名）的学生；名次模型的学科落差阈值为 ${rankGapThreshold} 名。
+                <strong>💡 分析模型：</strong>
+                当前使用 <b>${useAdvancedModel ? '标准分相对偏离模型' : '学科百分位落差模型'}</b>。
+                <br>筛选范围：当前${rankScopeLabel}总分前 ${(topRatio * 100).toFixed(0)}%（前 ${topRankThreshold} 名）的学生；${useAdvancedModel ? '单科相对分低于个人均值 8 分以上判定为偏科' : `单科百分位落后总分百分位 ≥ ${(pctGapThreshold * 100).toFixed(0)}%（约 ${rankGapThreshold} 名）判定为偏科`}。
             </div>
             <div class="table-wrap"><table><thead><tr><th>学校</th><th>班级</th><th>姓名</th><th>总分${rankScopeLabel}排名</th><th>跛脚学科</th><th>学科分数</th><th>学科${rankScopeLabel}排名</th><th>偏科指数</th></tr></thead><tbody>`;
 
@@ -186,7 +213,7 @@
                     </tr>`;
             });
         }
-        root.document.getElementById('potential-results').innerHTML = html + `</tbody></table></div>`;
+        resultsEl.innerHTML = html + `</tbody></table></div>`;
     }
 
     function exportPotentialAnalysis() {

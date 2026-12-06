@@ -24,6 +24,8 @@
     const writeMpSnapshots = (value) => (root.MP_SNAPSHOTS = value && typeof value === 'object' ? value : {});
 
     function toFiniteNumber(value) {
+        if (value === null || value === undefined || typeof value === 'boolean') return null;
+        if (typeof value === 'string' && !value.trim()) return null;
         const number = Number(value);
         return Number.isFinite(number) ? number : null;
     }
@@ -154,7 +156,7 @@
         const user = getScopedUser();
         const canFilterByPolicy = !!(user && root.PermissionPolicy && typeof root.PermissionPolicy.canQueryStudent === 'function');
         const students = (school.students || []).filter((student) => {
-            if (config.className && student.class !== config.className) return false;
+            if (config.className && String(student.class || '').trim() !== config.className) return false;
             if (canFilterByPolicy && !root.PermissionPolicy.canQueryStudent(user, student)) return false;
             return true;
         });
@@ -166,20 +168,24 @@
                 const score = toFiniteNumber(student?.scores?.[subject]);
                 const excLine = toFiniteNumber(thresholds?.[subject]?.exc);
                 const passLine = toFiniteNumber(thresholds?.[subject]?.pass);
-                if (score === null || excLine === null || passLine === null) return;
+                if (score === null) return;
+                if (config.type === 'exc' && excLine === null) return;
+                if (config.type === 'pass' && passLine === null) return;
+                if (config.type === 'both' && excLine === null && passLine === null) return;
 
                 let category = null;
                 let targetScore = 0;
                 let diff = 0;
-                if (config.type !== 'pass' && score >= excLine - config.gap && score < excLine) {
-                    category = '拟优';
-                    targetScore = excLine;
-                    diff = excLine - score;
-                }
-                if (!category && config.type !== 'exc' && score >= passLine - config.gap && score < passLine) {
+                const belowPassLine = passLine !== null && score < passLine;
+                if (config.type !== 'exc' && passLine !== null && score >= passLine - config.gap && score < passLine) {
                     category = '拟合格';
                     targetScore = passLine;
                     diff = passLine - score;
+                }
+                if (!category && config.type !== 'pass' && excLine !== null && !belowPassLine && score >= excLine - config.gap && score < excLine) {
+                    category = '拟优';
+                    targetScore = excLine;
+                    diff = excLine - score;
                 }
                 if (!category) return;
 
@@ -289,7 +295,7 @@
                                     <th>辅导</th>
                                 </tr>
                             </thead>
-                            <tbody>${list.map((item) => renderTicketTableRow(item, config.gap, config.school)).join('')}</tbody>
+                            <tbody>${list.map((item) => renderTicketTableRow(item, config.gap, item.school || config.school)).join('')}</tbody>
                         </table>
                         <div class="ticket-footer">目标线参考: 优秀>=${excLine === null ? '-' : excLine.toFixed(1)} / 及格>=${passLine === null ? '-' : passLine.toFixed(1)}</div>
                     </div>
@@ -386,13 +392,18 @@
                     success: 0
                 };
             }
-            stats[groupKey].total += 1;
-            const currentStudent = schools[task.school]?.students?.find((student) => student.name === task.name);
+            const schoolRec = getSchoolRecord(task.school).school || schools[task.school];
+            const taskClass = String(task.class || '').trim();
+            const currentStudent = schoolRec?.students?.find((student) => (
+                String(student?.name || '').trim() === String(task.name || '').trim()
+                && (!taskClass || String(student?.class || '').trim() === taskClass)
+            )) || schoolRec?.students?.find((student) => String(student?.name || '').trim() === String(task.name || '').trim());
             const score = toFiniteNumber(currentStudent?.scores?.[task.subject]);
             const threshold = thresholds?.[task.subject] || {};
             const excLine = toFiniteNumber(threshold.exc);
             const passLine = toFiniteNumber(threshold.pass);
             if (score === null) return;
+            stats[groupKey].total += 1;
             if (task.category === '拟优' && excLine !== null && score >= excLine) stats[groupKey].success += 1;
             if (task.category === '拟合格' && passLine !== null && score >= passLine) stats[groupKey].success += 1;
         });

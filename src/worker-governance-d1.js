@@ -464,7 +464,7 @@ export async function handleEmailCodeSend(request, db, env, payload) {
       },
       body: JSON.stringify({
         to: email,
-        subject: '澄见成绩分析系统 · 验证码',
+        subject: 'Meridian 成绩分析系统 · 验证码',
         text: `您的验证码为 ${code}，10 分钟内有效，请勿泄露给他人。`
       })
     }, 10000);

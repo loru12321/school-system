@@ -1,7 +1,7 @@
 /*
  * 育苗 / 尖子生包保培养档案（top-student-mentoring）按需运行时模块
  *
- * 100% 立足本系统（澄见 school-system）分年级评价体系与原生标准分（T-Score）算法：
+ * 100% 立足本系统（Meridian school-system）分年级评价体系与原生标准分（T-Score）算法：
  * - 跨 150 分制（语数英）与 100 分制（物化政史地生）使用标准分 T 值（优先读 student.tScores，缺失时按级部均值/标准差现场计算），彻底杜绝按绝对分差误将 98/100 判为“薄弱学科”的失真。
  * - 自动适配 6 / 7 / 8 / 9 年级差异化目标与实考科目，不考地生绝不硬写地生会考。
  * - 独立高权重作用域样式压制全局 button !important，零内联 on* 事件，满足严格 CSP。
@@ -149,33 +149,40 @@
         return base;
     }
 
+    function toFiniteScore(value) {
+        if (value === null || value === undefined || typeof value === 'boolean') return null;
+        if (typeof value === 'string' && !value.trim()) return null;
+        const num = Number(value);
+        return Number.isFinite(num) ? num : null;
+    }
+
     function computeMajorTotal(student, majorSubjects) {
         const list = Array.isArray(majorSubjects) ? majorSubjects : [];
-        if (!list.length) return Number(student?.total || 0);
+        if (!list.length) return toFiniteScore(student?.total) ?? 0;
         let sum = 0;
         let hit = 0;
         list.forEach((s) => {
-            const v = Number(student?.scores?.[s]);
-            if (Number.isFinite(v)) {
+            const v = toFiniteScore(student?.scores?.[s]);
+            if (v !== null) {
                 sum += v;
                 hit += 1;
             }
         });
-        return hit ? Number(sum.toFixed(1)) : Number(student?.total || 0);
+        return hit ? Number(sum.toFixed(1)) : (toFiniteScore(student?.total) ?? 0);
     }
 
     function computeGradeSubjectStats(rows, subjects) {
         const stats = {};
         (subjects || []).forEach((subj) => {
             const vals = (rows || [])
-                .map((r) => Number(r?.scores?.[subj]))
-                .filter((v) => Number.isFinite(v));
+                .map((r) => toFiniteScore(r?.scores?.[subj]))
+                .filter((v) => v !== null);
             const n = vals.length;
             const avg = n ? vals.reduce((a, b) => a + b, 0) / n : 0;
             const variance = n ? vals.reduce((acc, v) => acc + Math.pow(v - avg, 2), 0) / n : 0;
             const std = Math.sqrt(variance) || 1;
             const max = n ? Math.max(...vals) : 100;
-            stats[subj] = { avg: Number(avg.toFixed(1)), std: Number(std.toFixed(2)), max };
+            stats[subj] = { avg: Number(avg.toFixed(1)), std: Number(std.toFixed(2)), rawAvg: avg, rawStd: std, max };
         });
         return stats;
     }
@@ -191,14 +198,15 @@
     function diagnoseStudentSubjects(student, subjects, gradeAverages, gradeProfile = GRADE_MENTORING_PROFILES['9'], gradeStats = null) {
         const majorSet = new Set(gradeProfile?.majorSubjects || []);
         const diffs = (subjects || []).map((subj) => {
-            const score = Number(student?.scores?.[subj]);
+            const score = toFiniteScore(student?.scores?.[subj]);
             const avg = Number(gradeStats?.[subj]?.avg ?? gradeAverages?.[subj] ?? 0);
-            const std = Number(gradeStats?.[subj]?.std || 12);
-            if (!Number.isFinite(score)) return null;
-            const nativeT = Number(student?.tScores?.[subj]);
-            const tScore = Number.isFinite(nativeT) && nativeT > 0
+            const calcAvg = Number(gradeStats?.[subj]?.rawAvg ?? avg);
+            const std = Number(gradeStats?.[subj]?.rawStd ?? gradeStats?.[subj]?.std ?? 12);
+            if (score === null) return null;
+            const nativeT = toFiniteScore(student?.tScores?.[subj]);
+            const tScore = nativeT !== null && nativeT > 0
                 ? Number(nativeT.toFixed(1))
-                : Number((50 + 10 * ((score - avg) / Math.max(1, std))).toFixed(1));
+                : Number((50 + 10 * ((score - calcAvg) / Math.max(1, std))).toFixed(1));
             const schoolSubjRank = Number(student?.ranks?.[subj]?.school || 0) || null;
             const townSubjRank = Number(student?.ranks?.[subj]?.township || 0) || null;
             return {
@@ -215,8 +223,11 @@
 
         // Sort by standardized T-Score (descending) so 98/100 Chemistry is NEVER falsely judged weaker than 129/150 Chinese!
         const sortedByT = diffs.slice().sort((a, b) => b.tScore - a.tScore);
-        const strengths = sortedByT.slice(0, 2);
-        const lowestList = sortedByT.slice().reverse().slice(0, 2);
+        const strengthCount = sortedByT.length >= 4 ? 2 : Math.min(1, sortedByT.length);
+        const strengths = sortedByT.slice(0, strengthCount);
+        const strengthSet = new Set(strengths.map((s) => s.subject));
+        const remainingForWeak = sortedByT.filter((d) => !strengthSet.has(d.subject));
+        const lowestList = (remainingForWeak.length ? remainingForWeak : sortedByT).slice().reverse().slice(0, Math.min(2, remainingForWeak.length || 1));
         const allTopTier = diffs.length > 0 && diffs.every((d) => d.tScore >= 60);
         const weakLabel = allTopTier ? '相对可挖潜学科' : '相对薄弱学科';
         const weaknesses = lowestList;
@@ -231,23 +242,33 @@
         return { diffs, strengths, weaknesses, weakLabel, allTopTier, advice };
     }
 
-    function sortPrevExamRows() {
+    function sortPrevExamRows(mySchool = '') {
         const prevRows = Array.isArray(root.PREV_DATA) ? root.PREV_DATA : [];
-        return prevRows.slice().sort((a, b) => (Number(b?.total) || 0) - (Number(a?.total) || 0));
+        const scoped = mySchool
+            ? prevRows.filter((r) => sameSchool(r?.school, mySchool))
+            : prevRows;
+        const pool = scoped.length ? scoped : prevRows;
+        return pool
+            .filter((r) => toFiniteScore(r?.total) !== null)
+            .slice()
+            .sort((a, b) => Number(b.total) - Number(a.total));
     }
 
     function collectStudentHistory(student, currentExamLabel, sortedPrev = null) {
         const history = [];
         const name = String(student?.name || '').trim();
         const cls = String(student?.class || '').trim();
-        const prevSorted = Array.isArray(sortedPrev) ? sortedPrev : sortPrevExamRows();
+        const school = String(student?.school || root.MY_SCHOOL || '').trim();
+        const prevSorted = Array.isArray(sortedPrev) ? sortedPrev : sortPrevExamRows(school);
         if (prevSorted.length) {
             const idx = prevSorted.findIndex((r) => String(r?.name || '').trim() === name && (!cls || String(r?.class || '').trim() === cls));
             if (idx >= 0) {
+                const prevScore = Number(prevSorted[idx].total);
+                const compRank = 1 + prevSorted.filter((r) => Number(r.total) > prevScore + 0.0001).length;
                 history.push({
                     exam: '上次考试',
-                    total: Number(Number(prevSorted[idx].total || 0).toFixed(1)),
-                    rank: idx + 1
+                    total: Number(prevScore.toFixed(1)),
+                    rank: compRank
                 });
             }
         }
@@ -281,27 +302,32 @@
         const examLabel = String(options.examLabel || root.CONFIG?.name || root.CURRENT_EXAM_ID || '本次考试').trim();
 
         const sorted = pool
-            .filter((r) => Number.isFinite(Number(r?.total)))
+            .filter((r) => toFiniteScore(r?.total) !== null)
             .slice()
             .sort((a, b) => Number(b.total) - Number(a.total));
-        const townSorted = (allRows || [])
-            .filter((r) => Number.isFinite(Number(r?.total)))
+        const townPool = (typeof root.filterRowsToTownshipSchools === 'function')
+            ? root.filterRowsToTownshipSchools(allRows || [])
+            : (allRows || []);
+        const townSorted = townPool
+            .filter((r) => toFiniteScore(r?.total) !== null)
             .slice()
             .sort((a, b) => Number(b.total) - Number(a.total));
-        const distinctSchools = new Set((allRows || []).map((r) => String(r?.school || '').trim()).filter(Boolean));
+        const distinctSchools = new Set(townPool.map((r) => String(r?.school || '').trim()).filter(Boolean));
         const hasTownship = distinctSchools.size > 1;
-        const getTownRank = (score) => 1 + townSorted.filter((r) => Number(r.total) > Number(score)).length;
+        const getGradeRank = (rawScore) => 1 + sorted.filter((r) => Number(r.total) > Number(rawScore) + 0.0001).length;
+        const getTownRank = (rawScore) => 1 + townSorted.filter((r) => Number(r.total) > Number(rawScore) + 0.0001).length;
 
         const majorSortedPool = pool.map((s) => computeMajorTotal(s, presentMajorSubjects)).sort((a, b) => b - a);
-        const getMajorGradeRank = (mTotal) => 1 + majorSortedPool.filter((v) => v > mTotal).length;
-        const prevSorted = sortPrevExamRows();
+        const getMajorGradeRank = (mTotal) => 1 + majorSortedPool.filter((v) => v > mTotal + 0.0001).length;
+        const prevSorted = sortPrevExamRows(mySchool);
 
-        const list = sorted.slice(0, topN).map((student, idx) => {
-            const gradeRank = idx + 1;
-            const total = Number(Number(student.total).toFixed(1));
+        const list = sorted.slice(0, topN).map((student) => {
+            const rawTotal = Number(student.total);
+            const gradeRank = getGradeRank(rawTotal);
+            const total = Number(rawTotal.toFixed(1));
             const majorTotal = computeMajorTotal(student, presentMajorSubjects);
             const majorRank = getMajorGradeRank(majorTotal);
-            const townRank = hasTownship ? getTownRank(total) : null;
+            const townRank = hasTownship ? getTownRank(rawTotal) : null;
             const isSprint = gradeProfile.grade === '9'
                 ? (total >= 490 || gradeRank <= Math.ceil(topN / 3))
                 : (gradeRank <= Math.ceil(topN / 3));

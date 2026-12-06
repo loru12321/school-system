@@ -390,7 +390,7 @@
             if (sub) byT.get(t).subjects.add(sub);
             if (cls) byT.get(t).classes.add(cls);
         });
-        const rows = [['姓名（必填）','登录邮箱（新教师必填）','办公室','班主任班级（不当班主任留空）','任课班级（顿号分隔）','学科（澄见扩展）']];
+        const rows = [['姓名（必填）','登录邮箱（新教师必填）','办公室','班主任班级（不当班主任留空）','任课班级（顿号分隔）','学科（Meridian 扩展）']];
         Array.from(byT.values()).sort((a, b) => a.teacher.localeCompare(b.teacher, 'zh-CN')).forEach((e) => {
             const st = Array.from(e.subjects).join('、');
             rows.push([e.teacher, '', st ? `${st}组` : '', '', Array.from(e.classes).sort().join('、'), st]);

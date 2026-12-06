@@ -173,7 +173,9 @@ const budgets = {
   publicRuntimeLoaderJs: 59_000,
   publicCountyAnalysisJs: 125_000,
   publicProgressAnalysisJs: 95_000,
-  publicTeacherAnalysisCoreJs: 85_000,
+  // 2026-12-06: 85_000 -> 86_000 for absent-score guard in teacherToNumber,
+  // historyLimit cache-poisoning fix, stabilityRate clamp, and fairRank tie handling.
+  publicTeacherAnalysisCoreJs: 86_000,
   // 2026-07-08: 65_000 -> 65_200 for P1-S3 XSS escaping (6 tmEscapeHtml wraps on
   // attacker-influenceable student name/school/class before innerHTML). File was
   // already 13 bytes under the old ceiling; the security fix is at minimum size

@@ -1,63 +1,65 @@
 /* 表格视觉优化 - 替代突兀的红框 */
 
-/* 综合评价表格 - 柔和的蓝色渐变边框 */
+/* 综合评价表格 - Meridian 精致发丝线容器 */
 .comparison-table,
 .summary-table,
 .analysis-table {
     border: none !important;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04),
-                0 0 0 1px rgba(59, 130, 246, 0.08);
+    box-shadow: 0 1px 3px rgba(17, 28, 26, 0.04),
+                0 0 0 1px rgba(17, 28, 26, 0.08);
 }
 
-/* 表头优化 - 深色背景 + 渐变 */
+/* 表头优化 - Mac 浅冷灰清晰表头（高对比、低视觉疲劳） */
 .comparison-table th,
 .summary-table th,
 .analysis-table th {
-    background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%) !important;
-    color: #ffffff !important;
-    font-weight: 600;
-    padding: 14px 16px !important;
-    font-size: 13px;
-    border-bottom: 2px solid #3b82f6;
+    background: #eef2f0 !important;
+    color: #111c1a !important;
+    font-weight: 650;
+    padding: 11px 14px !important;
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid #cfd8d4;
 }
 
-/* 表格行 - 柔和的斑马纹 */
+/* 表格行 - 极轻斑马纹 */
 .comparison-table tbody tr:nth-child(even),
 .summary-table tbody tr:nth-child(even),
 .analysis-table tbody tr:nth-child(even) {
-    background: #f8fafc;
+    background: #f9fbfa;
 }
 
 .comparison-table tbody tr:hover,
 .summary-table tbody tr:hover,
 .analysis-table tbody tr:hover {
-    background: #eff6ff !important;
-    transition: background 0.2s ease;
+    background: #f0f9f7 !important;
+    transition: background-color 0.16s ease;
 }
 
 /* 单元格优化 */
 .comparison-table td,
 .summary-table td,
 .analysis-table td {
-    padding: 12px 16px !important;
-    color: #334155;
-    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 14px !important;
+    color: #2c3a37;
+    border-bottom: 1px solid #eaefed;
     font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
 
-/* 本校高亮 - 柔和的青色背景 */
+/* 本校高亮 - Meridian Alpine Teal 浅青标识 */
 .comparison-table tbody tr.highlight-my-school,
 .summary-table tbody tr.highlight-my-school {
-    background: linear-gradient(90deg, #ecfdf5 0%, #d1fae5 100%) !important;
-    border-left: 3px solid #10b981;
+    background: #e8f5f3 !important;
+    border-left: 3px solid #0f766e;
 }
 
 .comparison-table tbody tr.highlight-my-school td:first-child,
 .summary-table tbody tr.highlight-my-school td:first-child {
     font-weight: 700;
-    color: #065f46;
+    color: #115e59;
 }
 
 /* 数值单元格 - 对齐优化 */

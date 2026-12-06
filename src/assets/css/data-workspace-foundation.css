@@ -1,24 +1,24 @@
 /*
- * Editorial data workspace
+ * Meridian Editorial Data Workspace (Mac-first Alpine Teal × Nordic Slate)
  *
- * One final visual owner for the school data application: paper-like neutral
- * surfaces, ink typography and a restrained lilac accent. Calculation views,
- * semantic status colours and data structures remain unchanged.
+ * Unified visual owner for the school analytics workbench: mineral-paper
+ * neutral surfaces, crisp macOS ink typography, and Alpine Teal brand accent.
+ * Calculation views, semantic status colours and data structures remain unchanged.
  */
 
 :root {
-    --dw-canvas: #f6f4f2;
-    --dw-surface: #fffefd;
-    --dw-surface-muted: #f2eff3;
-    --dw-ink: #272229;
-    --dw-muted: #756d78;
-    --dw-line: #e8e2e9;
-    --dw-line-strong: #d8d0db;
-    --dw-accent: #9f66c6;
-    --dw-accent-strong: #754094;
-    --dw-accent-soft: #f4ecf9;
-    --dw-accent-quiet: #eadcf3;
-    --dw-success: #0f8a5f;
+    --dw-canvas: #f4f6f5;
+    --dw-surface: #ffffff;
+    --dw-surface-muted: #eef2f0;
+    --dw-ink: #111c1a;
+    --dw-muted: #5b6b67;
+    --dw-line: #dfe5e2;
+    --dw-line-strong: #cfd8d4;
+    --dw-accent: #0f766e;
+    --dw-accent-strong: #115e59;
+    --dw-accent-soft: #e8f5f3;
+    --dw-accent-quiet: #cceae5;
+    --dw-success: #059669;
     --dw-success-soft: #ecfdf5;
 }
 
@@ -206,7 +206,7 @@ html body:not(.dark-mode) #main-header #global-search-container {
 html body:not(.dark-mode) #main-header #global-search-container:focus-within {
     border-color: var(--dw-accent) !important;
     background: var(--dw-surface) !important;
-    box-shadow: 0 0 0 3px rgba(159, 102, 198, 0.12) !important;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14) !important;
 }
 
 /* The header used to reserve a fixed narrow action column, then allowed its

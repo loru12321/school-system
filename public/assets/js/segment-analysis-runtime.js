@@ -73,7 +73,7 @@
             subSel.innerHTML = `<option value="total">总分</option>${subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}`;
             SEG_SELECT_OPTIONS_CACHE.subjectSignature = subjectSignature;
         }
-        if (oldSub) subSel.value = oldSub;
+        if (oldSub && Array.from(subSel.options || []).some(option => option.value === oldSub)) subSel.value = oldSub;
         schSel.onchange = updateSegmentClassSelect;
         updateSegmentClassSelect();
     }
@@ -110,24 +110,33 @@
                 });
         }
 
-        const school = root.document.getElementById('segSchoolSelect').value;
+        const schEl = root.document.getElementById('segSchoolSelect');
+        const subEl = root.document.getElementById('segSubjectSelect');
+        const stepEl = root.document.getElementById('segStep');
+        if (!schEl || !subEl) return;
+        const school = schEl.value;
         const selectedClass = root.document.getElementById('segClassSelect')?.value || 'ALL';
-        const subject = root.document.getElementById('segSubjectSelect').value;
-        const step = parseInt(root.document.getElementById('segStep').value) || 10;
+        const subject = subEl.value;
+        const rawStep = parseInt(stepEl?.value, 10);
+        const step = Number.isFinite(rawStep) && rawStep > 0 ? rawStep : 10;
 
         const schools = getSchools();
         const townshipRows = townshipRowsOf(getRawData());
-        let students = school === 'ALL' ? townshipRows : (schools[school] ? schools[school].students : []);
+        const schoolRec = school === 'ALL'
+            ? null
+            : (typeof root.getAppSchoolRecord === 'function' ? root.getAppSchoolRecord(school) : schools[school]);
+        let students = school === 'ALL' ? townshipRows : (schoolRec?.students || []);
         const normalizedSelectedClass = normClass(selectedClass);
-        if (normalizedSelectedClass && normalizedSelectedClass.toLowerCase() !== 'all') {
+        const isClassFiltered = !!(normalizedSelectedClass && normalizedSelectedClass.toLowerCase() !== 'all');
+        if (isClassFiltered) {
             students = students.filter(s => normClass(s.class || '') === normalizedSelectedClass);
         }
         const validStudents = students.filter(s => {
-            const v = subject === 'total' ? s.total : s.scores[subject];
-            return typeof v === 'number';
+            const v = subject === 'total' ? s.total : s.scores?.[subject];
+            return typeof v === 'number' && Number.isFinite(v);
         }).map(s => ({
             ...s, // 浅拷贝学生信息
-            _filterScore: subject === 'total' ? s.total : s.scores[subject]
+            _filterScore: subject === 'total' ? s.total : s.scores?.[subject]
         }));
 
         const scores = validStudents.map(s => s._filterScore); // 兼容旧逻辑的 scores 数组用于计算 max/total
@@ -135,7 +144,7 @@
         if (!scores.length) { showAlert('没有找到相关成绩数据', 'warning'); return; }
 
         const maxScore = Math.ceil(Math.max(...scores));
-        const topCeil = Math.ceil(maxScore / step) * step;
+        const topCeil = Math.max(step, Math.ceil(maxScore / step) * step);
 
         let html = `<thead><tr><th>分数段</th><th>人数</th><th>累计人数</th><th>比例</th><th>累计比例</th></tr></thead><tbody>`;
         let cumulative = 0, total = scores.length;
@@ -166,7 +175,9 @@
             });
         }
 
-        root.document.getElementById('tb-segment').innerHTML = html + `</tbody>`;
+        const tbSeg = root.document.getElementById('tb-segment');
+        if (tbSeg) tbSeg.innerHTML = html + `</tbody>`;
+        const scopeLabel = `${school === 'ALL' ? '全镇' : school}${isClassFiltered ? ` ${selectedClass}` : ''}`;
 
         const ctx = root.document.getElementById('segmentChart');
         if (ctx) {
@@ -207,20 +218,22 @@
                         const dataItem = rowsData[index];
 
                         if (dataItem && dataItem.count > 0) {
-                            const title = `${school === 'ALL' ? '全镇' : school} ${subject} 分数段详情 (${dataItem.label})`;
+                            const title = `${scopeLabel} ${subject} 分数段详情 (${dataItem.label})`;
                             if (root.DrillSystem && typeof root.DrillSystem.open === 'function') root.DrillSystem.open(title, dataItem.studentList);
                         } else {
                             if (root.UI && typeof root.UI.toast === 'function') root.UI.toast('该分数段暂无学生', 'info');
                         }
                     },
                     onHover: (event, chartElement) => {
-                        event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                        if (event?.native?.target?.style) {
+                            event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                        }
                     },
                     plugins: {
                         legend: { display: true },
                         title: {
                             display: true,
-                            text: `${school === 'ALL' ? '全镇' : school} ${subject} 成绩分布直方图 (💡点击柱子可查看名单)`,
+                            text: `${scopeLabel} ${subject} 成绩分布直方图 (点击柱子可查看名单)`,
                             font: { size: 16 }
                         },
                         tooltip: {

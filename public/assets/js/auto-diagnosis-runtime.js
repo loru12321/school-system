@@ -25,26 +25,31 @@
         const hasTeachers = root.TEACHER_MAP && Object.keys(root.TEACHER_MAP).length > 0;
         const hasSchool = !!root.MY_SCHOOL;
 
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
         let cloudStatus = { text: '未连接', badge: 'badge-err' };
         if (root.CloudApi || root.sbClient) {
-            try {
-                const { error } = await root.selectSystemDataRecords({
-                    select: 'key',
-                    limit: 1
-                });
-                cloudStatus = error ? { text: '连接成功但可能无权限', badge: 'badge-warn' } : { text: '连接正常', badge: 'badge-ok' };
-            } catch (e) {
-                cloudStatus = { text: '连接异常', badge: 'badge-err' };
+            if (typeof root.selectSystemDataRecords === 'function') {
+                try {
+                    const { error } = await root.selectSystemDataRecords({
+                        select: 'key',
+                        limit: 1
+                    });
+                    cloudStatus = error ? { text: '连接成功但可能无权限', badge: 'badge-warn' } : { text: '连接正常', badge: 'badge-ok' };
+                } catch (e) {
+                    cloudStatus = { text: '连接异常', badge: 'badge-err' };
+                }
+            } else {
+                cloudStatus = { text: '云端查询组件未就绪', badge: 'badge-warn' };
             }
         }
 
         const html = `
             <div style="text-align:left; font-size:13px; color:#475569; line-height:1.8;">
-                <div>学期：${termId || '未选择'} ${termId ? '<span class="status-badge badge-ok">通过</span>' : '<span class="status-badge badge-err">缺失</span>'}</div>
-                <div>本校：${hasSchool ? root.MY_SCHOOL : '未选择'} ${hasSchool ? '<span class="status-badge badge-ok">通过</span>' : '<span class="status-badge badge-err">缺失</span>'}</div>
+                <div>学期：${termId ? esc(termId) : '未选择'} ${termId ? '<span class="status-badge badge-ok">通过</span>' : '<span class="status-badge badge-err">缺失</span>'}</div>
+                <div>本校：${hasSchool ? esc(root.MY_SCHOOL) : '未选择'} ${hasSchool ? '<span class="status-badge badge-ok">通过</span>' : '<span class="status-badge badge-err">缺失</span>'}</div>
                 <div>成绩数据：${hasScores ? RAW_DATA.length + ' 条' : '未导入'} ${hasScores ? '<span class="status-badge badge-ok">通过</span>' : '<span class="status-badge badge-err">缺失</span>'}</div>
                 <div>任课表：${hasTeachers ? Object.keys(root.TEACHER_MAP).length + ' 条' : '未导入'} ${hasTeachers ? '<span class="status-badge badge-ok">通过</span>' : '<span class="status-badge badge-err">缺失</span>'}</div>
-                <div>云端权限：${cloudStatus.text} <span class="status-badge ${cloudStatus.badge}">诊断</span></div>
+                <div>云端权限：${esc(cloudStatus.text)} <span class="status-badge ${cloudStatus.badge}">诊断</span></div>
             </div>
         `;
 
@@ -57,7 +62,7 @@
                 html,
                 width: 620,
                 confirmButtonText: '知道了',
-                confirmButtonColor: '#4f46e5'
+                confirmButtonColor: '#0f766e'
             });
         }
     }

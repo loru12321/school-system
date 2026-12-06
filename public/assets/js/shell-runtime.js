@@ -44,7 +44,7 @@
         },
         town: {
             title: '联考分析',
-            color: '#b45309',
+            color: '#0f766e',
             icon: 'ti-trophy',
             eyebrow: '联考评价',
             summary: '从整体表现、关键位次和重点群体判断学校当前站位。',
@@ -69,7 +69,7 @@
         },
         class: {
             title: '教学管理',
-            color: '#dc2626',
+            color: '#115e59',
             icon: 'ti-school',
             eyebrow: '教学改进',
             summary: '查看教师表现、明细差异与协作建议，形成可执行的改进安排。',
@@ -103,7 +103,7 @@
         },
         tools: {
             title: '考务工具',
-            color: '#7c3aed',
+            color: '#475569',
             icon: 'ti-briefcase',
             eyebrow: '考务执行',
             summary: '集中完成考场编排、分班、排课和学生协作安排。',
@@ -130,7 +130,7 @@
 
         const core = {
             title: '本次必看',
-            color: '#4f46e5',
+            color: '#0f766e',
             icon: 'ti-star',
             eyebrow: '本次必看',
             summary: '考试后每次都要走的 6 个模块，按汇报顺序排列。其余模块仍在原分类中。',

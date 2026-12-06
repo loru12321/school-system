@@ -87,9 +87,13 @@ function buildCss(icons, codepoints) {
 function findPython() {
   const candidates = [
     process.env.PYTHON,
-    'C:\\Users\\loru\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe',
+    'python3',
+    '/opt/homebrew/bin/python3',
+    '/usr/local/bin/python3',
+    '/usr/bin/python3',
     'python',
-    'py'
+    'py',
+    'C:\\Users\\loru\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe'
   ].filter(Boolean);
   return candidates.find((candidate) => {
     const result = spawnSync(candidate, ['-c', 'import fontTools.subset'], { stdio: 'ignore' });

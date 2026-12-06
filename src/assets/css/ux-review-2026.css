@@ -3,12 +3,12 @@
  */
 
 :root {
-    --ux-ink: #243044;
-    --ux-muted: #68758a;
-    --ux-line: #e6eaf0;
+    --ux-ink: #111c1a;
+    --ux-muted: #5b6b67;
+    --ux-line: #dfe5e2;
     --ux-surface: #ffffff;
-    --ux-cyan: #0891b2;
-    --ux-violet: #7c3aed;
+    --ux-cyan: #0f766e;
+    --ux-violet: #115e59;
 }
 
 /* ① The context sentence repeats the page title and pushes the useful work
@@ -32,17 +32,15 @@
 }
 
 #app-sidebar .sidebar-menu-item {
-    min-height: 72px !important;
+    min-height: 60px !important;
     margin: 0 !important;
-    padding: 12px 14px !important;
+    padding: 10px 12px !important;
     align-items: center !important;
-    border: 1px solid color-mix(in srgb, var(--nav-accent, #64748b) 15%, #e5e7eb) !important;
-    border-left: 4px solid var(--nav-accent, #64748b) !important;
-    border-radius: 16px !important;
-    background: linear-gradient(110deg,
-        color-mix(in srgb, var(--nav-accent, #64748b) 10%, #ffffff),
-        #ffffff 72%) !important;
-    box-shadow: 0 5px 14px rgba(31, 41, 55, 0.045) !important;
+    border: 1px solid transparent !important;
+    border-left: 3px solid transparent !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
     transform: none !important;
 }
 
@@ -51,88 +49,71 @@
 }
 
 #app-sidebar .sidebar-menu-item__main::before {
-    content: "" !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    display: block !important;
-    flex: none !important;
-    width: 4px !important;
-    height: 30px !important;
-    border-radius: 999px !important;
-    background: var(--nav-accent, #64748b) !important;
-    opacity: 0.9 !important;
+    content: none !important;
+    display: none !important;
 }
 
-#app-sidebar .sidebar-menu-item:hover,
+#app-sidebar .sidebar-menu-item:hover {
+    border-color: #dfe5e2 !important;
+    background: #f4f7f6 !important;
+    box-shadow: none !important;
+}
+
 #app-sidebar .sidebar-menu-item.active {
-    border-color: color-mix(in srgb, var(--nav-accent, #64748b) 36%, #dbe2ea) !important;
-    border-left-color: var(--nav-accent, #64748b) !important;
-    background: linear-gradient(110deg,
-        color-mix(in srgb, var(--nav-accent, #64748b) 18%, #ffffff),
-        color-mix(in srgb, var(--nav-accent, #64748b) 5%, #ffffff) 72%) !important;
-    box-shadow: 0 10px 22px color-mix(in srgb, var(--nav-accent, #64748b) 13%, transparent) !important;
+    border-color: #b5dfd8 !important;
+    border-left-color: #0f766e !important;
+    background: #e8f5f3 !important;
+    box-shadow: none !important;
 }
 
 #app-sidebar .sidebar-menu-item__icon {
-    width: 38px !important;
-    height: 38px !important;
-    border-radius: 12px !important;
-    background: color-mix(in srgb, var(--nav-accent, #64748b) 13%, #ffffff) !important;
-    color: var(--nav-accent, #64748b) !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    background: #eef2f0 !important;
+    color: #475552 !important;
+}
+
+#app-sidebar .sidebar-menu-item.active .sidebar-menu-item__icon {
+    background: #cceae5 !important;
+    color: #0f766e !important;
 }
 
 #app-sidebar .sidebar-menu-item__title {
-    color: var(--nav-accent, var(--ux-ink)) !important;
-    font-size: 15px !important;
-    font-weight: 760 !important;
-    letter-spacing: 0.01em !important;
+    color: var(--ux-ink) !important;
+    font-size: 13.5px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
     line-height: 1.25 !important;
 }
 
+#app-sidebar .sidebar-menu-item.active .sidebar-menu-item__title {
+    color: #0f766e !important;
+}
+
 #app-sidebar .sidebar-menu-item__meta {
-    color: color-mix(in srgb, var(--nav-accent, var(--ux-muted)) 72%, #64748b) !important;
+    color: var(--ux-muted) !important;
     font-size: 11px !important;
-    font-weight: 650 !important;
+    font-weight: 500 !important;
 }
 
 #app-sidebar .sidebar-menu-item__icon i {
-    color: var(--nav-accent, var(--ux-ink)) !important;
-    font-size: 19px !important;
+    color: inherit !important;
+    font-size: 18px !important;
 }
 
 #app-sidebar .sidebar-menu-item__count {
-    color: var(--nav-accent, #64748b) !important;
-    background: color-mix(in srgb, var(--nav-accent, #64748b) 10%, #ffffff) !important;
-    border-color: color-mix(in srgb, var(--nav-accent, #64748b) 24%, #e5e7eb) !important;
+    color: #475552 !important;
+    background: #eef2f0 !important;
+    border-color: #dfe5e2 !important;
 }
 
-/* ③ Values are readable as values, not as little input controls. Preserve
- * the click target while replacing boxes with a colored wavy underline. */
+/* ③ Keep static numeric cells crisp and clean with tabular-nums.
+ * Only actual interactive buttons/drill-links carry subtle underline affordance. */
 #app table.analysis-table-dense tbody td {
     background-image: none !important;
     border-radius: 0 !important;
-}
-
-#app table.analysis-table-dense tbody td:nth-child(n+3):not(.no-wave) {
-    text-decoration-line: underline !important;
-    text-decoration-style: wavy !important;
-    text-decoration-thickness: 1.5px !important;
-    text-decoration-color: color-mix(in srgb, var(--ux-cyan) 72%, transparent) !important;
-    text-underline-offset: 6px !important;
-}
-
-#app table.analysis-table-dense tbody td:nth-child(4n+3):not(.no-wave) {
-    text-decoration-color: color-mix(in srgb, #7c3aed 72%, transparent) !important;
-}
-
-#app table.analysis-table-dense tbody td:nth-child(4n+4):not(.no-wave) {
-    text-decoration-color: color-mix(in srgb, #f59e0b 76%, transparent) !important;
-}
-
-#app table.analysis-table-dense tbody td:nth-child(4n+5):not(.no-wave) {
-    text-decoration-color: color-mix(in srgb, #10b981 76%, transparent) !important;
+    font-variant-numeric: tabular-nums !important;
 }
 
 #app table.analysis-table-dense tbody td > button,
@@ -140,15 +121,16 @@
 #app table.analysis-table-dense tbody td > [role="button"] {
     min-width: 0 !important;
     min-height: 0 !important;
-    padding: 0 2px 4px !important;
+    padding: 0 2px 2px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: inherit !important;
+    color: #0f766e !important;
     font: inherit !important;
-    text-decoration: inherit !important;
-    text-underline-offset: inherit !important;
+    font-weight: 600 !important;
+    text-decoration: underline dotted rgba(15, 118, 110, 0.55) !important;
+    text-underline-offset: 4px !important;
 }
 
 #app table.analysis-table-dense tbody td > button::after,

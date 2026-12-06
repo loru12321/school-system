@@ -1738,7 +1738,7 @@ function renderValueAddedReport(isSwitching = false) {
         if (valueAdded >= 20) evaluation = '<span class="badge" style="background:#16a34a">显著增值</span>';
         else if (valueAdded >= 5) evaluation = '<span class="badge" style="background:#2563eb">稳步提升</span>';
         else if (valueAdded <= -20) evaluation = '<span class="badge" style="background:#dc2626">明显回落</span>';
-        else if (valueAdded < -5) evaluation = '<span class="badge" style="background:#f97316">需要关注</span>';
+        else if (valueAdded <= -5) evaluation = '<span class="badge" style="background:#f97316">需要关注</span>';
         return {
             name: group.name,
             count: group.count,
@@ -1753,14 +1753,18 @@ function renderValueAddedReport(isSwitching = false) {
     }).sort((a, b) => b.valueAdded - a.valueAdded);
 
     reportData.forEach((item, index) => {
-        item.rank = index + 1;
+        if (index > 0 && Math.abs(item.valueAdded - reportData[index - 1].valueAdded) < 0.0001) {
+            item.rank = reportData[index - 1].rank;
+        } else {
+            item.rank = index + 1;
+        }
     });
 
     if (tbody) {
         tbody.innerHTML = reportData.length
             ? reportData.map(item => `
                 <tr>
-                    <td style="font-weight:bold;">${item.name}</td>
+                    <td style="font-weight:bold;">${progressEscapeHtml(item.name)}</td>
                     <td>${item.count}</td>
                     <td style="color:#666;">${item.entryAvg.toFixed(1)}</td>
                     <td>${item.exitAvg.toFixed(1)}</td>

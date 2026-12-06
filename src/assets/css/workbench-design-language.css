@@ -1,28 +1,30 @@
 :root {
-    --workbench-canvas: #f5f7fa;
+    --workbench-canvas: #f4f6f5;
     --workbench-surface: #ffffff;
-    --workbench-surface-subtle: #f8fafc;
-    --workbench-ink: #172033;
-    --workbench-text: #344054;
-    --workbench-muted: #667085;
-    --workbench-border: #d8dee8;
-    --workbench-border-soft: #e7ebf1;
-    --workbench-command: #2251b5;
-    --workbench-command-hover: #193f91;
-    --workbench-command-soft: #edf3ff;
-    --workbench-positive: #08786d;
-    --workbench-positive-soft: #eaf7f4;
-    --workbench-warning: #9a5b09;
-    --workbench-warning-soft: #fff7e7;
-    --workbench-danger: #b42318;
-    --workbench-radius: 5px;
+    --workbench-surface-subtle: #eef2f0;
+    --workbench-ink: #111c1a;
+    --workbench-text: #2c3a37;
+    --workbench-muted: #5b6b67;
+    --workbench-border: #dfe5e2;
+    --workbench-border-soft: #eaefed;
+    --workbench-command: #0f766e;
+    --workbench-command-hover: #115e59;
+    --workbench-command-soft: #e8f5f3;
+    --workbench-positive: #059669;
+    --workbench-positive-soft: #ecfdf5;
+    --workbench-warning: #b45309;
+    --workbench-warning-soft: #fffbeb;
+    --workbench-danger: #dc2626;
+    --workbench-radius: 8px;
     --workbench-sidebar: 196px;
-    --workbench-toolbar: 54px;
+    --workbench-toolbar: 52px;
 }
 
 html body:not(.dark-mode) {
     background: var(--workbench-canvas) !important;
     color: var(--workbench-text) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Manrope", "PingFang SC", "Hiragino Sans GB", sans-serif !important;
+    -webkit-font-smoothing: antialiased;
     letter-spacing: 0 !important;
 }
 
@@ -75,7 +77,7 @@ html body:not(.dark-mode) #app-sidebar .sidebar-menu-item:hover {
 
 html body:not(.dark-mode) #app-sidebar .sidebar-menu-item.active,
 html body:not(.dark-mode) #app-sidebar .sidebar-menu-item[aria-current="page"] {
-    border-color: #b8c9ec !important;
+    border-color: #99d5cc !important;
     background: var(--workbench-command-soft) !important;
     color: var(--workbench-command) !important;
     box-shadow: inset 3px 0 0 var(--workbench-command) !important;
@@ -142,9 +144,9 @@ html body:not(.dark-mode) #main-header #global-search-container {
 }
 
 html body:not(.dark-mode) #main-header #global-search-container:focus-within {
-    border-color: #8fa9df !important;
+    border-color: #5eead4 !important;
     background: #ffffff !important;
-    box-shadow: 0 0 0 3px rgba(34, 81, 181, 0.1) !important;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14) !important;
 }
 
 html body:not(.dark-mode) #main-header :is(button, .btn, select),

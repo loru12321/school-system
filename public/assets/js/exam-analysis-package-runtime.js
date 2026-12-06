@@ -672,7 +672,7 @@
         // API，往包里塞图片需手写 drawing XML + rels + content-types 四处协同，
         // 出错概率高、收益有限；徽标图片用在网站上。
         const rows = [
-            [mySchool ? `${mySchool} · 澄见教学数据平台` : '澄见教学数据平台'],
+            [mySchool ? `${mySchool} · Meridian 教学数据平台` : 'Meridian 教学数据平台'],
             [title],
             [],
             ['报告范围', scopeText || '—'],
@@ -710,7 +710,7 @@
         const ws = window.XLSX.utils.aoa_to_sheet(rows);
         ws['!cols'] = [{ wch: 18 }, { wch: 72 }];
         ws['!rows'] = rows.map((_, index) => ({ hpt: index === 1 ? 34 : 20 }));
-        // 第 0 行是品牌行（学校 · 澄见），第 1 行才是报告标题。
+        // 第 0 行是品牌行（学校 · Meridian），第 1 行才是报告标题。
         const brandRef = window.XLSX.utils.encode_cell({ r: 0, c: 0 });
         if (ws[brandRef]) {
             mergeCellStyle(ws[brandRef], {

@@ -38,14 +38,21 @@
 
         if (!targetCount) return root.alert(`未找到 ${schoolName} 的目标设定，请先导入目标人数Excel。`);
 
-        const allStudents = [...schoolStudents].sort((a, b) => b.total - a.total);
-        const reached = allStudents.filter(s => s.total >= lineScore);
-        const below = allStudents.filter(s => s.total < lineScore);
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        const numericLineScore = Number(lineScore);
+        if (!Number.isFinite(numericLineScore) || numericLineScore <= 0) {
+            return root.alert('划线分数无效，无法生成指标冲刺名单。');
+        }
+        const allStudents = [...schoolStudents]
+            .filter(s => typeof s?.total === 'number' && Number.isFinite(s.total))
+            .sort((a, b) => b.total - a.total);
+        const reached = allStudents.filter(s => s.total >= numericLineScore);
+        const below = allStudents.filter(s => s.total < numericLineScore);
 
         const currentCount = reached.length;
         const gap = targetCount - currentCount; // 缺口人数
 
-        const buffer = Math.ceil(targetCount * 0.1) || 5;
+        const buffer = Math.max(5, Math.ceil(targetCount * 0.1));
 
         let countToFetch = 0;
         let strategyText = "";
@@ -69,12 +76,18 @@
             : (Array.isArray(RAW_DATA) ? RAW_DATA : []);
         const gradeStats = {};
         SUBJECTS.forEach(sub => {
-            const allScores = gradeStatsRows.map(s => s.scores[sub]).filter(v => typeof v === 'number');
-            gradeStats[sub] = allScores.reduce((a, b) => a + b, 0) / (allScores.length || 1);
+            const allScores = gradeStatsRows
+                .map(s => s?.scores?.[sub])
+                .filter(v => typeof v === 'number' && Number.isFinite(v));
+            const mean = allScores.length ? allScores.reduce((a, b) => a + b, 0) / allScores.length : 0;
+            const variance = allScores.length > 1
+                ? allScores.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / allScores.length
+                : 0;
+            gradeStats[sub] = { mean, sd: Math.sqrt(variance) };
         });
 
         candidates = candidates.map(s => {
-            const scoreGap = lineScore - s.total;
+            const scoreGap = numericLineScore - s.total;
 
             let validSubjects = SUBJECTS;
             if (CONFIG && Array.isArray(CONFIG.totalSubs)) {
@@ -85,30 +98,33 @@
                 const teacherKey = `${s.class}_${sub}`;
                 let teacher = TEACHER_MAP[teacherKey];
                 if (teacher) {
-                    const surname = teacher.charAt(0);
-                    return `${sub}<small style="color:#666; font-size:0.9em;">(${surname}师)</small>`;
+                    const surname = esc(String(teacher).charAt(0));
+                    return `${esc(sub)}<small style="color:#666; font-size:0.9em;">(${surname}师)</small>`;
                 }
-                return sub;
+                return esc(sub);
             };
 
-            let allDiffs = [];  // 存储所有科目差值 (用于挖掘潜力)
-            let hardWeakness = []; // 存储明显弱项 (低于均分5分)
+            let allDiffs = [];  // 存储所有科目差值 (按标准化 Z-score 排序，消除不同满分学科偏差)
+            let hardWeakness = []; // 存储明显弱项 (低于均分 0.5 个标准差，或无标准差时低于均分 5 分)
 
             validSubjects.forEach(sub => {
-                if (s.scores[sub] !== undefined) {
-                    const diff = s.scores[sub] - gradeStats[sub];
-                    const item = { name: sub, diff: diff };
+                const rawScore = s?.scores?.[sub];
+                if (typeof rawScore === 'number' && Number.isFinite(rawScore)) {
+                    const stat = gradeStats[sub] || { mean: 0, sd: 0 };
+                    const diff = rawScore - stat.mean;
+                    const zScore = stat.sd > 0.0001 ? (diff / stat.sd) : (diff / 10);
+                    const item = { name: sub, diff, zScore };
 
                     allDiffs.push(item);
 
-                    if (diff < -5) {
+                    if ((stat.sd > 0.0001 && zScore <= -0.5) || (stat.sd <= 0.0001 && diff < -5)) {
                         hardWeakness.push(item);
                     }
                 }
             });
 
-            allDiffs.sort((a, b) => a.diff - b.diff);
-            hardWeakness.sort((a, b) => a.diff - b.diff);
+            allDiffs.sort((a, b) => a.zScore - b.zScore);
+            hardWeakness.sort((a, b) => a.zScore - b.zScore);
 
             let worstSubName = "";
             let worstSubDiff = "";
@@ -171,22 +187,23 @@
             const subStyle = isBalanced ? "color:#64748b; font-size:12px;" : "color:#b91c1c; font-weight:bold;";
             const diffStyle = isBalanced ? "color:#64748b;" : "color:#b91c1c; font-weight:bold;";
 
-            const percent = Math.min(100, (c.total / lineScore) * 100).toFixed(1);
+            const percentNum = Math.max(0, Math.min(100, (c.total / numericLineScore) * 100));
+            const percent = percentNum.toFixed(1);
 
-            const barColor = percent >= 98 ? '#f59e0b' : '#3b82f6';
+            const barColor = percentNum >= 98 ? '#d97706' : '#0f766e';
 
             html += `
                 <tr>
-                    <td style="vertical-align:middle;">${c.class}</td>
+                    <td style="vertical-align:middle;">${esc(c.class)}</td>
                     <td style="vertical-align:middle;">
-                        <div style="font-weight:bold; font-size:14px;">${c.name}</div>
+                        <div style="font-weight:bold; font-size:14px;">${esc(c.name)}</div>
                     </td>
 
                     <!-- 🟢 改造：当前总分 + 可视化进度条 -->
                     <td style="vertical-align:middle;">
                         <div style="display:flex; justify-content:space-between; align-items:flex-end; font-size:12px; margin-bottom:2px;">
                             <span style="font-weight:800; font-size:15px; color:#333;">${c.total}</span>
-                            <span style="color:#94a3b8; transform:scale(0.9);">目标:${lineScore}</span>
+                            <span style="color:#94a3b8; transform:scale(0.9);">目标:${numericLineScore}</span>
                         </div>
                         <div style="width:100%; height:6px; background:#e2e8f0; border-radius:3px; overflow:hidden;" title="达成率: ${percent}%">
                             <div style="width:${percent}%; height:100%; background:${barColor}; border-radius:3px;"></div>
@@ -213,17 +230,22 @@
         html += `</tbody></table></div>`;
 
         ensureDrillModalDom();
-        root.document.getElementById('drill-title').innerText = title;
-        root.document.getElementById('drill-back-btn').classList.add('hidden');
-        root.document.getElementById('drill-content').innerHTML = html;
+        const titleEl = root.document.getElementById('drill-title');
+        const backBtnEl = root.document.getElementById('drill-back-btn');
+        const contentEl = root.document.getElementById('drill-content');
+        const footerEl = root.document.getElementById('drill-footer');
+        const modalEl = root.document.getElementById('drill-modal');
+        if (titleEl) titleEl.innerText = title;
+        if (backBtnEl) backBtnEl.classList.add('hidden');
+        if (contentEl) contentEl.innerHTML = html;
 
         const classCount = {};
         candidates.forEach(c => { classCount[c.class] = (classCount[c.class] || 0) + 1; });
         const classSummary = Object.entries(classCount)
-            .map(([cls, cnt]) => `${cls}班:${cnt}人`)
+            .map(([cls, cnt]) => `${String(cls).endsWith('班') ? cls : `${cls}班`}:${cnt}人`)
             .join('， ');
 
-        root.document.getElementById('drill-footer').innerText = `各班潜力生分布：${classSummary} (请平衡各班指标压力)`;
+        if (footerEl) footerEl.innerText = `各班潜力生分布：${classSummary} (请平衡各班指标压力)`;
 
         if (root.DrillSystem) {
             root.DrillSystem.exportData = {
@@ -236,7 +258,7 @@
         const exportBtn = root.document.getElementById('drill-export-btn');
         if (exportBtn) exportBtn.classList.remove('hidden');
 
-        root.document.getElementById('drill-modal').style.display = 'flex';
+        if (modalEl) modalEl.style.display = 'flex';
     }
 
     // 回挂到 window，供指标表内联 onclick（app.js:7001/7015）调用。

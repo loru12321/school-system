@@ -12,6 +12,8 @@
         }[char]));
 
     function toFiniteNumber(value) {
+        if (value === null || value === undefined || typeof value === 'boolean') return null;
+        if (typeof value === 'string' && !value.trim()) return null;
         const number = Number(value);
         return Number.isFinite(number) ? number : null;
     }
@@ -52,12 +54,23 @@
             .join('|');
     }
 
+    function getExamChronoTimestamp(exam) {
+        if (typeof root.getExamRecordDateSortTimestamp === 'function') {
+            const ts = root.getExamRecordDateSortTimestamp(exam?.id || exam?.examId || exam?.examFullKey || '', exam);
+            if (Number.isFinite(ts) && ts > 0) return ts;
+        }
+        const dateText = String(exam?.meta?.date || exam?.date || exam?.id || exam?.examId || exam?.examFullKey || '').match(/(\d{4}-\d{2}-\d{2})(?!.*\d{4}-\d{2}-\d{2})/)?.[1] || '';
+        const dateTs = dateText ? Date.parse(`${dateText}T00:00:00`) : 0;
+        if (Number.isFinite(dateTs) && dateTs > 0) return dateTs;
+        return Number(exam?.createdAt || exam?.updatedAt || 0);
+    }
+
     function getCohortExams() {
         const signature = getCohortExamsSignature();
         if (ScopeOptionCache.examsSignature === signature) return ScopeOptionCache.exams;
         ScopeOptionCache.examsSignature = signature;
         ScopeOptionCache.exams = Object.values(getRawCohortExams())
-            .sort((a, b) => Number(a?.createdAt || 0) - Number(b?.createdAt || 0));
+            .sort((a, b) => getExamChronoTimestamp(a) - getExamChronoTimestamp(b) || Number(a?.createdAt || 0) - Number(b?.createdAt || 0));
         ScopeOptionCache.schoolListSignature = '';
         ScopeOptionCache.allRowsSignature = '';
         ScopeOptionCache.schoolRows.clear();
@@ -100,7 +113,8 @@
     }
 
     function getSchoolList() {
-        const examsSignature = ScopeOptionCache.examsSignature || getCohortExamsSignature();
+        const exams = getCohortExams();
+        const examsSignature = ScopeOptionCache.examsSignature;
         const rawLength = Array.isArray(root.RAW_DATA) ? root.RAW_DATA.length : 0;
         const schoolKeys = Object.keys(root.SCHOOLS || {}).sort().join('|');
         const signature = `${examsSignature}::${rawLength}::${schoolKeys}`;
@@ -115,7 +129,7 @@
         }
         Object.keys(root.SCHOOLS || {}).forEach(collect);
         (Array.isArray(root.RAW_DATA) ? root.RAW_DATA : []).forEach((row) => collect(row?.school));
-        getCohortExams().forEach((exam) => {
+        exams.forEach((exam) => {
             (Array.isArray(exam?.data) ? exam.data : []).forEach((row) => collect(row?.school));
         });
         ScopeOptionCache.schoolListSignature = signature;
@@ -124,10 +138,11 @@
     }
 
     function getAllCohortRows() {
-        const signature = ScopeOptionCache.examsSignature || getCohortExamsSignature();
+        const exams = getCohortExams();
+        const signature = ScopeOptionCache.examsSignature;
         if (ScopeOptionCache.allRowsSignature === signature) return ScopeOptionCache.allRows;
         const rows = [];
-        getCohortExams().forEach((exam) => {
+        exams.forEach((exam) => {
             if (Array.isArray(exam?.data)) rows.push(...exam.data);
         });
         ScopeOptionCache.allRowsSignature = signature;
@@ -304,9 +319,11 @@
                     index = next;
                 }
 
+                const seenInExam = new Set();
                 validRows.forEach(({ student, total }) => {
                     const key = this.getStudentKey(student);
-                    if (!key) return;
+                    if (!key || seenInExam.has(key)) return;
+                    seenInExam.add(key);
                     if (!studentSeries[key]) studentSeries[key] = { name: student.name, class: student.class, z: [], p: [] };
                     studentSeries[key].name = student.name || studentSeries[key].name;
                     studentSeries[key].class = student.class || studentSeries[key].class;
@@ -355,6 +372,7 @@
             if (!tbody) return;
             if (!Array.isArray(list) || !list.length) {
                 renderEmptyRow(tbody, 4, '暂无足够数据');
+                delete tbody.__cgRenderHtml;
                 return;
             }
             const html = list.map((student) => `
@@ -376,6 +394,7 @@
             if (!tbody) return;
             if (!Array.isArray(list) || !list.length) {
                 renderEmptyRow(tbody, 5, '暂无足够数据');
+                delete tbody.__cgRenderHtml;
                 return;
             }
             const html = list.map((student) => {
@@ -430,9 +449,10 @@
 
         std(values) {
             const finiteValues = (values || []).filter(Number.isFinite);
-            if (!finiteValues.length) return 0;
+            if (finiteValues.length < 2) return 0;
             const mean = finiteValues.reduce((sum, value) => sum + value, 0) / finiteValues.length;
-            const variance = finiteValues.reduce((sum, value) => sum + Math.pow(value - mean, 2), 0) / finiteValues.length;
+            // Sample standard deviation (n - 1) avoids downward bias across small exam counts
+            const variance = finiteValues.reduce((sum, value) => sum + Math.pow(value - mean, 2), 0) / (finiteValues.length - 1);
             return Math.sqrt(variance);
         },
 

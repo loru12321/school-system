@@ -717,7 +717,7 @@ body.dark-mode .shell-overview-card--dock {
 
 /* Final login art direction: replace the empty poster block with an information-led entry panel. */
 #login-overlay[data-login-skin="clean"] {
-    --login-brand-name: "澄见";
+    --login-brand-name: "Meridian";
     --login-brand-initials: "CJ";
 }
 

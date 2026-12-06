@@ -8,17 +8,17 @@ const metaJs = fs.readFileSync(path.join(root, 'public/assets/js/cohort-exam-met
 
 // 1. switchCohort must NOT derive restoredGrade solely from stale getExamMetaFromUI()
 assert.ok(
-    !appJs.includes('const restoredGrade = getEffectiveGrade(getExamMetaFromUI());'),
+    !/const\s+restoredGrade\s*=\s*getEffectiveGrade\(getExamMetaFromUI\(\)\)/.test(appJs),
     'switchCohort must resolve grade from the restored exam metadata/ID instead of stale UI inputs'
 );
 assert.ok(
-    appJs.includes('resolveWorkspaceGrade({ examId: CURRENT_EXAM_ID, meta: restoredExamMeta })'),
+    /resolveWorkspaceGrade\(\{\s*examId:\s*CURRENT_EXAM_ID,\s*meta:\s*restoredExamMeta\s*\}\)/.test(appJs),
     'switchCohort and restore paths must prefer resolveWorkspaceGrade with examId + restoredExamMeta'
 );
 
 // 2. applyConfiguredAnalysisSubjects must restore allowed subjects present in RAW_DATA
 assert.ok(
-    appJs.includes('const restored = [];') && appJs.includes('return { changed: true, removed, restored };'),
+    /const\s+restored\s*=\s*\[\];/.test(appJs) && /return\s*\{\s*changed:\s*true,\s*removed,\s*restored\s*\};/.test(appJs),
     'applyConfiguredAnalysisSubjects must self-heal allowed subjects (e.g. 物理/化学) from RAW_DATA'
 );
 
@@ -33,7 +33,7 @@ assert.ok(
 
 // 4. normalizeCohortExamSubjectPolicy must pass examId to resolveWorkspaceGrade
 assert.ok(
-    metaJs.includes('resolveWorkspaceGrade({ examId, meta, allowCalendarFallback: false })'),
+    /resolveWorkspaceGrade\(\{\s*examId,\s*meta,\s*allowCalendarFallback:\s*false\s*\}\)/.test(metaJs),
     'normalizeCohortExamSubjectPolicy must resolve grade using examId + meta'
 );
 

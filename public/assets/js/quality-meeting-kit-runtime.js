@@ -1,7 +1,7 @@
 /*
  * 质量分析会一键工具箱（quality-meeting-kit）按需运行时模块
  *
- * 100% 立足本系统（澄见 school-system）原生分年级考核算法与真实实考科目：
+ * 100% 立足本系统（Meridian school-system）原生分年级考核算法与真实实考科目：
  * - 9年级模式：两率一分(50+80+50=180) + 后1/3托底(40) + 高分段(≥490赋50) + 指标生达标
  * - 6/7/8年级模式：两率一分(60+70+70=200) + 后1/3托底(40) = 240分
  * - 实考科目动态驱动：全科多于主科时自动激活「全科 vs 主科双口径」；实考即主科时不重复造表，切换为「两率一分 + 后1/3 综合拆解与学科分化诊断」；实考含地生时才启用地生会考诊断。
@@ -16,7 +16,7 @@
     const DEFAULT_MARGIN = 10;
 
     const PPT_THEMES = {
-        editorial: { name: '澄见极简', bg: '0F172A', accent: '2563EB', accent2: '10B981', accent3: 'F59E0B', tblHead: '1E293B', soft: 'F8FAFC', rowTint: 'EFF6FF', text: '0F172A' },
+        editorial: { name: 'Meridian 极简', bg: '111C1A', accent: '0F766E', accent2: '059669', accent3: 'D97706', tblHead: '1B2D2A', soft: 'F4F6F5', rowTint: 'E8F5F3', text: '111C1A' },
         navy: { name: '商务深蓝', bg: '0B2545', accent: '1D4ED8', accent2: '0EA5E9', accent3: 'F59E0B', tblHead: '1E3A8A', soft: 'F8FAFC', rowTint: 'DBEAFE', text: '0F172A' },
         emerald: { name: '教研墨绿', bg: '064E3B', accent: '0D9488', accent2: '10B981', accent3: 'F59E0B', tblHead: '0F766E', soft: 'F0FDFA', rowTint: 'CCFBF1', text: '0F172A' }
     };
@@ -2100,7 +2100,7 @@ ${presRels}
 
         // Sheet 1: 封面与导读
         const coverAoa = [
-            [`${mySchool} · 澄见教学质量分析系统`],
+            [`${mySchool} · Meridian 教学质量分析系统`],
             [`${examTitle} · 教师教学质量分析手册（${gradeProfile.shortTag}）`],
             ['生成时间', new Date().toLocaleString('zh-CN')],
             ['当前年级模式', gradeProfile.name],

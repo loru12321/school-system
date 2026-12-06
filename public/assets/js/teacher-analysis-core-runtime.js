@@ -305,6 +305,8 @@
     }
 
     function teacherToNumber(value, fallback = 0) {
+        if (value === null || value === undefined || typeof value === 'boolean') return fallback;
+        if (typeof value === 'string' && !value.trim()) return fallback;
         const num = Number(value);
         return Number.isFinite(num) ? num : fallback;
     }
@@ -506,7 +508,7 @@
         const addedCount = previousCount > 0 ? Math.max(currentCount - commonCount, 0) : 0;
         const exitedCount = previousCount > 0 ? Math.max(previousCount - commonCount, 0) : 0;
         const shiftCount = addedCount + exitedCount;
-        const stabilityRate = previousCount > 0 ? (commonCount / Math.max(currentCount, previousCount, 1)) : 0;
+        const stabilityRate = previousCount > 0 ? Math.min(1, commonCount / Math.max(currentCount, previousCount, 1)) : 0;
 
         return {
             currentCount,
@@ -1024,7 +1026,11 @@
             }
         }
 
-        const runtimeSignature = `${buildTeacherRuntimeSignature(rows, activeSchool)}::teacherMetricScope:${useAdminTeacherMetricScope ? 'admin' : 'role'}`;
+        const requestedHistoryLimit = Number(renderOptions.historyLimit);
+        const rollingBaselineLimit = Number.isFinite(requestedHistoryLimit)
+            ? Math.max(0, Math.min(3, Math.floor(requestedHistoryLimit)))
+            : 1;
+        const runtimeSignature = `${buildTeacherRuntimeSignature(rows, activeSchool)}::teacherMetricScope:${useAdminTeacherMetricScope ? 'admin' : 'role'}::historyLimit:${rollingBaselineLimit}`;
         const preserveCurrentStats = renderOptions.preserveCurrentStats === true;
         const cachedStats = teacherAnalysisCacheState.statsBySignature.get(runtimeSignature);
         if (renderOptions.force !== true && cachedStats && Object.keys(cachedStats || {}).length) {
@@ -1164,10 +1170,6 @@
         perfProbe.mark('grade stats');
 
         const schoolRankMap = teacherBuildSchoolRankMap(mySchoolStudents);
-        const requestedHistoryLimit = Number(renderOptions.historyLimit);
-        const rollingBaselineLimit = Number.isFinite(requestedHistoryLimit)
-            ? Math.max(0, Math.min(3, Math.floor(requestedHistoryLimit)))
-            : 1;
         const rollingBaselineEntries = teacherGetRollingBaselineExamEntries(rollingBaselineLimit);
         const baselineContexts = rollingBaselineEntries.map((entry) => {
             const examStudents = teacherFilterExamStudentsBySchool(
@@ -1450,11 +1452,9 @@
                     ? 0
                     : teacherClamp(teacherToNumber(data.conversionAdjustment, 0), -5, 5);
                 data.conversionAdjustment = conversionAdjustment;
-                data.fairScore = teacherClamp(
-                    data.leagueScore * data.confidenceFactor + data.baselineAdjustment + data.workloadAdjustment + conversionAdjustment,
-                    0,
-                    100
-                );
+                const rawFairScore = data.leagueScore * data.confidenceFactor + data.baselineAdjustment + data.workloadAdjustment + conversionAdjustment;
+                data.rawFairScore = rawFairScore;
+                data.fairScore = teacherClamp(rawFairScore, 0, 100);
                 data.finalScore = data.fairScore.toFixed(1);
                 data.sampleWarning = data.sampleWarning || data.teacherChangeProtected;
                 data.riskLevel = (data.fairScore < 60
@@ -1465,9 +1465,15 @@
                     : 'normal';
             });
 
-            entries.sort((left, right) => right.data.fairScore - left.data.fairScore).forEach((entry, index) => {
-                entry.data.fairRank = index + 1;
-            });
+            entries
+                .sort((left, right) => (right.data.rawFairScore - left.data.rawFairScore) || (right.data.fairScore - left.data.fairScore))
+                .forEach((entry, index) => {
+                    if (index > 0 && Math.abs(entry.data.rawFairScore - entries[index - 1].data.rawFairScore) < 0.0001) {
+                        entry.data.fairRank = entries[index - 1].data.fairRank;
+                    } else {
+                        entry.data.fairRank = index + 1;
+                    }
+                });
         });
         perfProbe.mark('fair scoring');
 
