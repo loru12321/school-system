@@ -756,11 +756,13 @@ html body #app #main-header #shell-account-panel button i { font-size: 20px; ver
 @media (min-width: 768px) and (max-width: 1099px) {
     html body #app.app-layout[id][class] > main.app-main { padding: 72px 16px 28px !important; }
     html body #app #main-header.shell-toolbar { grid-template-columns: auto minmax(140px, 1fr) auto !important; gap: 12px !important; padding: 8px 14px !important; }
+    html body #app #main-header .toolbar-left { gap: 10px !important; flex-shrink: 0 !important; }
+    html body #app #main-header .shell-brand { display: inline-block !important; font-size: 17px !important; white-space: nowrap !important; flex-shrink: 0 !important; overflow: visible !important; }
     html body #app #main-header .toolbar-right { gap: 8px !important; }
     html body #app #main-header #cohort-selector { max-width: 128px !important; }
     html body #app #main-header #cloud-sync-indicator { max-width: 112px !important; }
 }
-@media (max-width: 820px) { .shell-brand { display: none; } }
+@media (max-width: 767px) { .shell-brand { display: none; } }
 @media print { #workspace-sidebar-backdrop, #shell-account-panel { display: none !important; } }
 /* YouTube-Inspired Layout for School System
  * 参考 YouTube 的设计语言，打造现代化的教学数据工作台
@@ -977,21 +979,21 @@ html[data-boot-auth="logged_in"] body #app.app-layout {
 html[data-boot-auth="logged_in"] body #app.app-layout > #app-sidebar {
     position: fixed !important;
     left: 0 !important;
-    top: var(--yt-header-height) !important;
+    top: 64px !important;
     bottom: 0 !important;
-    width: var(--yt-sidebar-width) !important;
+    width: 224px !important;
     background: var(--yt-spec-base-background) !important;
-    border-right: 1px solid var(--yt-spec-outline) !important;
+    border-right: 1px solid #dfe5e2 !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
-    padding: 12px 0 !important;
-    z-index: 2010 !important;
+    padding: 8px 6px !important;
+    z-index: 1001 !important;
     transition: width 0.2s ease, transform 0.2s ease !important;
 }
 
-/* 侧边栏折叠状态 */
+/* 侧边栏折叠状态：与 80px 网格轨道保持一致，确保 iPad Safari 中文分类名完整不被裁切 */
 html body.shell-sidebar-collapsed #app.app-layout > #app-sidebar {
-    width: var(--yt-sidebar-mini-width) !important;
+    width: 80px !important;
 }
 
 html body #app-sidebar .sidebar-nav-container {
@@ -1078,22 +1080,27 @@ html body #app-sidebar .sidebar-menu-item__meta {
     margin-top: 2px !important;
 }
 
-/* 侧边栏折叠时的样式 */
+/* 侧边栏折叠时的样式：保留充足左右空间（72px 可用宽），防止 iPad PingFang SC 4 字名称被裁切 */
 html body.shell-sidebar-collapsed #app-sidebar .sidebar-menu-item {
     flex-direction: column !important;
-    height: 74px !important;
-    padding: 16px 12px !important;
+    height: auto !important;
+    min-height: 60px !important;
+    padding: 10px 4px !important;
     justify-content: center !important;
 }
 
 html body.shell-sidebar-collapsed #app-sidebar .sidebar-menu-item__main {
     flex-direction: column !important;
-    gap: 6px !important;
+    gap: 5px !important;
 }
 
 html body.shell-sidebar-collapsed #app-sidebar .sidebar-menu-item__title {
-    font-size: 10px !important;
+    font-size: 11.5px !important;
+    line-height: 16px !important;
     text-align: center !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
 }
 
 html body.shell-sidebar-collapsed #app-sidebar .sidebar-menu-item__meta {
