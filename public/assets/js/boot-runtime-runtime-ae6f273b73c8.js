@@ -3,7 +3,7 @@ var DIRECT_SUPABASE_KEY = String(window.PUBLIC_SUPABASE_KEY || '').trim();
 var DIRECT_EDGE_GATEWAY_URL = DIRECT_SUPABASE_URL ? DIRECT_SUPABASE_URL + '/functions/v1/edu-gateway-v2' : '';
 var DIRECT_PROXY_ORIGIN = 'https://schoolsystem.com.cn';
 var DIRECT_CLOUDFLARE_GATEWAY_URL = 'https://schoolsystem.com.cn/api/edu-gateway';
-var BOOT_ASSET_VERSION_FALLBACK = 'runtime-9f6ed63c15d7';
+var BOOT_ASSET_VERSION_FALLBACK = 'runtime-ae6f273b73c8';
 
 // 每次进入都重新验证账号密码和届别，仅清理当前会话/工作区身份。
 (function forceFreshLoginEntry() {
@@ -1568,7 +1568,7 @@ function bindBootGraduateCohortPanel() {
     if (activeSelect && activeSelect.dataset.graduateResetBound !== '1') {
         activeSelect.dataset.graduateResetBound = '1';
         activeSelect.addEventListener('change', () => {
-            window.__REQUIRE_MANUAL_COHORT__ = false;
+            window.__REQUIRE_MANUAL_COHORT__ = !activeSelect.value;
             writeBootGraduateCohortTarget('');
             document.getElementById('login-graduate-cohort-panel')?.classList.remove('is-selected');
         });
@@ -1892,6 +1892,11 @@ const bootAuth = window.Auth || {
 
         if (!user || !pass) {
             setBootHelperMessage('请输入账号和密码。', 'error');
+            return;
+        }
+        if (portal === 'school' && window.__REQUIRE_MANUAL_COHORT__ === true && !cohortYear) {
+            setBootHelperMessage('请选择届别后再登录。', 'error');
+            document.getElementById('login-cohort-select')?.focus();
             return;
         }
         if (portal === 'parent' && !className) {

@@ -75,6 +75,14 @@ async function main() {
 
     try {
         const page = await browser.newPage();
+        let loginRequests = 0;
+        await page.route('**/api/edu-gateway', (route) => {
+            const request = route.request();
+            if (request.method() === 'POST' && request.postDataJSON()?.action === 'login') {
+                loginRequests++;
+            }
+            return route.fulfill({ json: { ok: false } });
+        });
         if (process.env.RESPONSIVE_LOGIN_DISABLE_FINAL_CSS === '1') {
             await page.route('**/responsive-login-final.css*', route => route.abort());
         }
@@ -129,6 +137,13 @@ async function main() {
             await page.locator('#login-submit-button').scrollIntoViewIfNeeded();
             const submit = await page.locator('#login-submit-button').boundingBox();
             assert.ok(submit && submit.y >= -1 && submit.y + submit.height <= viewport.height + 1, `${label}: submit must be reachable by scrolling (${JSON.stringify(submit)})`);
+
+            await page.locator('#login-user').fill('fixture-teacher');
+            await page.locator('#login-pass').fill('fixture-password');
+            await page.locator('#login-submit-button').click();
+            const error = page.locator('#login-portal-helper[data-tone="error"]').filter({ hasText: '请选择届别' });
+            await error.waitFor({ state: 'visible', timeout: 5000 });
+            assert.strictEqual(loginRequests, 0, `${label}: blank cohort must be caught before authentication`);
         }
         console.log(`Responsive login layout passed at ${viewports.length} viewport sizes.`);
     } finally {

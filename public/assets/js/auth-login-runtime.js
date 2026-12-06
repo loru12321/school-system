@@ -607,6 +607,12 @@ var Auth = {
         if (loginPortal === 'parent' && user && pass && !inputClass) return UI.toast('家长端请输入学生班级', 'error');
 
         if (!user || !pass) return UI.toast('请输入账号和密码', 'error');
+        if (loginPortal === 'school' && window.__REQUIRE_MANUAL_COHORT__ === true && !requestedLoginCohort) {
+            if (typeof setBootHelperMessage === 'function') setBootHelperMessage('请选择届别后再登录。', 'error');
+            else UI.toast('请选择届别后再登录。', 'error');
+            document.getElementById('login-cohort-select')?.focus();
+            return;
+        }
 
         UI.loading(true, "正在验证身份...");
 

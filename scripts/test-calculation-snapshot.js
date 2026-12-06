@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -413,6 +414,7 @@ async function login(page) {
         await ensureLoginWindowVisible(page);
         await page.fill('#login-user', user);
         await page.fill('#login-pass', pass);
+        await selectSmokeLoginCohort(page, snapshotCohortYear);
         const submit = page.locator('#login-submit-button').first();
         if (await submit.count().catch(() => 0)) {
             await submit.click({ force: true });

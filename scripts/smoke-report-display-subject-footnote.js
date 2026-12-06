@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 // 个人报告会被打印或导出 PDF 交给家长，纸面上没有 tooltip。政治那一行带着班排、
 // 校排、镇排，如果没有可见说明，家长容易把它当成本次中考的科目成绩。
 //
@@ -56,6 +57,7 @@ async function enterWorkspace(page) {
         await page.waitForSelector('#login-user', { state: 'visible', timeout: 45000 });
         await page.fill('#login-user', process.env.SMOKE_USER || 'admin');
         await page.fill('#login-pass', process.env.SMOKE_PASS || 'admin123');
+        await selectSmokeLoginCohort(page);
         await page.click('#login-submit-button, [data-login-submit]');
     }
 

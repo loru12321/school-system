@@ -11,6 +11,48 @@ const cohortMetaSource = fs.readFileSync(path.join(root, 'public/assets/js/cohor
 const appSource = fs.readFileSync(path.join(root, 'public/assets/js/app.js'), 'utf8');
 const htmlSource = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
 
+async function testSchoolLoginRequiresCohort() {
+    const loginSource = bootSource.slice(
+        bootSource.indexOf('    async login() {'),
+        bootSource.indexOf('    logout() {')
+    );
+    for (const [portal, cohort, shouldAuthenticate] of [
+        ['school', '', false],
+        ['school', '2023', true],
+        ['school', '2022', true],
+        ['parent', '', true]
+    ]) {
+        const fields = { 'login-user': 'test', 'login-pass': 'test', 'login-class': '701' };
+        const messages = [];
+        let authenticationRequests = 0;
+        const auth = vm.runInNewContext(`({ ${loginSource} })`, {
+            window: { __REQUIRE_MANUAL_COHORT__: true },
+            document: {
+                getElementById: (id) => ({ value: fields[id] || '', focus() {} })
+            },
+            syncBootLoginCohortSelect() {},
+            getBootSelectedLoginCohortYear: () => cohort,
+            setBootHelperMessage: (message, tone) => messages.push({ message, tone }),
+            setBootSubmitState() {},
+            prewarmLoginTransitionModules() {},
+            getPortalConfig: () => ({}),
+            bootGateway: {
+                async login() {
+                    authenticationRequests++;
+                    return { error: 'test gateway reply' };
+                }
+            }
+        });
+        auth.getLoginPortal = () => portal;
+        await auth.login();
+        assert.strictEqual(authenticationRequests, Number(shouldAuthenticate),
+            `unexpected authentication request count for ${portal} login with cohort "${cohort}"`);
+        if (!shouldAuthenticate) {
+            assert.ok(messages.some(({ message, tone }) => tone === 'error' && message.includes('届别')));
+        }
+    }
+}
+
 function createFixedDate(isoDate) {
     return class FixedDate extends Date {
         constructor(...args) {
@@ -212,4 +254,9 @@ assert.ok(
     'cloud archive responses must not restore an older cohort after a newer selection'
 );
 
-console.log('login cohort runtime tests passed');
+testSchoolLoginRequiresCohort()
+    .then(() => console.log('login cohort runtime tests passed'))
+    .catch((error) => {
+        console.error(error);
+        process.exitCode = 1;
+    });

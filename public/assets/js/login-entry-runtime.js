@@ -171,7 +171,7 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
         if (activeSelect && activeSelect.dataset.graduateResetBound !== '1') {
             activeSelect.dataset.graduateResetBound = '1';
             activeSelect.addEventListener('change', () => {
-                window.__REQUIRE_MANUAL_COHORT__ = false;
+                window.__REQUIRE_MANUAL_COHORT__ = !activeSelect.value;
                 writeSelectedCohortTarget(activeSelect.value);
                 writeGraduateTarget('');
                 document.getElementById('login-graduate-cohort-panel')?.classList.remove('is-selected');

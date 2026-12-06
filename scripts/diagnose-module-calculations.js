@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 try {
     require.resolve('playwright');
 } catch (e) {
@@ -50,6 +51,7 @@ async function login(page) {
         await page.waitForSelector('#login-user', { state: 'visible', timeout: 30000 });
         await page.fill('#login-user', process.env.SMOKE_USER || 'admin');
         await page.fill('#login-pass', process.env.SMOKE_PASS || 'admin123');
+        await selectSmokeLoginCohort(page);
         await page.click('#login-submit-button');
     }
     await page.waitForFunction(() => {

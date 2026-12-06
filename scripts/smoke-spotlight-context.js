@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 try {
     require.resolve('playwright');
 } catch (_) {
@@ -27,10 +28,9 @@ async function ensureLoggedIn(page) {
             await page.evaluate(() => window.Auth?.openLoginPortalModal?.('school'));
         }
         await page.waitForSelector('#login-user', { state: 'visible', timeout: 30000 });
-        const selector = page.locator('#login-cohort-select');
-        if (await selector.count()) await selector.selectOption(cohort);
         await page.fill('#login-user', user);
         await page.fill('#login-pass', pass);
+        await selectSmokeLoginCohort(page, cohort);
         await page.click('#login-submit-button');
     }
     await page.waitForFunction((expectedCohort) => {

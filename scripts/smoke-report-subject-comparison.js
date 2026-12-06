@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const assert = require('assert');
 
 try {
@@ -16,6 +17,7 @@ async function enterWorkspace(page) {
     });
     await page.fill('#login-user', process.env.SMOKE_USER || 'admin');
     await page.fill('#login-pass', process.env.SMOKE_PASS || 'admin123');
+    await selectSmokeLoginCohort(page);
     await page.click('#login-submit-button, [data-login-submit]');
     await page.waitForFunction(() => {
         const overlay = document.getElementById('login-overlay');

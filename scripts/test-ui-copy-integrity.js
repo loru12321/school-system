@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
@@ -529,6 +530,7 @@ async function login(page) {
 
         await page.fill('#login-user', process.env.SMOKE_USER || 'admin');
         await page.fill('#login-pass', process.env.SMOKE_PASS || 'admin123');
+        await selectSmokeLoginCohort(page);
         await page.click('#login-submit-button');
     }
 

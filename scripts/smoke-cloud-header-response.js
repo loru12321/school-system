@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 
 const url = process.env.SMOKE_URL || 'https://schoolsystem.com.cn/';
 const user = process.env.SMOKE_USER || 'admin';
@@ -20,6 +21,7 @@ const pass = process.env.SMOKE_PASS || 'admin123';
         }
         await loginUser.fill(user);
         await page.locator('#login-pass').fill(pass);
+        await selectSmokeLoginCohort(page);
         await page.locator('#login-submit-button').click();
 
         const button = page.locator('#header-data-mgr-btn');

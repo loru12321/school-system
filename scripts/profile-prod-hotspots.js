@@ -1,3 +1,4 @@
+const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const { chromium } = require('playwright');
 
 const URL = process.env.SMOKE_URL || 'https://schoolsystem.com.cn/';
@@ -32,6 +33,7 @@ async function login(page) {
     await page.waitForSelector('#login-user', { state: 'visible', timeout: 30000 });
     await page.fill('#login-user', USER);
     await page.fill('#login-pass', PASS);
+    await selectSmokeLoginCohort(page);
     await page.click('#login-submit-button');
   }
   await page.waitForFunction(() => {
