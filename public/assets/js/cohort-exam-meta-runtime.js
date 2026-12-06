@@ -1243,11 +1243,11 @@ document.addEventListener('visibilitychange', () => {
 });
 
 async function enterCohortFromMask(options = {}) {
-    const year = parseInt(resolveMaskCohortYear(), 10);
+    const year = parseInt(options.cohortYear || resolveMaskCohortYear(), 10);
     const startGrade = 6;
     if (!year || year < 2000) return (window.UI?.alert ? window.UI.alert('请输入有效的入学年份', { type: 'warning' }) : alert('请输入有效的入学年份'));
     if (!window.__COHORT_MANAGER_READY__) {
-        window.setTimeout(() => enterCohortFromMask(), 60);
+        window.setTimeout(() => enterCohortFromMask(options), 60);
         return false;
     }
     lockRuntimeCohortId(String(year));

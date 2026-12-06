@@ -503,7 +503,7 @@ var Auth = {
                         window.__SESSION_COHORT_RESTORE_PENDING__ = true;
                         sessionCohortRestoreTask = Promise.resolve()
                             .then(async () => {
-                                const entered = await enterSessionCohort({ fastEnter: false, requireCloudData: true });
+                                const entered = await enterSessionCohort({ cohortYear: preferredSessionCohort, fastEnter: false, requireCloudData: true });
                                 if (entered === false || !Array.isArray(RAW_DATA) || RAW_DATA.length === 0) {
                                     await withTimeout(loadCloudData(), CLOUD_STARTUP_LOAD_TIMEOUT_MS, 'cloud-load-timeout');
                                 }
@@ -752,7 +752,7 @@ var Auth = {
                 clearRuntimeForSelectedLoginCohort(selectedLoginCohort);
                 if (typeof enterCohortFromMask === 'function') {
                     pendingLoginCohortEntry = Promise.resolve()
-                        .then(() => enterCohortFromMask({ fastEnter: false, requireCloudData: true }))
+                        .then(() => enterCohortFromMask({ cohortYear: selectedLoginCohort, fastEnter: false, requireCloudData: true }))
                         .then((entered) => {
                             if (window.BootCohortLifecycle?.clearGraduateTarget) {
                                 window.BootCohortLifecycle.clearGraduateTarget();

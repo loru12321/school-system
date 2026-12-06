@@ -53,6 +53,28 @@ async function testSchoolLoginRequiresCohort() {
     }
 }
 
+async function testGraduateCohortSurvivesBootHandoff() {
+    const start = bootSource.indexOf('async function enterSelectedBootCohort(');
+    const end = bootSource.indexOf('window.BootCohortLifecycle =', start);
+    let graduateTarget = '2022';
+    const context = {
+        document: { getElementById: () => null },
+        getBootSelectedLoginCohortYear: () => graduateTarget,
+        readBootGraduateCohortTarget: () => graduateTarget,
+        writeBootGraduateCohortTarget: (year) => { graduateTarget = year; },
+        window: {
+            async enterCohortFromMask(options) {
+                assert.strictEqual(options?.cohortYear, '2022', 'use the submitted year even without a mask input');
+                assert.strictEqual(graduateTarget, '2022', 'startup must still be able to read the archive target');
+                return true;
+            }
+        }
+    };
+    vm.runInNewContext(bootSource.slice(start, end), context);
+    assert.strictEqual(await context.enterSelectedBootCohort('2022'), true);
+    assert.strictEqual(graduateTarget, '');
+}
+
 function createFixedDate(isoDate) {
     return class FixedDate extends Date {
         constructor(...args) {
@@ -189,7 +211,7 @@ assert.ok(htmlSource.includes('id="login-graduate-cohort-panel"'), 'login page s
 assert.ok(
     authLoginSource.includes('let sessionCohortRestoreScheduled = false')
         && authLoginSource.includes("document.getElementById('login-cohort-select')?.value")
-        && authLoginSource.includes("enterSessionCohort({ fastEnter: false, requireCloudData: true })")
+        && authLoginSource.includes("enterSessionCohort({ cohortYear: preferredSessionCohort, fastEnter: false, requireCloudData: true })")
         && authLoginSource.includes('!sessionCohortRestoreScheduled && !this.currentUser.local_only'),
     'an existing authenticated session with an empty workspace identity must re-enter the selected cohort instead of loading an unscoped cloud workspace'
 );
@@ -255,6 +277,7 @@ assert.ok(
 );
 
 testSchoolLoginRequiresCohort()
+    .then(testGraduateCohortSurvivesBootHandoff)
     .then(() => console.log('login cohort runtime tests passed'))
     .catch((error) => {
         console.error(error);

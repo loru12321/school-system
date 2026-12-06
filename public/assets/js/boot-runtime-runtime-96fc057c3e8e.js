@@ -3,7 +3,7 @@ var DIRECT_SUPABASE_KEY = String(window.PUBLIC_SUPABASE_KEY || '').trim();
 var DIRECT_EDGE_GATEWAY_URL = DIRECT_SUPABASE_URL ? DIRECT_SUPABASE_URL + '/functions/v1/edu-gateway-v2' : '';
 var DIRECT_PROXY_ORIGIN = 'https://schoolsystem.com.cn';
 var DIRECT_CLOUDFLARE_GATEWAY_URL = 'https://schoolsystem.com.cn/api/edu-gateway';
-var BOOT_ASSET_VERSION_FALLBACK = 'runtime-ae6f273b73c8';
+var BOOT_ASSET_VERSION_FALLBACK = 'runtime-96fc057c3e8e';
 
 // 每次进入都重新验证账号密码和届别，仅清理当前会话/工作区身份。
 (function forceFreshLoginEntry() {
@@ -883,14 +883,13 @@ if (typeof window.enterCohortFromMask === 'function') {
 
 window.enterCohort = enterCohort;
 if (typeof window.enterCohortFromMask !== 'function') {
-window.enterCohortFromMask = async function bootEnterCohortFromMask() {
-    const yearInput = document.getElementById('entry-cohort-year');
+window.enterCohortFromMask = async function bootEnterCohortFromMask(options) {
     await loadAppModules();
     if (typeof window.enterCohortFromMask === 'function'
         && window.enterCohortFromMask !== bootEnterCohortFromMask) {
-        return window.enterCohortFromMask();
+        return window.enterCohortFromMask(options);
     }
-    return enterCohort(yearInput ? yearInput.value : '');
+    return false;
 };
 }
 
@@ -1611,12 +1610,12 @@ function syncBootLoginCohortSelect(portal) {
 async function enterSelectedBootCohort(year) {
     const selectedYear = String(year || getBootSelectedLoginCohortYear() || '').trim();
     if (!selectedYear) return false;
-    writeBootGraduateCohortTarget('');
-    const yearInput = document.getElementById('entry-cohort-year');
-    if (yearInput) yearInput.value = selectedYear;
     if (typeof window.enterCohortFromMask === 'function') {
-        await window.enterCohortFromMask();
-        return true;
+        const entered = await window.enterCohortFromMask({ cohortYear: selectedYear });
+        if (entered !== false && readBootGraduateCohortTarget() === selectedYear) {
+            writeBootGraduateCohortTarget('');
+        }
+        return entered !== false;
     }
     return false;
 }
