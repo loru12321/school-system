@@ -246,6 +246,21 @@ html body #login-overlay[data-login-skin="clean"] .login-portal-helper {
     line-height: 1.55 !important;
 }
 
+html body #login-overlay[data-login-skin="clean"] .login-portal-helper[data-tone="error"] {
+    margin-top: 10px !important;
+    padding: 8px 12px !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 8px !important;
+    background: #fef2f2 !important;
+    color: #b91c1c !important;
+    font-weight: 600 !important;
+}
+
+html body #login-overlay[data-login-skin="clean"] .login-portal-helper[data-tone="success"] {
+    color: #059669 !important;
+    font-weight: 600 !important;
+}
+
 html body #login-overlay[data-login-skin="clean"] .login-clean-switch {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;

@@ -3,7 +3,7 @@ var DIRECT_SUPABASE_KEY = String(window.PUBLIC_SUPABASE_KEY || '').trim();
 var DIRECT_EDGE_GATEWAY_URL = DIRECT_SUPABASE_URL ? DIRECT_SUPABASE_URL + '/functions/v1/edu-gateway-v2' : '';
 var DIRECT_PROXY_ORIGIN = 'https://schoolsystem.com.cn';
 var DIRECT_CLOUDFLARE_GATEWAY_URL = 'https://schoolsystem.com.cn/api/edu-gateway';
-var BOOT_ASSET_VERSION_FALLBACK = 'runtime-5ed8cc920f1d';
+var BOOT_ASSET_VERSION_FALLBACK = 'runtime-9f6ed63c15d7';
 
 // 每次进入都重新验证账号密码和届别，仅清理当前会话/工作区身份。
 (function forceFreshLoginEntry() {
@@ -1740,12 +1740,14 @@ function setBootHelperMessage(message, tone = 'info') {
     const helper = document.getElementById('login-portal-helper');
     if (!helper) return;
     helper.textContent = String(message || '').trim();
+    helper.dataset.tone = tone;
     const palette = {
         info: '#475569',
         success: '#166534',
         error: '#b91c1c'
     };
     helper.style.color = palette[tone] || palette.info;
+    if (tone === 'error') helper.scrollIntoView?.({ block: 'nearest' });
 }
 
 function syncBootLoginOverlayState(visible) {
