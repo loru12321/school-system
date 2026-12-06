@@ -757,6 +757,51 @@
                     cohortKey
                 });
             }
+            // Seed selectCache with the rows already returned by the bootstrap bundle
+            // so downstream callers hit memory in 0ms instead of re-fetching the same
+            // workspace snapshot, examMeta list, and 400KB+ exam shard over the network.
+            try {
+                if (parsed.workspaceRow && parsed.workspaceRow.key) {
+                    const wsRow = parsed.workspaceRow;
+                    const wsRes = { data: wsRow, error: null, source: 'bootstrap-seed' };
+                    ['content,updated_at', 'key,content,updated_at'].forEach((sel) => {
+                        rememberSelectResult(buildSelectCacheKey({ select: sel, keyEq: wsRow.key, maybeSingle: true }), wsRes);
+                        if (wsRow.updated_at) {
+                            rememberSelectResult(buildSelectCacheKey({ select: sel, keyEq: wsRow.key, maybeSingle: true, cacheVersion: wsRow.updated_at }), wsRes);
+                        }
+                    });
+                }
+                if (parsed.currentShard && parsed.currentShard.key) {
+                    const shRow = parsed.currentShard;
+                    const shRes = { data: shRow, error: null, source: 'bootstrap-seed' };
+                    ['key,content,updated_at', 'content,updated_at'].forEach((sel) => {
+                        rememberSelectResult(buildSelectCacheKey({ select: sel, keyEq: shRow.key, maybeSingle: true }), shRes);
+                        if (shRow.updated_at) {
+                            rememberSelectResult(buildSelectCacheKey({ select: sel, keyEq: shRow.key, maybeSingle: true, cacheVersion: shRow.updated_at }), shRes);
+                        }
+                    });
+                }
+                if (cohortId && Array.isArray(parsed.examMeta)) {
+                    const metaRes = { data: parsed.examMeta, error: null, source: 'bootstrap-seed' };
+                    const lim = body.latestExamLimit || 12;
+                    const seedLimits = new Set([lim, 12]);
+                    if (parsed.examMeta.length < lim) {
+                        seedLimits.add(24);
+                        seedLimits.add(120);
+                    }
+                    seedLimits.forEach((l) => {
+                        rememberSelectResult(buildSelectCacheKey({
+                            select: 'key,updated_at',
+                            kind: 'exam',
+                            cohortId,
+                            order: 'updated_at',
+                            ascending: false,
+                            limit: l,
+                            offset: 0
+                        }), metaRes);
+                    });
+                }
+            } catch (_) { }
             return finish(parsed, {
                 outcome: 'success',
                 cohortKey,

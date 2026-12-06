@@ -32,6 +32,7 @@ export const SYSTEM_DATA_API_PATH = '/api/system-data';
 export const SYSTEM_DATA_BOOTSTRAP_API_PATH = '/api/system-data-bootstrap';
 const SYSTEM_DATA_TABLE = 'cloud_system_data';
 const SYSTEM_DATA_READ_CACHE_CONTROL = 'public, s-maxage=20, stale-while-revalidate=60';
+const SYSTEM_DATA_VERSIONED_CACHE_CONTROL = 'public, s-maxage=3600, stale-while-revalidate=86400';
 const SYSTEM_DATA_COMPARE_PREFIXES = [
   'STUDENT_COMPARE_',
   'MACRO_COMPARE_',
@@ -618,13 +619,15 @@ function getSystemDataEdgeCacheKey(request, url, scopeTag = 'full') {
 // the response leaving the Worker carries signed-in users' score data and must
 // never be stored by a shared proxy or CDN in front of the browser.
 const SYSTEM_DATA_CLIENT_CACHE_CONTROL = 'private, max-age=20, stale-while-revalidate=60';
+const SYSTEM_DATA_VERSIONED_CLIENT_CACHE_CONTROL = 'private, max-age=300, stale-while-revalidate=3600';
 
 function withSystemDataCacheStatus(response, cacheStatus) {
   if (!response || !cacheStatus) return response;
   const headers = new Headers(response.headers);
   headers.set('X-School-System-Cache', cacheStatus);
-  if (/\bpublic\b/i.test(headers.get('Cache-Control') || '')) {
-    headers.set('Cache-Control', SYSTEM_DATA_CLIENT_CACHE_CONTROL);
+  const cc = headers.get('Cache-Control') || '';
+  if (/\bpublic\b/i.test(cc)) {
+    headers.set('Cache-Control', /s-maxage=3600/.test(cc) ? SYSTEM_DATA_VERSIONED_CLIENT_CACHE_CONTROL : SYSTEM_DATA_CLIENT_CACHE_CONTROL);
   }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
@@ -647,7 +650,9 @@ async function handleCachedSystemDataRead(request, env, url, scope = null) {
   }
 
   const { rows, selectSet } = await querySystemDataRows(env, request, url);
-  const response = await buildSystemDataJsonResponse(request, env, rows, selectSet, SYSTEM_DATA_READ_CACHE_CONTROL, scope);
+  const isVersionedRead = selectSet.has('content') && !!normalizeText(url.searchParams.get('cache_version') || url.searchParams.get('v'));
+  const edgeCacheControl = isVersionedRead ? SYSTEM_DATA_VERSIONED_CACHE_CONTROL : SYSTEM_DATA_READ_CACHE_CONTROL;
+  const response = await buildSystemDataJsonResponse(request, env, rows, selectSet, edgeCacheControl, scope);
   if (cache && response.ok) await cache.put(cacheKey, response.clone());
   return withSystemDataCacheStatus(response, cache ? 'MISS' : 'BYPASS');
 }
@@ -755,26 +760,28 @@ async function handleSystemDataBootstrap(request, env, scope = null) {
   const newestExamKey = examMetaRows.length ? normalizeText(examMetaRows[0].key) : '';
   const requestedExamExists = requestedExamKey && examMetaRows.some((row) => normalizeText(row?.key) === requestedExamKey);
   const prefetchedExamKey = requestedExamExists ? requestedExamKey : newestExamKey;
-  let currentShard = null;
-  if (prefetchedExamKey) {
-    const shardRes = await db
-      .prepare(`SELECT key, updated_at, content_text, object_key FROM ${SYSTEM_DATA_TABLE} WHERE key = ?`)
-      .bind(prefetchedExamKey)
-      .all()
-      .catch(() => null);
-    const shardRaw = firstRow(shardRes);
-    if (shardRaw) {
+  // Phase 2: Read workspace R2 content and prefetched exam shard in parallel.
+  const [workspaceRow, currentShard] = await Promise.all([
+    (async () => {
+      if (!workspaceRaw) return null;
+      const storedWorkspaceContent = await readStoredSystemDataContent(env, workspaceRaw);
+      const workspaceContent = scope ? await redactSystemDataContent(storedWorkspaceContent, scope, env) : storedWorkspaceContent;
+      return { key: workspaceRaw.key, updated_at: workspaceRaw.updated_at, content: workspaceContent };
+    })(),
+    (async () => {
+      if (!prefetchedExamKey) return null;
+      const shardRes = await db
+        .prepare(`SELECT key, updated_at, content_text, object_key FROM ${SYSTEM_DATA_TABLE} WHERE key = ?`)
+        .bind(prefetchedExamKey)
+        .all()
+        .catch(() => null);
+      const shardRaw = firstRow(shardRes);
+      if (!shardRaw) return null;
       const storedShardContent = await readStoredSystemDataContent(env, shardRaw);
       const shardContent = scope ? await redactSystemDataContent(storedShardContent, scope, env) : storedShardContent;
-      if (shardContent) currentShard = { key: shardRaw.key, updated_at: shardRaw.updated_at, content: shardContent };
-    }
-  }
-
-  const storedWorkspaceContent = workspaceRaw ? await readStoredSystemDataContent(env, workspaceRaw) : '';
-  const workspaceContent = scope ? await redactSystemDataContent(storedWorkspaceContent, scope, env) : storedWorkspaceContent;
-  const workspaceRow = workspaceRaw
-    ? { key: workspaceRaw.key, updated_at: workspaceRaw.updated_at, content: workspaceContent }
-    : null;
+      return shardContent ? { key: shardRaw.key, updated_at: shardRaw.updated_at, content: shardContent } : null;
+    })()
+  ]);
 
   return jsonResponse(200, {
     ok: true,

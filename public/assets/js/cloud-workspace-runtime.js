@@ -394,7 +394,14 @@
             limit: firstLimit,
             pages: Math.max(1, Math.ceil((offset + firstLimit) / COHORT_EXAM_META_PAGE_SIZE))
         });
-        return writeCachedCohortExamMetaRows(manager, cid, mode, rows);
+        writeCachedCohortExamMetaRows(manager, cid, mode, rows);
+        // When `latest` already returned fewer rows than the page limit, we have
+        // the complete exam list for this cohort — seed `all` too so follow-up
+        // full-sync calls skip a redundant network round-trip.
+        if (mode === 'latest' && rows.length < firstLimit) {
+            writeCachedCohortExamMetaRows(manager, cid, 'all', rows);
+        }
+        return rows;
     }
 
     async function fetchVersionedExamContentRows(keysToFetch, candidateRows, options = {}) {
@@ -2052,11 +2059,9 @@
                         try {
                             const payload = await parsePayloadOffMainThread(row.content);
                             if (!payload) continue;
-                            if (options.background === true) {
-                                scheduleCachedWorkspaceSnapshotWrite(row.key, payload, { updatedAt: row.updated_at });
-                            } else {
-                                await writeCachedWorkspaceSnapshot(row.key, payload, { updatedAt: row.updated_at }).catch(() => false);
-                            }
+                            // Schedule IndexedDB persistence asynchronously so foreground hydration
+                            // does not stall waiting on serial disk writes between exam rows.
+                            scheduleCachedWorkspaceSnapshotWrite(row.key, payload, { updatedAt: row.updated_at });
                             const beforeCount = loadedCount;
                             loadedCount += upsertCloudExamSnapshot(db, row.key, payload, row.updated_at, deriveExamLabel(row.key));
                             loadedCount += hydrateBundledCohortExams(db, payload, row.updated_at);
