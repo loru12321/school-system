@@ -1,5 +1,5 @@
 (function () {
-    const DESKTOP_MEDIA_QUERY = '(min-width: 1100px)';
+    const DESKTOP_MEDIA_QUERY = '(min-width: 768px)';
     // The compact rail retains full category names; expansion is an overlay.
     const DEFAULT_DESKTOP_SIDEBAR_COLLAPSED = true;
     const SIDEBAR_PREFERENCE_KEY = 'school:sidebar:compact:v1';
