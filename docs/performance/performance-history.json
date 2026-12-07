@@ -1,95 +1,5 @@
 [
   {
-    "recordedAt": "2026-08-31T02:07:10.791Z",
-    "commit": "896c67c59fe0",
-    "branch": "main",
-    "runId": "33349581756",
-    "runAttempt": "1",
-    "url": "",
-    "errorCount": 0,
-    "loginMs": 2373,
-    "appReadyMs": 1055,
-    "totalMs": 21312,
-    "moduleCount": 31,
-    "slowestModules": [
-      {
-        "id": "grade-scheduler",
-        "switchMs": 33.19999999999709,
-        "deepCheckMs": 948,
-        "totalMs": 981.1999999999971
-      },
-      {
-        "id": "student-overview",
-        "switchMs": 53.30000000000291,
-        "deepCheckMs": 586,
-        "totalMs": 639.3000000000029
-      },
-      {
-        "id": "freshman-simulator",
-        "switchMs": 69.40000000000873,
-        "deepCheckMs": 518,
-        "totalMs": 587.4000000000087
-      },
-      {
-        "id": "subject-balance",
-        "switchMs": 41.69999999999709,
-        "deepCheckMs": 380,
-        "totalMs": 421.6999999999971
-      },
-      {
-        "id": "report-generator",
-        "switchMs": 20.10000000000582,
-        "deepCheckMs": 399,
-        "totalMs": 419.1000000000058
-      },
-      {
-        "id": "cohort-growth",
-        "switchMs": 22.19999999999709,
-        "deepCheckMs": 391,
-        "totalMs": 413.1999999999971
-      },
-      {
-        "id": "exam-arranger",
-        "switchMs": 18.80000000000291,
-        "deepCheckMs": 350,
-        "totalMs": 368.8000000000029
-      },
-      {
-        "id": "progress-analysis",
-        "switchMs": 68.19999999999709,
-        "deepCheckMs": 174,
-        "totalMs": 242.1999999999971
-      }
-    ],
-    "slowestDataManagerTabs": [
-      {
-        "id": "cloud",
-        "durationMs": 1105
-      },
-      {
-        "id": "student",
-        "durationMs": 649
-      },
-      {
-        "id": "teacher",
-        "durationMs": 628
-      },
-      {
-        "id": "targets",
-        "durationMs": 626
-      }
-    ],
-    "longTaskCount": 0,
-    "maxLongTaskMs": 0,
-    "nativeLongTaskCount": 0,
-    "maxNativeLongTaskMs": 0,
-    "scheduledTaskCount": 63,
-    "maxScheduledTaskMs": 185.8,
-    "maxNetworkWaitMs": 10.3,
-    "budgetFailureCount": 0,
-    "budgetFailures": []
-  },
-  {
     "recordedAt": "2026-08-31T02:09:10.544Z",
     "commit": "aa51d9221661",
     "branch": "main",
@@ -7196,6 +7106,96 @@
     "scheduledTaskCount": 63,
     "maxScheduledTaskMs": 65.3,
     "maxNetworkWaitMs": 6.2,
+    "budgetFailureCount": 0,
+    "budgetFailures": []
+  },
+  {
+    "recordedAt": "2026-12-07T05:24:41.036Z",
+    "commit": "5e3a2ed562d9",
+    "branch": "main",
+    "runId": "47755764124",
+    "runAttempt": "1",
+    "url": "",
+    "errorCount": 0,
+    "loginMs": 2866,
+    "appReadyMs": 2274,
+    "totalMs": 23938,
+    "moduleCount": 31,
+    "slowestModules": [
+      {
+        "id": "grade-scheduler",
+        "switchMs": 14.600000000034925,
+        "deepCheckMs": 1565,
+        "totalMs": 1579.600000000035
+      },
+      {
+        "id": "student-overview",
+        "switchMs": 56.09999999997672,
+        "deepCheckMs": 480,
+        "totalMs": 536.0999999999767
+      },
+      {
+        "id": "freshman-simulator",
+        "switchMs": 56.70000000001164,
+        "deepCheckMs": 395,
+        "totalMs": 451.70000000001164
+      },
+      {
+        "id": "subject-balance",
+        "switchMs": 53.20000000001164,
+        "deepCheckMs": 365,
+        "totalMs": 418.20000000001164
+      },
+      {
+        "id": "report-generator",
+        "switchMs": 22.800000000046566,
+        "deepCheckMs": 339,
+        "totalMs": 361.80000000004657
+      },
+      {
+        "id": "cohort-growth",
+        "switchMs": 29.399999999965075,
+        "deepCheckMs": 305,
+        "totalMs": 334.3999999999651
+      },
+      {
+        "id": "teacher-analysis",
+        "switchMs": 43.70000000001164,
+        "deepCheckMs": 244,
+        "totalMs": 287.70000000001164
+      },
+      {
+        "id": "exam-arranger",
+        "switchMs": 23.79999999998836,
+        "deepCheckMs": 242,
+        "totalMs": 265.79999999998836
+      }
+    ],
+    "slowestDataManagerTabs": [
+      {
+        "id": "cloud",
+        "durationMs": 1104
+      },
+      {
+        "id": "student",
+        "durationMs": 646
+      },
+      {
+        "id": "teacher",
+        "durationMs": 632
+      },
+      {
+        "id": "targets",
+        "durationMs": 627
+      }
+    ],
+    "longTaskCount": 0,
+    "maxLongTaskMs": 0,
+    "nativeLongTaskCount": 0,
+    "maxNativeLongTaskMs": 0,
+    "scheduledTaskCount": 59,
+    "maxScheduledTaskMs": 115.1,
+    "maxNetworkWaitMs": 12.1,
     "budgetFailureCount": 0,
     "budgetFailures": []
   }

@@ -71,15 +71,15 @@
       "visible": true,
       "active": true,
       "title": "数据准备状态",
-      "activationMs": 27.400000000023283,
-      "activationHandlerMs": 27.400000000023283,
+      "activationMs": 37.600000000034925,
+      "activationHandlerMs": 37.600000000034925,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "starter-hub",
-        "switchMs": 27.400000000023283,
-        "deepCheckMs": 14,
-        "totalMs": 41.40000000002328
+        "switchMs": 37.600000000034925,
+        "deepCheckMs": 27,
+        "totalMs": 64.60000000003492
       },
       "deepCheck": {
         "ok": true
@@ -100,15 +100,15 @@
       "visible": true,
       "active": true,
       "title": "数据文件上传\n                        导入说明建议按“届别 -> 考试 -> 上传 -> 快照”顺序完成本页操作；每次批量导入前先看顶部摘要和当前模式，更不容易把数据导错届别。 数据体检",
-      "activationMs": 25.10000000000582,
-      "activationHandlerMs": 25.10000000000582,
+      "activationMs": 37.09999999997672,
+      "activationHandlerMs": 37.09999999997672,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "upload",
-        "switchMs": 25.10000000000582,
-        "deepCheckMs": 12,
-        "totalMs": 37.10000000000582
+        "switchMs": 37.09999999997672,
+        "deepCheckMs": 25,
+        "totalMs": 62.09999999997672
       },
       "deepCheck": {
         "ok": true,
@@ -150,15 +150,15 @@
       "visible": true,
       "active": true,
       "title": "数据质量体检\n                            使用说明",
-      "activationMs": 12,
-      "activationHandlerMs": 12,
+      "activationMs": 11.199999999953434,
+      "activationHandlerMs": 11.199999999953434,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "data-quality",
-        "switchMs": 12,
-        "deepCheckMs": 5,
-        "totalMs": 17
+        "switchMs": 11.199999999953434,
+        "deepCheckMs": 8,
+        "totalMs": 19.199999999953434
       },
       "deepCheck": {
         "ok": true
@@ -179,15 +179,15 @@
       "visible": true,
       "active": true,
       "title": "综合分析报告 ⭐\n                            教务常用权重说明适合考试后的教务汇总与校长汇报，建议完成前置分析后再统一导出。生成总排名导出报告 下载考试分析包\n                            📊 质量分析会PPT📘 教师手册",
-      "activationMs": 35.70000000001164,
-      "activationHandlerMs": 35.70000000001164,
+      "activationMs": 36.79999999998836,
+      "activationHandlerMs": 36.79999999998836,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "summary",
-        "switchMs": 35.70000000001164,
-        "deepCheckMs": 51,
-        "totalMs": 86.70000000001164
+        "switchMs": 36.79999999998836,
+        "deepCheckMs": 58,
+        "totalMs": 94.79999999998836
       },
       "deepCheck": {
         "ok": true,
@@ -205,7 +205,7 @@
           "summaryHighScoreColumnPresent": true,
           "summaryAdmissionColumnPresent": true
         },
-        "panelReady": false,
+        "panelReady": true,
         "schoolProfileCloseWorks": true,
         "schoolProfileCellReady": true,
         "schoolProfileCellClickWorks": true,
@@ -263,15 +263,15 @@
       "visible": true,
       "active": true,
       "title": "乡镇学校分析 - 两率一分\n                        统计口径支持横向对比、热力图和全科导出，适合联考复盘前先快速定站位。生成横向对比表🎨\n                                开启热力图导出全科分析表🎯 班级镇域对标",
-      "activationMs": 23.5,
-      "activationHandlerMs": 23.5,
+      "activationMs": 38.199999999953434,
+      "activationHandlerMs": 38.199999999953434,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "analysis",
-        "switchMs": 23.5,
-        "deepCheckMs": 103,
-        "totalMs": 126.5
+        "switchMs": 38.199999999953434,
+        "deepCheckMs": 168,
+        "totalMs": 206.19999999995343
       },
       "deepCheck": {
         "ok": true,
@@ -315,15 +315,15 @@
       "visible": true,
       "active": true,
       "title": "高分段赋分详情\n                        核算规则适合快速识别尖子生密度和高分学校梯队，导出后可直接做年级汇报附件。📊 导出Excel🌱 育苗包保档案",
-      "activationMs": 10.900000000023283,
-      "activationHandlerMs": 10.900000000023283,
+      "activationMs": 15.100000000034925,
+      "activationHandlerMs": 15.100000000034925,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "high-score",
-        "switchMs": 10.900000000023283,
-        "deepCheckMs": 9,
-        "totalMs": 19.900000000023283
+        "switchMs": 15.100000000034925,
+        "deepCheckMs": 5,
+        "totalMs": 20.100000000034925
       },
       "deepCheck": {
         "ok": true
@@ -344,15 +344,15 @@
       "visible": true,
       "active": true,
       "title": "",
-      "activationMs": 8.700000000011642,
-      "activationHandlerMs": 8.700000000011642,
+      "activationMs": 12,
+      "activationHandlerMs": 12,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "county-teacher-portrait",
-        "switchMs": 8.700000000011642,
-        "deepCheckMs": 115,
-        "totalMs": 123.70000000001164
+        "switchMs": 12,
+        "deepCheckMs": 143,
+        "totalMs": 155
       },
       "deepCheck": {
         "ok": true,
@@ -482,15 +482,15 @@
       "visible": true,
       "active": true,
       "title": "五科总 - 综合分析表",
-      "activationMs": 38.80000000001746,
-      "activationHandlerMs": 38.80000000001746,
+      "activationMs": 52.79999999998836,
+      "activationHandlerMs": 52.79999999998836,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "county-school-horizontal",
-        "switchMs": 38.80000000001746,
-        "deepCheckMs": 9,
-        "totalMs": 47.80000000001746
+        "switchMs": 52.79999999998836,
+        "deepCheckMs": 14,
+        "totalMs": 66.79999999998836
       },
       "deepCheck": {
         "ok": true
@@ -511,15 +511,15 @@
       "visible": true,
       "active": true,
       "title": "本校教师教学分析 📊\n                            班主任必看评价模型先查看画像和多期趋势，再导出教师分析与乡镇排名，适合教研组复盘。刷新教师画像导出教师分析",
-      "activationMs": 37.20000000001164,
-      "activationHandlerMs": 37.10000000000582,
+      "activationMs": 43.70000000001164,
+      "activationHandlerMs": 43.70000000001164,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "teacher-analysis",
-        "switchMs": 37.20000000001164,
-        "deepCheckMs": 172,
-        "totalMs": 209.20000000001164
+        "switchMs": 43.70000000001164,
+        "deepCheckMs": 244,
+        "totalMs": 287.70000000001164
       },
       "deepCheck": {
         "ok": true,
@@ -557,15 +557,15 @@
       "visible": true,
       "active": true,
       "title": "教师教学详细数据对比表",
-      "activationMs": 8.400000000023283,
-      "activationHandlerMs": 8.400000000023283,
+      "activationMs": 10.899999999965075,
+      "activationHandlerMs": 10.899999999965075,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "teacher-detail-comparison",
-        "switchMs": 8.400000000023283,
+        "switchMs": 10.899999999965075,
         "deepCheckMs": 155,
-        "totalMs": 163.40000000002328
+        "totalMs": 165.89999999996508
       },
       "deepCheck": {
         "ok": true,
@@ -601,15 +601,15 @@
       "visible": true,
       "active": true,
       "title": "校内教师结对子建议",
-      "activationMs": 14.200000000011642,
-      "activationHandlerMs": 14.10000000000582,
+      "activationMs": 23.399999999965075,
+      "activationHandlerMs": 23.399999999965075,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "teacher-pairing",
-        "switchMs": 14.200000000011642,
-        "deepCheckMs": 3,
-        "totalMs": 17.20000000001164
+        "switchMs": 23.399999999965075,
+        "deepCheckMs": 7,
+        "totalMs": 30.399999999965075
       },
       "deepCheck": {
         "ok": true,
@@ -638,15 +638,15 @@
       "visible": true,
       "active": true,
       "title": "教师乡镇排名",
-      "activationMs": 5.399999999994179,
-      "activationHandlerMs": 5.399999999994179,
+      "activationMs": 7,
+      "activationHandlerMs": 7,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "teacher-township-ranking",
-        "switchMs": 5.399999999994179,
-        "deepCheckMs": 202,
-        "totalMs": 207.39999999999418
+        "switchMs": 7,
+        "deepCheckMs": 230,
+        "totalMs": 237
       },
       "deepCheck": {
         "ok": true,
@@ -684,15 +684,15 @@
       "visible": true,
       "active": true,
       "title": "分数段统计分析建议先选范围和学科，再生成统计表；图表支持点击柱子下钻查看名单。生成统计表导出Excel",
-      "activationMs": 29.60000000000582,
-      "activationHandlerMs": 29.60000000000582,
+      "activationMs": 35.79999999998836,
+      "activationHandlerMs": 35.79999999998836,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "segment-analysis",
-        "switchMs": 29.60000000000582,
-        "deepCheckMs": 6,
-        "totalMs": 35.60000000000582
+        "switchMs": 35.79999999998836,
+        "deepCheckMs": 43,
+        "totalMs": 78.79999999998836
       },
       "deepCheck": {
         "ok": true
@@ -713,15 +713,15 @@
       "visible": true,
       "active": true,
       "title": "学科贡献度与关联性深度分析\n                        口径与注意建议先选分析范围，再生成结果；阅读顺序最好是“相关矩阵 -> 贡献度 -> 提分/拖分频率”，这样更容易形成完整判断。🚀 开始深度分析导出分析Excel",
-      "activationMs": 24.199999999982538,
-      "activationHandlerMs": 24.199999999982538,
+      "activationMs": 29.400000000023283,
+      "activationHandlerMs": 29.400000000023283,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "correlation-analysis",
-        "switchMs": 24.199999999982538,
-        "deepCheckMs": 207,
-        "totalMs": 231.19999999998254
+        "switchMs": 29.400000000023283,
+        "deepCheckMs": 221,
+        "totalMs": 250.40000000002328
       },
       "deepCheck": {
         "ok": true,
@@ -841,15 +841,15 @@
       "visible": true,
       "active": true,
       "title": "指标生达标核算\n                        计分公式建议先确认目标口径，再计算达标情况；导出结果更适合做指标生专项追踪。 在线调整目标\n                             开始计算 导出结果",
-      "activationMs": 45.80000000001746,
-      "activationHandlerMs": 45.80000000001746,
+      "activationMs": 76.70000000001164,
+      "activationHandlerMs": 76.70000000001164,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "indicator",
-        "switchMs": 45.80000000001746,
-        "deepCheckMs": 128,
-        "totalMs": 173.80000000001746
+        "switchMs": 76.70000000001164,
+        "deepCheckMs": 152,
+        "totalMs": 228.70000000001164
       },
       "deepCheck": {
         "ok": true,
@@ -916,7 +916,7 @@
           },
           {
             "label": "settle",
-            "durationMs": 120
+            "durationMs": 121
           },
           {
             "label": "mapRows",
@@ -968,15 +968,15 @@
       "visible": true,
       "active": true,
       "title": "后1/3学生核算\n                        筛选规则适合看学校补弱稳定性和底部学生改善幅度，导出后便于跟进帮扶策略。 导出结果",
-      "activationMs": 10.299999999988358,
-      "activationHandlerMs": 10.299999999988358,
+      "activationMs": 16.099999999976717,
+      "activationHandlerMs": 16.099999999976717,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "bottom3",
-        "switchMs": 10.299999999988358,
-        "deepCheckMs": 10,
-        "totalMs": 20.29999999998836
+        "switchMs": 16.099999999976717,
+        "deepCheckMs": 17,
+        "totalMs": 33.09999999997672
       },
       "deepCheck": {
         "ok": true,
@@ -1006,7 +1006,7 @@
         "timings": [
           {
             "label": "filterTownshipSchools",
-            "durationMs": 4
+            "durationMs": 5
           },
           {
             "label": "mapRows",
@@ -1040,7 +1040,7 @@
         "entryTimings": [
           {
             "label": "switchTab",
-            "durationMs": 10
+            "durationMs": 16
           },
           {
             "label": "releaseTeacherAnalysisHeavyDom",
@@ -1072,15 +1072,15 @@
       "visible": true,
       "active": true,
       "title": "临界生精准辅导任务单\n                        筛选规则建议先生成任务单，再决定是批量打印给教师，还是导出做跟踪台账。🖨 批量打印任务单📊 导出Excel",
-      "activationMs": 30,
-      "activationHandlerMs": 30,
+      "activationMs": 33.79999999998836,
+      "activationHandlerMs": 33.79999999998836,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "marginal-push",
-        "switchMs": 30,
-        "deepCheckMs": 62,
-        "totalMs": 92
+        "switchMs": 33.79999999998836,
+        "deepCheckMs": 60,
+        "totalMs": 93.79999999998836
       },
       "deepCheck": {
         "ok": true,
@@ -1117,15 +1117,15 @@
       "visible": true,
       "active": true,
       "title": "考后“座位微调”建议建议先设定约束和策略，再生成座次；打印适合课堂落地，现场也可二次微调。 生成座次 打印",
-      "activationMs": 45.80000000001746,
-      "activationHandlerMs": 45.80000000001746,
+      "activationMs": 76.89999999996508,
+      "activationHandlerMs": 76.89999999996508,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "seat-adjustment",
-        "switchMs": 45.80000000001746,
-        "deepCheckMs": 79,
-        "totalMs": 124.80000000001746
+        "switchMs": 76.89999999996508,
+        "deepCheckMs": 78,
+        "totalMs": 154.89999999996508
       },
       "deepCheck": {
         "ok": true,
@@ -1166,15 +1166,15 @@
       "visible": true,
       "active": true,
       "title": "学生进退步追踪分析\n                        增值口径建议先看集体增值结果，再切到个人变化明细；导出更适合班主任复盘和年级跟踪。按学校看按班级看📊 导出增值评价表",
-      "activationMs": 42.80000000001746,
-      "activationHandlerMs": 42.80000000001746,
+      "activationMs": 73.69999999995343,
+      "activationHandlerMs": 73.69999999995343,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "progress-analysis",
-        "switchMs": 42.80000000001746,
-        "deepCheckMs": 202,
-        "totalMs": 244.80000000001746
+        "switchMs": 73.69999999995343,
+        "deepCheckMs": 171,
+        "totalMs": 244.69999999995343
       },
       "deepCheck": {
         "ok": true,
@@ -1193,7 +1193,7 @@
         },
         "renderCallResult": true,
         "renderCallError": "",
-        "progressBaselineId": "2022级-9年级-2025-2026-下学期-二模-2026-05-27",
+        "progressBaselineId": "2022级-9年级-2025-2026-下学期-一模-2026-04-16",
         "baselineSource": "loaded-history",
         "townRankScopeChecked": true,
         "townRankMismatch": null
@@ -1214,15 +1214,15 @@
       "visible": true,
       "active": true,
       "title": "成长轨迹与稳定性分析\n                口径与注意建议先确保同一届别下已经累计多次考试，再生成成长档案；如果考试次数太少，这页更适合先当作趋势预览而不是结论依据。全部学校全部班级🔎 生成成长档案📥 导出波动名单",
-      "activationMs": 12.900000000023283,
-      "activationHandlerMs": 12.900000000023283,
+      "activationMs": 29.399999999965075,
+      "activationHandlerMs": 29.399999999965075,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "cohort-growth",
-        "switchMs": 12.900000000023283,
-        "deepCheckMs": 324,
-        "totalMs": 336.9000000000233
+        "switchMs": 29.399999999965075,
+        "deepCheckMs": 305,
+        "totalMs": 334.3999999999651
       },
       "deepCheck": {
         "ok": true,
@@ -1238,7 +1238,7 @@
           "flowReady": true
         },
         "examCount": 6,
-        "schoolOptionCount": 52,
+        "schoolOptionCount": 42,
         "schoolOptions": [
           "全部学校",
           "斑鸠店镇中",
@@ -1247,11 +1247,11 @@
           "大羊",
           "大羊中学",
           "戴庙",
-          "戴庙镇中学",
           "戴庙中学",
           "东平第二实验中学",
           "东平东原实验学校",
-          "东平嘉和实验学校"
+          "东平嘉和实验学校",
+          "东平江河实验学校"
         ],
         "volatilityRows": 50,
         "growthRows": 50
@@ -1272,15 +1272,15 @@
       "visible": true,
       "active": true,
       "title": "个性化成绩单生成器\n                        使用说明建议先完成成绩查询，再按需导出单份 PDF 或批量生成全班材料。 批量生成全班 PDF",
-      "activationMs": 17.70000000001164,
-      "activationHandlerMs": 17.70000000001164,
+      "activationMs": 22.800000000046566,
+      "activationHandlerMs": 22.800000000046566,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "report-generator",
-        "switchMs": 17.70000000001164,
-        "deepCheckMs": 326,
-        "totalMs": 343.70000000001164
+        "switchMs": 22.800000000046566,
+        "deepCheckMs": 339,
+        "totalMs": 361.80000000004657
       },
       "deepCheck": {
         "ok": true,
@@ -1339,15 +1339,15 @@
         "reportComparison": {
           "reportVisible": true,
           "contentReady": true,
-          "previousScore": "545.2",
+          "previousScore": "536.5",
           "previousScoreReady": true,
           "classRankText": "本次1\n        上次1\n        变化(持平)",
-          "schoolRankText": "本次1\n        上次1\n        变化(持平)",
+          "schoolRankText": "本次1\n        上次2\n        变化\n            ▲ 1",
           "classRankChangeReady": true,
           "schoolRankChangeReady": true,
           "comparisonReady": true
         },
-        "contentLength": 39144
+        "contentLength": 39396
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -1365,15 +1365,15 @@
       "visible": true,
       "active": true,
       "title": "中考倒计时",
-      "activationMs": 44.29999999998836,
-      "activationHandlerMs": 44.29999999998836,
+      "activationMs": 17.20000000001164,
+      "activationHandlerMs": 17.20000000001164,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "zhongkao-countdown",
-        "switchMs": 44.29999999998836,
-        "deepCheckMs": 12,
-        "totalMs": 56.29999999998836
+        "switchMs": 17.20000000001164,
+        "deepCheckMs": 15,
+        "totalMs": 32.20000000001164
       },
       "deepCheck": {
         "ok": true
@@ -1394,15 +1394,15 @@
       "visible": true,
       "active": true,
       "title": "新生均衡分班\n                        分班规则建议先生成分班方案，再保存、导出并继续进入座位编排；多方案时先看主科优秀率极差，再看均分极差。 保存方案 导出结果",
-      "activationMs": 52.29999999998836,
-      "activationHandlerMs": 52.29999999998836,
+      "activationMs": 56.70000000001164,
+      "activationHandlerMs": 56.70000000001164,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "freshman-simulator",
-        "switchMs": 52.29999999998836,
-        "deepCheckMs": 481,
-        "totalMs": 533.2999999999884
+        "switchMs": 56.70000000001164,
+        "deepCheckMs": 395,
+        "totalMs": 451.70000000001164
       },
       "deepCheck": {
         "ok": true,
@@ -1465,16 +1465,16 @@
       "id": "exam-arranger",
       "visible": true,
       "active": true,
-      "title": "教务执行 / 考场编排 智能考场编排器从文件夹导入资料，完成名单核对、容量编排与成套考务输出。 成绩本地处理 保存本机草稿 清空工作区",
-      "activationMs": 17.79999999998836,
-      "activationHandlerMs": 17.79999999998836,
+      "title": "教务执行 / 考场编排 智能考场编排器口径说明从文件夹导入资料，完成名单核对、容量编排与成套考务输出。 成绩本地处理 保存本机草稿 清空工作区",
+      "activationMs": 23.79999999998836,
+      "activationHandlerMs": 23.79999999998836,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "exam-arranger",
-        "switchMs": 17.79999999998836,
-        "deepCheckMs": 252,
-        "totalMs": 269.79999999998836
+        "switchMs": 23.79999999998836,
+        "deepCheckMs": 242,
+        "totalMs": 265.79999999998836
       },
       "deepCheck": {
         "ok": true,
@@ -1535,15 +1535,15 @@
       "visible": true,
       "active": true,
       "title": "学年联合排课先导入任课表并做规则预检；已有确认课表可作为锁定底图导入。单级部可独立操作，跨级教师和共享场地须同批导入。📥 导出课表(Excel)📤\n                                导入已有课表优化\n                                ☁️ 读取云端新学期任课\n                                🧭 套用新8年级方案🔒\n                                导入锁定级部课表 规则预检 疲劳审计",
-      "activationMs": 11.60000000000582,
-      "activationHandlerMs": 11.60000000000582,
+      "activationMs": 14.600000000034925,
+      "activationHandlerMs": 14.5,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "grade-scheduler",
-        "switchMs": 11.60000000000582,
-        "deepCheckMs": 1276,
-        "totalMs": 1287.6000000000058
+        "switchMs": 14.600000000034925,
+        "deepCheckMs": 1565,
+        "totalMs": 1579.600000000035
       },
       "deepCheck": {
         "ok": true,
@@ -1616,15 +1616,15 @@
       "visible": true,
       "active": true,
       "title": "优劣势学科透视表建议先按学校/班级分析，再导出透视表和聚类结果，适合班主任做结构诊断。📊 导出Excel",
-      "activationMs": 28.099999999976717,
-      "activationHandlerMs": 28.099999999976717,
+      "activationMs": 53.20000000001164,
+      "activationHandlerMs": 53.20000000001164,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "subject-balance",
-        "switchMs": 28.099999999976717,
-        "deepCheckMs": 246,
-        "totalMs": 274.0999999999767
+        "switchMs": 53.20000000001164,
+        "deepCheckMs": 365,
+        "totalMs": 418.20000000001164
       },
       "deepCheck": {
         "ok": true,
@@ -1662,15 +1662,15 @@
       "visible": true,
       "active": true,
       "title": "偏科潜力生挖掘\n                        分析口径适合识别“总分不错但单科掉队”的学生，导出后便于做培优补短跟进。导出名单",
-      "activationMs": 26.199999999982538,
-      "activationHandlerMs": 26.199999999982538,
+      "activationMs": 62.29999999998836,
+      "activationHandlerMs": 62.29999999998836,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "potential-analysis",
-        "switchMs": 26.199999999982538,
-        "deepCheckMs": 53,
-        "totalMs": 79.19999999998254
+        "switchMs": 62.29999999998836,
+        "deepCheckMs": 73,
+        "totalMs": 135.29999999998836
       },
       "deepCheck": {
         "ok": true,
@@ -1704,15 +1704,15 @@
       "visible": true,
       "active": true,
       "title": "学科互助分组建议先确认数据源和班级，再生成分组；导出结果适合课堂实施和班级留档。导出Excel",
-      "activationMs": 38.80000000001746,
-      "activationHandlerMs": 38.80000000001746,
+      "activationMs": 47.699999999953434,
+      "activationHandlerMs": 47.699999999953434,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "mutual-aid",
-        "switchMs": 38.80000000001746,
-        "deepCheckMs": 2,
-        "totalMs": 40.80000000001746
+        "switchMs": 47.699999999953434,
+        "deepCheckMs": 19,
+        "totalMs": 66.69999999995343
       },
       "deepCheck": {
         "ok": true
@@ -1733,15 +1733,15 @@
       "visible": true,
       "active": true,
       "title": "学情总览先看总览和数据就绪状态，再进入学生明细、进退步、偏科和成绩单模块。 学生明细 进退步分析 成绩单/家长查分",
-      "activationMs": 39.29999999998836,
-      "activationHandlerMs": 39.29999999998836,
+      "activationMs": 56.09999999997672,
+      "activationHandlerMs": 56.09999999997672,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "student-overview",
-        "switchMs": 39.29999999998836,
-        "deepCheckMs": 497,
-        "totalMs": 536.2999999999884
+        "switchMs": 56.09999999997672,
+        "deepCheckMs": 480,
+        "totalMs": 536.0999999999767
       },
       "deepCheck": {
         "ok": true,
@@ -1777,13 +1777,13 @@
         },
         "counts": {
           "rawRows": 2176,
-          "exams": 6,
+          "exams": 4,
           "schools": 14,
           "uniqueStudents": 46,
           "progress": 41,
-          "improve": 17,
-          "decline": 23,
-          "stable": 1,
+          "improve": 16,
+          "decline": 22,
+          "stable": 3,
           "marginalRecords": 0,
           "potential": 0
         },
@@ -1791,9 +1791,9 @@
           "uniqueStudentCount": 46,
           "progress": {
             "total": 41,
-            "improve": 17,
-            "decline": 23,
-            "stable": 1
+            "improve": 16,
+            "decline": 22,
+            "stable": 3
           },
           "marginalClassCount": 0,
           "marginalRecordCount": 0,
@@ -1818,15 +1818,15 @@
       "visible": true,
       "active": true,
       "title": "空分/0分学科核对集中展示原始 Excel 空白学科和 0 分记录；这些学科仍按 0 分参与单科、总分、校排、镇排、县排。刷新核对清单",
-      "activationMs": 10.599999999976717,
-      "activationHandlerMs": 10.599999999976717,
+      "activationMs": 12.899999999965075,
+      "activationHandlerMs": 12.899999999965075,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "blank-score-audit",
-        "switchMs": 10.599999999976717,
-        "deepCheckMs": 2,
-        "totalMs": 12.599999999976717
+        "switchMs": 12.899999999965075,
+        "deepCheckMs": 7,
+        "totalMs": 19.899999999965075
       },
       "deepCheck": {
         "ok": true
@@ -1847,15 +1847,15 @@
       "visible": true,
       "active": true,
       "title": "学生考试明细口径说明建议先筛选学校/班级，再决定是导出 Excel、长图还是查分包。导出Excel",
-      "activationMs": 18.70000000001164,
-      "activationHandlerMs": 18.70000000001164,
+      "activationMs": 19.400000000023283,
+      "activationHandlerMs": 19.400000000023283,
       "activationMode": "switchTab",
       "immediateSelected": true,
       "performance": {
         "id": "student-details",
-        "switchMs": 18.70000000001164,
-        "deepCheckMs": 63,
-        "totalMs": 81.70000000001164
+        "switchMs": 19.400000000023283,
+        "deepCheckMs": 30,
+        "totalMs": 49.40000000002328
       },
       "deepCheck": {
         "ok": true,
@@ -1941,7 +1941,7 @@
       "activeText": "",
       "performance": {
         "id": "student",
-        "durationMs": 641
+        "durationMs": 646
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -1961,7 +1961,7 @@
       "activeText": "",
       "performance": {
         "id": "teacher",
-        "durationMs": 630
+        "durationMs": 632
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -1981,7 +1981,7 @@
       "activeText": "",
       "performance": {
         "id": "targets",
-        "durationMs": 632
+        "durationMs": 627
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -2001,7 +2001,7 @@
       "activeText": "",
       "performance": {
         "id": "params",
-        "durationMs": 626
+        "durationMs": 625
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -2026,7 +2026,7 @@
       },
       "performance": {
         "id": "sql",
-        "durationMs": 425
+        "durationMs": 428
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -2053,7 +2053,7 @@
       },
       "performance": {
         "id": "cloud",
-        "durationMs": 1108
+        "durationMs": 1104
       },
       "cohortGuard": {
         "cohortId": "2022",
@@ -2076,347 +2076,347 @@
       "longTaskMs": 500
     },
     "strict": true,
-    "loginMs": 2453,
-    "appReadyMs": 2011,
-    "teacherAutoRestoreMs": 1,
+    "loginMs": 2866,
+    "appReadyMs": 2274,
+    "teacherAutoRestoreMs": 14,
     "moduleTimings": [
       {
         "id": "starter-hub",
-        "switchMs": 27.400000000023283,
-        "deepCheckMs": 14,
-        "totalMs": 41.40000000002328
+        "switchMs": 37.600000000034925,
+        "deepCheckMs": 27,
+        "totalMs": 64.60000000003492
       },
       {
         "id": "upload",
-        "switchMs": 25.10000000000582,
-        "deepCheckMs": 12,
-        "totalMs": 37.10000000000582
+        "switchMs": 37.09999999997672,
+        "deepCheckMs": 25,
+        "totalMs": 62.09999999997672
       },
       {
         "id": "data-quality",
-        "switchMs": 12,
-        "deepCheckMs": 5,
-        "totalMs": 17
+        "switchMs": 11.199999999953434,
+        "deepCheckMs": 8,
+        "totalMs": 19.199999999953434
       },
       {
         "id": "summary",
-        "switchMs": 35.70000000001164,
-        "deepCheckMs": 51,
-        "totalMs": 86.70000000001164
+        "switchMs": 36.79999999998836,
+        "deepCheckMs": 58,
+        "totalMs": 94.79999999998836
       },
       {
         "id": "analysis",
-        "switchMs": 23.5,
-        "deepCheckMs": 103,
-        "totalMs": 126.5
+        "switchMs": 38.199999999953434,
+        "deepCheckMs": 168,
+        "totalMs": 206.19999999995343
       },
       {
         "id": "high-score",
-        "switchMs": 10.900000000023283,
-        "deepCheckMs": 9,
-        "totalMs": 19.900000000023283
+        "switchMs": 15.100000000034925,
+        "deepCheckMs": 5,
+        "totalMs": 20.100000000034925
       },
       {
         "id": "county-teacher-portrait",
-        "switchMs": 8.700000000011642,
-        "deepCheckMs": 115,
-        "totalMs": 123.70000000001164
+        "switchMs": 12,
+        "deepCheckMs": 143,
+        "totalMs": 155
       },
       {
         "id": "county-school-horizontal",
-        "switchMs": 38.80000000001746,
-        "deepCheckMs": 9,
-        "totalMs": 47.80000000001746
+        "switchMs": 52.79999999998836,
+        "deepCheckMs": 14,
+        "totalMs": 66.79999999998836
       },
       {
         "id": "teacher-analysis",
-        "switchMs": 37.20000000001164,
-        "deepCheckMs": 172,
-        "totalMs": 209.20000000001164
+        "switchMs": 43.70000000001164,
+        "deepCheckMs": 244,
+        "totalMs": 287.70000000001164
       },
       {
         "id": "teacher-detail-comparison",
-        "switchMs": 8.400000000023283,
+        "switchMs": 10.899999999965075,
         "deepCheckMs": 155,
-        "totalMs": 163.40000000002328
+        "totalMs": 165.89999999996508
       },
       {
         "id": "teacher-pairing",
-        "switchMs": 14.200000000011642,
-        "deepCheckMs": 3,
-        "totalMs": 17.20000000001164
+        "switchMs": 23.399999999965075,
+        "deepCheckMs": 7,
+        "totalMs": 30.399999999965075
       },
       {
         "id": "teacher-township-ranking",
-        "switchMs": 5.399999999994179,
-        "deepCheckMs": 202,
-        "totalMs": 207.39999999999418
+        "switchMs": 7,
+        "deepCheckMs": 230,
+        "totalMs": 237
       },
       {
         "id": "segment-analysis",
-        "switchMs": 29.60000000000582,
-        "deepCheckMs": 6,
-        "totalMs": 35.60000000000582
+        "switchMs": 35.79999999998836,
+        "deepCheckMs": 43,
+        "totalMs": 78.79999999998836
       },
       {
         "id": "correlation-analysis",
-        "switchMs": 24.199999999982538,
-        "deepCheckMs": 207,
-        "totalMs": 231.19999999998254
+        "switchMs": 29.400000000023283,
+        "deepCheckMs": 221,
+        "totalMs": 250.40000000002328
       },
       {
         "id": "indicator",
-        "switchMs": 45.80000000001746,
-        "deepCheckMs": 128,
-        "totalMs": 173.80000000001746
+        "switchMs": 76.70000000001164,
+        "deepCheckMs": 152,
+        "totalMs": 228.70000000001164
       },
       {
         "id": "bottom3",
-        "switchMs": 10.299999999988358,
-        "deepCheckMs": 10,
-        "totalMs": 20.29999999998836
+        "switchMs": 16.099999999976717,
+        "deepCheckMs": 17,
+        "totalMs": 33.09999999997672
       },
       {
         "id": "marginal-push",
-        "switchMs": 30,
-        "deepCheckMs": 62,
-        "totalMs": 92
+        "switchMs": 33.79999999998836,
+        "deepCheckMs": 60,
+        "totalMs": 93.79999999998836
       },
       {
         "id": "seat-adjustment",
-        "switchMs": 45.80000000001746,
-        "deepCheckMs": 79,
-        "totalMs": 124.80000000001746
+        "switchMs": 76.89999999996508,
+        "deepCheckMs": 78,
+        "totalMs": 154.89999999996508
       },
       {
         "id": "progress-analysis",
-        "switchMs": 42.80000000001746,
-        "deepCheckMs": 202,
-        "totalMs": 244.80000000001746
+        "switchMs": 73.69999999995343,
+        "deepCheckMs": 171,
+        "totalMs": 244.69999999995343
       },
       {
         "id": "cohort-growth",
-        "switchMs": 12.900000000023283,
-        "deepCheckMs": 324,
-        "totalMs": 336.9000000000233
+        "switchMs": 29.399999999965075,
+        "deepCheckMs": 305,
+        "totalMs": 334.3999999999651
       },
       {
         "id": "report-generator",
-        "switchMs": 17.70000000001164,
-        "deepCheckMs": 326,
-        "totalMs": 343.70000000001164
+        "switchMs": 22.800000000046566,
+        "deepCheckMs": 339,
+        "totalMs": 361.80000000004657
       },
       {
         "id": "zhongkao-countdown",
-        "switchMs": 44.29999999998836,
-        "deepCheckMs": 12,
-        "totalMs": 56.29999999998836
+        "switchMs": 17.20000000001164,
+        "deepCheckMs": 15,
+        "totalMs": 32.20000000001164
       },
       {
         "id": "freshman-simulator",
-        "switchMs": 52.29999999998836,
-        "deepCheckMs": 481,
-        "totalMs": 533.2999999999884
+        "switchMs": 56.70000000001164,
+        "deepCheckMs": 395,
+        "totalMs": 451.70000000001164
       },
       {
         "id": "exam-arranger",
-        "switchMs": 17.79999999998836,
-        "deepCheckMs": 252,
-        "totalMs": 269.79999999998836
+        "switchMs": 23.79999999998836,
+        "deepCheckMs": 242,
+        "totalMs": 265.79999999998836
       },
       {
         "id": "grade-scheduler",
-        "switchMs": 11.60000000000582,
-        "deepCheckMs": 1276,
-        "totalMs": 1287.6000000000058
+        "switchMs": 14.600000000034925,
+        "deepCheckMs": 1565,
+        "totalMs": 1579.600000000035
       },
       {
         "id": "subject-balance",
-        "switchMs": 28.099999999976717,
-        "deepCheckMs": 246,
-        "totalMs": 274.0999999999767
+        "switchMs": 53.20000000001164,
+        "deepCheckMs": 365,
+        "totalMs": 418.20000000001164
       },
       {
         "id": "potential-analysis",
-        "switchMs": 26.199999999982538,
-        "deepCheckMs": 53,
-        "totalMs": 79.19999999998254
+        "switchMs": 62.29999999998836,
+        "deepCheckMs": 73,
+        "totalMs": 135.29999999998836
       },
       {
         "id": "mutual-aid",
-        "switchMs": 38.80000000001746,
-        "deepCheckMs": 2,
-        "totalMs": 40.80000000001746
+        "switchMs": 47.699999999953434,
+        "deepCheckMs": 19,
+        "totalMs": 66.69999999995343
       },
       {
         "id": "student-overview",
-        "switchMs": 39.29999999998836,
-        "deepCheckMs": 497,
-        "totalMs": 536.2999999999884
+        "switchMs": 56.09999999997672,
+        "deepCheckMs": 480,
+        "totalMs": 536.0999999999767
       },
       {
         "id": "blank-score-audit",
-        "switchMs": 10.599999999976717,
-        "deepCheckMs": 2,
-        "totalMs": 12.599999999976717
+        "switchMs": 12.899999999965075,
+        "deepCheckMs": 7,
+        "totalMs": 19.899999999965075
       },
       {
         "id": "student-details",
-        "switchMs": 18.70000000001164,
-        "deepCheckMs": 63,
-        "totalMs": 81.70000000001164
+        "switchMs": 19.400000000023283,
+        "deepCheckMs": 30,
+        "totalMs": 49.40000000002328
       }
     ],
     "dataManagerTimings": [
       {
         "id": "student",
-        "durationMs": 641
+        "durationMs": 646
       },
       {
         "id": "teacher",
-        "durationMs": 630
-      },
-      {
-        "id": "targets",
         "durationMs": 632
       },
       {
+        "id": "targets",
+        "durationMs": 627
+      },
+      {
         "id": "params",
-        "durationMs": 626
+        "durationMs": 625
       },
       {
         "id": "sql",
-        "durationMs": 425
+        "durationMs": 428
       },
       {
         "id": "cloud",
-        "durationMs": 1108
+        "durationMs": 1104
       }
     ],
     "budgetStatus": [
       {
         "label": "login",
-        "durationMs": 2453,
+        "durationMs": 2866,
         "budgetMs": 30000,
         "ok": true
       },
       {
         "label": "app-ready",
-        "durationMs": 2011,
+        "durationMs": 2274,
         "budgetMs": 15000,
         "ok": true
       },
       {
         "label": "switch:starter-hub",
-        "durationMs": 27.400000000023283,
+        "durationMs": 37.600000000034925,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:starter-hub",
-        "durationMs": 14,
+        "durationMs": 27,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:upload",
-        "durationMs": 25.10000000000582,
+        "durationMs": 37.09999999997672,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:upload",
-        "durationMs": 12,
+        "durationMs": 25,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:data-quality",
-        "durationMs": 12,
+        "durationMs": 11.199999999953434,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:data-quality",
-        "durationMs": 5,
+        "durationMs": 8,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:summary",
-        "durationMs": 35.70000000001164,
+        "durationMs": 36.79999999998836,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:summary",
-        "durationMs": 51,
+        "durationMs": 58,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:analysis",
-        "durationMs": 23.5,
+        "durationMs": 38.199999999953434,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:analysis",
-        "durationMs": 103,
+        "durationMs": 168,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:high-score",
-        "durationMs": 10.900000000023283,
+        "durationMs": 15.100000000034925,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:high-score",
-        "durationMs": 9,
+        "durationMs": 5,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:county-teacher-portrait",
-        "durationMs": 8.700000000011642,
+        "durationMs": 12,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:county-teacher-portrait",
-        "durationMs": 115,
+        "durationMs": 143,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:county-school-horizontal",
-        "durationMs": 38.80000000001746,
+        "durationMs": 52.79999999998836,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:county-school-horizontal",
-        "durationMs": 9,
+        "durationMs": 14,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:teacher-analysis",
-        "durationMs": 37.20000000001164,
+        "durationMs": 43.70000000001164,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:teacher-analysis",
-        "durationMs": 172,
+        "durationMs": 244,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:teacher-detail-comparison",
-        "durationMs": 8.400000000023283,
+        "durationMs": 10.899999999965075,
         "budgetMs": 1000,
         "ok": true
       },
@@ -2428,289 +2428,289 @@
       },
       {
         "label": "switch:teacher-pairing",
-        "durationMs": 14.200000000011642,
+        "durationMs": 23.399999999965075,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:teacher-pairing",
-        "durationMs": 3,
+        "durationMs": 7,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:teacher-township-ranking",
-        "durationMs": 5.399999999994179,
+        "durationMs": 7,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:teacher-township-ranking",
-        "durationMs": 202,
+        "durationMs": 230,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:segment-analysis",
-        "durationMs": 29.60000000000582,
+        "durationMs": 35.79999999998836,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:segment-analysis",
-        "durationMs": 6,
+        "durationMs": 43,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:correlation-analysis",
-        "durationMs": 24.199999999982538,
+        "durationMs": 29.400000000023283,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:correlation-analysis",
-        "durationMs": 207,
+        "durationMs": 221,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:indicator",
-        "durationMs": 45.80000000001746,
+        "durationMs": 76.70000000001164,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:indicator",
-        "durationMs": 128,
+        "durationMs": 152,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:bottom3",
-        "durationMs": 10.299999999988358,
+        "durationMs": 16.099999999976717,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:bottom3",
-        "durationMs": 10,
+        "durationMs": 17,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:marginal-push",
-        "durationMs": 30,
+        "durationMs": 33.79999999998836,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:marginal-push",
-        "durationMs": 62,
+        "durationMs": 60,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:seat-adjustment",
-        "durationMs": 45.80000000001746,
+        "durationMs": 76.89999999996508,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:seat-adjustment",
-        "durationMs": 79,
+        "durationMs": 78,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:progress-analysis",
-        "durationMs": 42.80000000001746,
+        "durationMs": 73.69999999995343,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:progress-analysis",
-        "durationMs": 202,
+        "durationMs": 171,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:cohort-growth",
-        "durationMs": 12.900000000023283,
+        "durationMs": 29.399999999965075,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:cohort-growth",
-        "durationMs": 324,
+        "durationMs": 305,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:report-generator",
-        "durationMs": 17.70000000001164,
+        "durationMs": 22.800000000046566,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:report-generator",
-        "durationMs": 326,
+        "durationMs": 339,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:zhongkao-countdown",
-        "durationMs": 44.29999999998836,
+        "durationMs": 17.20000000001164,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:zhongkao-countdown",
-        "durationMs": 12,
+        "durationMs": 15,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:freshman-simulator",
-        "durationMs": 52.29999999998836,
+        "durationMs": 56.70000000001164,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:freshman-simulator",
-        "durationMs": 481,
+        "durationMs": 395,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:exam-arranger",
-        "durationMs": 17.79999999998836,
+        "durationMs": 23.79999999998836,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:exam-arranger",
-        "durationMs": 252,
+        "durationMs": 242,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:grade-scheduler",
-        "durationMs": 11.60000000000582,
+        "durationMs": 14.600000000034925,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:grade-scheduler",
-        "durationMs": 1276,
+        "durationMs": 1565,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:subject-balance",
-        "durationMs": 28.099999999976717,
+        "durationMs": 53.20000000001164,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:subject-balance",
-        "durationMs": 246,
+        "durationMs": 365,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:potential-analysis",
-        "durationMs": 26.199999999982538,
+        "durationMs": 62.29999999998836,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:potential-analysis",
-        "durationMs": 53,
+        "durationMs": 73,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:mutual-aid",
-        "durationMs": 38.80000000001746,
+        "durationMs": 47.699999999953434,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:mutual-aid",
-        "durationMs": 2,
+        "durationMs": 19,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:student-overview",
-        "durationMs": 39.29999999998836,
+        "durationMs": 56.09999999997672,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:student-overview",
-        "durationMs": 497,
+        "durationMs": 480,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:blank-score-audit",
-        "durationMs": 10.599999999976717,
+        "durationMs": 12.899999999965075,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:blank-score-audit",
-        "durationMs": 2,
+        "durationMs": 7,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "switch:student-details",
-        "durationMs": 18.70000000001164,
+        "durationMs": 19.400000000023283,
         "budgetMs": 1000,
         "ok": true
       },
       {
         "label": "deep:student-details",
-        "durationMs": 63,
+        "durationMs": 30,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "dm:student",
-        "durationMs": 641,
+        "durationMs": 646,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "dm:teacher",
-        "durationMs": 630,
-        "budgetMs": 3000,
-        "ok": true
-      },
-      {
-        "label": "dm:targets",
         "durationMs": 632,
         "budgetMs": 3000,
         "ok": true
       },
       {
+        "label": "dm:targets",
+        "durationMs": 627,
+        "budgetMs": 3000,
+        "ok": true
+      },
+      {
         "label": "dm:params",
-        "durationMs": 626,
+        "durationMs": 625,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "dm:sql",
-        "durationMs": 425,
+        "durationMs": 428,
         "budgetMs": 3000,
         "ok": true
       },
       {
         "label": "dm:cloud",
-        "durationMs": 1108,
+        "durationMs": 1104,
         "budgetMs": 3000,
         "ok": true
       }
@@ -2718,48 +2718,26 @@
     "nativeLongTasks": [],
     "scheduledTasks": [
       {
-        "key": "module-entry:student-diagnosis-report-prewarm",
-        "type": "scheduled",
-        "durationMs": 0.7,
-        "blockedMs": 0.1,
-        "networkWaitMs": 0.6,
-        "queuedMs": 2600.2,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:23.535Z"
-      },
-      {
         "key": "module-entry:prerequisite-status-enter",
         "type": "scheduled",
         "durationMs": 0.2,
         "blockedMs": 0.2,
         "networkWaitMs": 0,
-        "queuedMs": 55.3,
+        "queuedMs": 87.1,
         "status": "ok",
         "phase": "smoke-switch:analysis",
-        "time": "2026-12-07T02:43:24.697Z"
+        "time": "2026-12-07T05:24:27.630Z"
       },
       {
         "key": "module-entry:summary-tables",
         "type": "scheduled",
-        "durationMs": 0.1,
-        "blockedMs": 0.1,
-        "networkWaitMs": 0,
-        "queuedMs": 56.1,
-        "status": "ok",
-        "phase": "smoke-switch:analysis",
-        "time": "2026-12-07T02:43:24.698Z"
-      },
-      {
-        "key": "module-entry:summary-auto-calculate",
-        "type": "scheduled",
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 142.2,
+        "queuedMs": 87.1,
         "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:24.784Z"
+        "phase": "smoke-switch:analysis",
+        "time": "2026-12-07T05:24:27.630Z"
       },
       {
         "key": "module-entry:analysis-entry-selects",
@@ -2767,10 +2745,65 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 171.5,
+        "queuedMs": 176.8,
         "status": "ok",
         "phase": "",
-        "time": "2026-12-07T02:43:24.930Z"
+        "time": "2026-12-07T05:24:27.819Z"
+      },
+      {
+        "key": "module-entry:county-analysis-render:county-teacher-portrait",
+        "type": "scheduled",
+        "durationMs": 2,
+        "blockedMs": 2,
+        "networkWaitMs": 0,
+        "queuedMs": 120.1,
+        "status": "ok",
+        "phase": "smoke-switch:county-school-horizontal",
+        "time": "2026-12-07T05:24:28.209Z"
+      },
+      {
+        "key": "module-entry:county-analysis-render:county-school-horizontal",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 155.6,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-analysis",
+        "time": "2026-12-07T05:24:28.496Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-render-work",
+        "type": "scheduled",
+        "durationMs": 114.4,
+        "blockedMs": 113.9,
+        "networkWaitMs": 0.5,
+        "queuedMs": 0,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-analysis",
+        "time": "2026-12-07T05:24:28.643Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-auto-render",
+        "type": "scheduled",
+        "durationMs": 115.1,
+        "blockedMs": 114.6,
+        "networkWaitMs": 0.5,
+        "queuedMs": 16.2,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-analysis",
+        "time": "2026-12-07T05:24:28.643Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-render-cards",
+        "type": "scheduled",
+        "durationMs": 14.1,
+        "blockedMs": 3.6,
+        "networkWaitMs": 10.5,
+        "queuedMs": 20,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-analysis",
+        "time": "2026-12-07T05:24:28.676Z"
       },
       {
         "key": "module-entry:macro-tables:analysis-tables",
@@ -2778,296 +2811,21 @@
         "durationMs": 0.1,
         "blockedMs": 0,
         "networkWaitMs": 0.1,
-        "queuedMs": 172.6,
+        "queuedMs": 1076.6,
         "status": "ok",
         "phase": "",
-        "time": "2026-12-07T02:43:24.931Z"
+        "time": "2026-12-07T05:24:28.718Z"
       },
       {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 1.4,
-        "blockedMs": 1.3,
-        "networkWaitMs": 0.1,
-        "queuedMs": 173.4,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:24.933Z"
-      },
-      {
-        "key": "module-entry:prerequisite-status-enter",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 174.8,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:24.933Z"
-      },
-      {
-        "key": "module-entry:county-analysis-render:county-teacher-portrait",
-        "type": "scheduled",
-        "durationMs": 1.3,
-        "blockedMs": 1.3,
-        "networkWaitMs": 0,
-        "queuedMs": 153,
-        "status": "ok",
-        "phase": "smoke-switch:county-school-horizontal",
-        "time": "2026-12-07T02:43:25.255Z"
-      },
-      {
-        "key": "module-entry:town-submodule-compare-ui",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 510.9,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:25.269Z"
-      },
-      {
-        "key": "module-entry:county-analysis-render:county-school-horizontal",
-        "type": "scheduled",
-        "durationMs": 0.1,
-        "blockedMs": 0.1,
-        "networkWaitMs": 0,
-        "queuedMs": 111.6,
-        "status": "ok",
-        "phase": "smoke-switch:teacher-analysis",
-        "time": "2026-12-07T02:43:25.365Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-render-work",
-        "type": "scheduled",
-        "durationMs": 64.5,
-        "blockedMs": 64.2,
-        "networkWaitMs": 0.3,
-        "queuedMs": 0,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-analysis",
-        "time": "2026-12-07T02:43:25.502Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-auto-render",
-        "type": "scheduled",
-        "durationMs": 65.3,
-        "blockedMs": 65,
-        "networkWaitMs": 0.3,
-        "queuedMs": 16,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-analysis",
-        "time": "2026-12-07T02:43:25.502Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-render-cards",
-        "type": "scheduled",
-        "durationMs": 8.2,
-        "blockedMs": 2.2,
-        "networkWaitMs": 6,
-        "queuedMs": 12,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-analysis",
-        "time": "2026-12-07T02:43:25.522Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 0.8,
-        "blockedMs": 0.5,
-        "networkWaitMs": 0.3,
-        "queuedMs": 177.9,
-        "status": "ok",
-        "phase": "smoke-switch:teacher-detail-comparison",
-        "time": "2026-12-07T02:43:25.591Z"
-      },
-      {
-        "key": "module-entry:prerequisite-status-enter",
-        "type": "scheduled",
-        "durationMs": 0.4,
-        "blockedMs": 0.3,
-        "networkWaitMs": 0.1,
-        "queuedMs": 178.8,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:25.592Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-render-work",
-        "type": "scheduled",
-        "durationMs": 26.1,
-        "blockedMs": 24.2,
-        "networkWaitMs": 1.9,
-        "queuedMs": 0,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-detail-comparison",
-        "time": "2026-12-07T02:43:25.701Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-auto-render",
-        "type": "scheduled",
-        "durationMs": 26.4,
-        "blockedMs": 24.5,
-        "networkWaitMs": 1.9,
-        "queuedMs": 16.2,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-detail-comparison",
-        "time": "2026-12-07T02:43:25.701Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 0.3,
-        "blockedMs": 0.3,
-        "networkWaitMs": 0,
-        "queuedMs": 165.9,
-        "status": "ok",
-        "phase": "smoke-switch:teacher-township-ranking",
-        "time": "2026-12-07T02:43:25.824Z"
-      },
-      {
-        "key": "module-entry:prerequisite-status-enter",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 208.5,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-township-ranking",
-        "time": "2026-12-07T02:43:25.866Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-role-visibility",
-        "type": "scheduled",
-        "durationMs": 0.1,
-        "blockedMs": 0,
-        "networkWaitMs": 0.1,
-        "queuedMs": 167.1,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-township-ranking",
-        "time": "2026-12-07T02:43:25.866Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-render-work",
+        "key": "module-entry:teacher-analysis-render-overview",
         "type": "scheduled",
         "durationMs": 0.2,
         "blockedMs": 0.1,
         "networkWaitMs": 0.1,
-        "queuedMs": 0,
+        "queuedMs": 160.1,
         "status": "ok",
-        "phase": "smoke-deep:teacher-township-ranking",
-        "time": "2026-12-07T02:43:25.931Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-auto-render",
-        "type": "scheduled",
-        "durationMs": 0.5,
-        "blockedMs": 0.5,
-        "networkWaitMs": 0,
-        "queuedMs": 16.1,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-township-ranking",
-        "time": "2026-12-07T02:43:25.931Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-render-township",
-        "type": "scheduled",
-        "durationMs": 31.1,
-        "blockedMs": 24.9,
-        "networkWaitMs": 6.2,
-        "queuedMs": 30.3,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-township-ranking",
-        "time": "2026-12-07T02:43:25.992Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-refresh-compare-selects",
-        "type": "scheduled",
-        "durationMs": 0.1,
-        "blockedMs": 0,
-        "networkWaitMs": 0.1,
-        "queuedMs": 542.4,
-        "status": "ok",
-        "phase": "smoke-deep:teacher-township-ranking",
-        "time": "2026-12-07T02:43:26.044Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 0.7,
-        "blockedMs": 0.7,
-        "networkWaitMs": 0,
-        "queuedMs": 152.5,
-        "status": "ok",
-        "phase": "smoke-switch:segment-analysis",
-        "time": "2026-12-07T02:43:26.067Z"
-      },
-      {
-        "key": "module-entry:prerequisite-status-enter",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 190.1,
-        "status": "ok",
-        "phase": "smoke-switch:segment-analysis",
-        "time": "2026-12-07T02:43:26.104Z"
-      },
-      {
-        "key": "module-entry:correlation-analysis-auto",
-        "type": "scheduled",
-        "durationMs": 0.4,
-        "blockedMs": 0.4,
-        "networkWaitMs": 0,
-        "queuedMs": 32.4,
-        "status": "ok",
-        "phase": "smoke-deep:correlation-analysis",
-        "time": "2026-12-07T02:43:26.314Z"
-      },
-      {
-        "key": "module-entry:teacher-analysis-role-visibility",
-        "type": "scheduled",
-        "durationMs": 0.2,
-        "blockedMs": 0.2,
-        "networkWaitMs": 0,
-        "queuedMs": 435.9,
-        "status": "ok",
-        "phase": "smoke-deep:correlation-analysis",
-        "time": "2026-12-07T02:43:26.367Z"
-      },
-      {
-        "key": "module-entry:indicator-results",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 109.9,
-        "status": "ok",
-        "phase": "smoke-deep:indicator",
-        "time": "2026-12-07T02:43:26.645Z"
-      },
-      {
-        "key": "module-entry:prerequisite-status-enter",
-        "type": "scheduled",
-        "durationMs": 0.2,
-        "blockedMs": 0.2,
-        "networkWaitMs": 0,
-        "queuedMs": 72.8,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:26.716Z"
-      },
-      {
-        "key": "module-entry:summary-tables",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 73.1,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:26.716Z"
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.802Z"
       },
       {
         "key": "module-entry:summary-auto-calculate",
@@ -3075,87 +2833,21 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 980.1,
+        "queuedMs": 1277.7,
         "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:27.623Z"
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.821Z"
       },
       {
         "key": "module-entry:town-submodule-compare-ui",
         "type": "scheduled",
-        "durationMs": 0.4,
-        "blockedMs": 0.3,
-        "networkWaitMs": 0.1,
-        "queuedMs": 980.3,
-        "status": "ok",
-        "phase": "",
-        "time": "2026-12-07T02:43:27.624Z"
-      },
-      {
-        "key": "module-entry:progress-analysis-controls",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 443.2,
-        "status": "ok",
-        "phase": "smoke-deep:cohort-growth",
-        "time": "2026-12-07T02:43:27.871Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 0.4,
-        "blockedMs": 0.3,
-        "networkWaitMs": 0.1,
-        "queuedMs": 141.3,
-        "status": "ok",
-        "phase": "smoke-deep:cohort-growth",
-        "time": "2026-12-07T02:43:27.884Z"
-      },
-      {
-        "key": "module-entry:prerequisite-status-enter",
-        "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 204.5,
-        "status": "ok",
-        "phase": "smoke-deep:cohort-growth",
-        "time": "2026-12-07T02:43:27.946Z"
-      },
-      {
-        "key": "module-entry:report-generator-runtime-prewarm",
-        "type": "scheduled",
-        "durationMs": 0.2,
+        "durationMs": 0.1,
         "blockedMs": 0.1,
-        "networkWaitMs": 0.1,
-        "queuedMs": 50,
-        "status": "ok",
-        "phase": "smoke-deep:report-generator",
-        "time": "2026-12-07T02:43:28.107Z"
-      },
-      {
-        "key": "module-entry:report-generator-selects",
-        "type": "scheduled",
-        "durationMs": 0.2,
-        "blockedMs": 0.2,
         "networkWaitMs": 0,
-        "queuedMs": 89.6,
+        "queuedMs": 1181,
         "status": "ok",
-        "phase": "smoke-deep:report-generator",
-        "time": "2026-12-07T02:43:28.147Z"
-      },
-      {
-        "key": "module-entry:student-diagnosis-runtime-prewarm",
-        "type": "scheduled",
-        "durationMs": 0.2,
-        "blockedMs": 0.2,
-        "networkWaitMs": 0,
-        "queuedMs": 678.2,
-        "status": "ok",
-        "phase": "smoke-deep:freshman-simulator",
-        "time": "2026-12-07T02:43:28.735Z"
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.823Z"
       },
       {
         "key": "module-entry:comparison-panel-collapse-enter",
@@ -3163,43 +2855,65 @@
         "durationMs": 0.6,
         "blockedMs": 0.5,
         "networkWaitMs": 0.1,
-        "queuedMs": 278.4,
+        "queuedMs": 327.8,
         "status": "ok",
-        "phase": "smoke-deep:freshman-simulator",
-        "time": "2026-12-07T02:43:28.917Z"
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.823Z"
       },
       {
         "key": "module-entry:prerequisite-status-enter",
         "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 279,
-        "status": "ok",
-        "phase": "smoke-deep:freshman-simulator",
-        "time": "2026-12-07T02:43:28.918Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 0.5,
-        "blockedMs": 0.5,
-        "networkWaitMs": 0,
-        "queuedMs": 160.1,
-        "status": "ok",
-        "phase": "smoke-deep:exam-arranger",
-        "time": "2026-12-07T02:43:29.378Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
-        "type": "scheduled",
-        "durationMs": 0.5,
-        "blockedMs": 0.3,
+        "durationMs": 0.6,
+        "blockedMs": 0.4,
         "networkWaitMs": 0.2,
-        "queuedMs": 476.5,
+        "queuedMs": 328.4,
         "status": "ok",
-        "phase": "smoke-deep:grade-scheduler",
-        "time": "2026-12-07T02:43:29.977Z"
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.824Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-role-visibility",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 181.9,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.824Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-render-work",
+        "type": "scheduled",
+        "durationMs": 35.5,
+        "blockedMs": 33.5,
+        "networkWaitMs": 2,
+        "queuedMs": 0,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.915Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-auto-render",
+        "type": "scheduled",
+        "durationMs": 35.9,
+        "blockedMs": 33.9,
+        "networkWaitMs": 2,
+        "queuedMs": 16.2,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-detail-comparison",
+        "time": "2026-12-07T05:24:28.915Z"
+      },
+      {
+        "key": "module-entry:comparison-panel-collapse-enter",
+        "type": "scheduled",
+        "durationMs": 0.4,
+        "blockedMs": 0.4,
+        "networkWaitMs": 0,
+        "queuedMs": 134.8,
+        "status": "ok",
+        "phase": "smoke-switch:teacher-pairing",
+        "time": "2026-12-07T05:24:28.997Z"
       },
       {
         "key": "module-entry:prerequisite-status-enter",
@@ -3207,43 +2921,208 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 477,
+        "queuedMs": 207.8,
         "status": "ok",
-        "phase": "smoke-deep:grade-scheduler",
-        "time": "2026-12-07T02:43:29.977Z"
+        "phase": "smoke-deep:teacher-township-ranking",
+        "time": "2026-12-07T05:24:29.070Z"
       },
       {
-        "key": "module-entry:student-diagnosis-report-prewarm",
+        "key": "module-entry:teacher-analysis-render-work",
         "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
-        "networkWaitMs": 0,
-        "queuedMs": 2611.7,
+        "durationMs": 0.2,
+        "blockedMs": 0.1,
+        "networkWaitMs": 0.1,
+        "queuedMs": 0.1,
         "status": "ok",
-        "phase": "smoke-deep:grade-scheduler",
-        "time": "2026-12-07T02:43:30.669Z"
+        "phase": "smoke-deep:teacher-township-ranking",
+        "time": "2026-12-07T05:24:29.142Z"
       },
       {
-        "key": "report-history-hydrate:银山实验|9.4|解洪旭|-::2022级-9年级-2025-2026-下学期-一模-2026-04-16|2022级-9年级-2025-2026-下学期-二模-2026-05-27::2022级-9年级-2025-2026-下学期-中考-2026-07-28",
-        "type": "scheduled",
-        "durationMs": 0.3,
-        "blockedMs": 0.3,
-        "networkWaitMs": 0,
-        "queuedMs": 3303.2,
-        "status": "ok",
-        "phase": "smoke-deep:student-overview",
-        "time": "2026-12-07T02:43:31.600Z"
-      },
-      {
-        "key": "module-entry:comparison-panel-collapse-enter",
+        "key": "module-entry:teacher-analysis-auto-render",
         "type": "scheduled",
         "durationMs": 0.5,
         "blockedMs": 0.4,
         "networkWaitMs": 0.1,
-        "queuedMs": 194.4,
+        "queuedMs": 16.1,
         "status": "ok",
-        "phase": "smoke-deep:student-overview",
-        "time": "2026-12-07T02:43:31.600Z"
+        "phase": "smoke-deep:teacher-township-ranking",
+        "time": "2026-12-07T05:24:29.142Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-refresh-compare-selects",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 520.2,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-township-ranking",
+        "time": "2026-12-07T05:24:29.162Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-render-township",
+        "type": "scheduled",
+        "durationMs": 55.3,
+        "blockedMs": 43.2,
+        "networkWaitMs": 12.1,
+        "queuedMs": 35.5,
+        "status": "ok",
+        "phase": "smoke-deep:teacher-township-ranking",
+        "time": "2026-12-07T05:24:29.233Z"
+      },
+      {
+        "key": "module-entry:correlation-analysis-auto",
+        "type": "scheduled",
+        "durationMs": 0.5,
+        "blockedMs": 0.5,
+        "networkWaitMs": 0,
+        "queuedMs": 32.1,
+        "status": "ok",
+        "phase": "smoke-deep:correlation-analysis",
+        "time": "2026-12-07T05:24:29.726Z"
+      },
+      {
+        "key": "module-entry:teacher-analysis-role-visibility",
+        "type": "scheduled",
+        "durationMs": 0.2,
+        "blockedMs": 0.2,
+        "networkWaitMs": 0,
+        "queuedMs": 873.4,
+        "status": "ok",
+        "phase": "smoke-deep:indicator",
+        "time": "2026-12-07T05:24:30.015Z"
+      },
+      {
+        "key": "module-entry:indicator-results",
+        "type": "scheduled",
+        "durationMs": 0.1,
+        "blockedMs": 0.1,
+        "networkWaitMs": 0,
+        "queuedMs": 136.3,
+        "status": "ok",
+        "phase": "smoke-deep:indicator",
+        "time": "2026-12-07T05:24:30.070Z"
+      },
+      {
+        "key": "module-entry:prerequisite-status-enter",
+        "type": "scheduled",
+        "durationMs": 0.1,
+        "blockedMs": 0.1,
+        "networkWaitMs": 0,
+        "queuedMs": 57.4,
+        "status": "ok",
+        "phase": "",
+        "time": "2026-12-07T05:24:30.125Z"
+      },
+      {
+        "key": "module-entry:summary-tables",
+        "type": "scheduled",
+        "durationMs": 13.7,
+        "blockedMs": 9.9,
+        "networkWaitMs": 3.8,
+        "queuedMs": 57.3,
+        "status": "ok",
+        "phase": "",
+        "time": "2026-12-07T05:24:30.139Z"
+      },
+      {
+        "key": "module-entry:macro-tables:bottom3-tables",
+        "type": "scheduled",
+        "durationMs": 0.1,
+        "blockedMs": 0.1,
+        "networkWaitMs": 0,
+        "queuedMs": 1022.4,
+        "status": "ok",
+        "phase": "smoke-switch:cohort-growth",
+        "time": "2026-12-07T05:24:31.257Z"
+      },
+      {
+        "key": "module-entry:summary-auto-calculate",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 1401.9,
+        "status": "ok",
+        "phase": "smoke-deep:cohort-growth",
+        "time": "2026-12-07T05:24:31.470Z"
+      },
+      {
+        "key": "module-entry:town-submodule-compare-ui",
+        "type": "scheduled",
+        "durationMs": 0.3,
+        "blockedMs": 0.2,
+        "networkWaitMs": 0.1,
+        "queuedMs": 1309.3,
+        "status": "ok",
+        "phase": "smoke-deep:cohort-growth",
+        "time": "2026-12-07T05:24:31.544Z"
+      },
+      {
+        "key": "module-entry:progress-analysis-controls",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 600.9,
+        "status": "ok",
+        "phase": "smoke-deep:cohort-growth",
+        "time": "2026-12-07T05:24:31.544Z"
+      },
+      {
+        "key": "module-entry:comparison-panel-collapse-enter",
+        "type": "scheduled",
+        "durationMs": 0.6,
+        "blockedMs": 0.5,
+        "networkWaitMs": 0.1,
+        "queuedMs": 173.8,
+        "status": "ok",
+        "phase": "smoke-deep:cohort-growth",
+        "time": "2026-12-07T05:24:31.638Z"
+      },
+      {
+        "key": "module-entry:prerequisite-status-enter",
+        "type": "scheduled",
+        "durationMs": 2.3,
+        "blockedMs": 2.3,
+        "networkWaitMs": 0,
+        "queuedMs": 174.5,
+        "status": "ok",
+        "phase": "smoke-deep:cohort-growth",
+        "time": "2026-12-07T05:24:31.640Z"
+      },
+      {
+        "key": "module-entry:report-generator-selects",
+        "type": "scheduled",
+        "durationMs": 0.3,
+        "blockedMs": 0.3,
+        "networkWaitMs": 0,
+        "queuedMs": 99,
+        "status": "ok",
+        "phase": "smoke-deep:report-generator",
+        "time": "2026-12-07T05:24:31.870Z"
+      },
+      {
+        "key": "module-entry:report-generator-runtime-prewarm",
+        "type": "scheduled",
+        "durationMs": 0.1,
+        "blockedMs": 0.1,
+        "networkWaitMs": 0,
+        "queuedMs": 306.6,
+        "status": "ok",
+        "phase": "",
+        "time": "2026-12-07T05:24:32.078Z"
+      },
+      {
+        "key": "module-entry:comparison-panel-collapse-enter",
+        "type": "scheduled",
+        "durationMs": 0.7,
+        "blockedMs": 0.5,
+        "networkWaitMs": 0.2,
+        "queuedMs": 307.2,
+        "status": "ok",
+        "phase": "",
+        "time": "2026-12-07T05:24:32.078Z"
       },
       {
         "key": "module-entry:prerequisite-status-enter",
@@ -3251,10 +3130,10 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 194.9,
+        "queuedMs": 308.1,
         "status": "ok",
-        "phase": "smoke-deep:student-overview",
-        "time": "2026-12-07T02:43:31.601Z"
+        "phase": "",
+        "time": "2026-12-07T05:24:32.079Z"
       },
       {
         "key": "module-entry:student-diagnosis-runtime-prewarm",
@@ -3262,10 +3141,87 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 501.3,
+        "queuedMs": 835.1,
+        "status": "ok",
+        "phase": "smoke-deep:freshman-simulator",
+        "time": "2026-12-07T05:24:32.606Z"
+      },
+      {
+        "key": "module-entry:comparison-panel-collapse-enter",
+        "type": "scheduled",
+        "durationMs": 0.8,
+        "blockedMs": 0.8,
+        "networkWaitMs": 0,
+        "queuedMs": 141,
+        "status": "ok",
+        "phase": "smoke-deep:exam-arranger",
+        "time": "2026-12-07T05:24:33.037Z"
+      },
+      {
+        "key": "module-entry:comparison-panel-collapse-enter",
+        "type": "scheduled",
+        "durationMs": 0.6,
+        "blockedMs": 0.5,
+        "networkWaitMs": 0.1,
+        "queuedMs": 632.7,
+        "status": "ok",
+        "phase": "smoke-deep:grade-scheduler",
+        "time": "2026-12-07T05:24:33.854Z"
+      },
+      {
+        "key": "module-entry:prerequisite-status-enter",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 634.4,
+        "status": "ok",
+        "phase": "smoke-deep:grade-scheduler",
+        "time": "2026-12-07T05:24:33.855Z"
+      },
+      {
+        "key": "module-entry:student-diagnosis-report-prewarm",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 2794.5,
+        "status": "ok",
+        "phase": "smoke-deep:grade-scheduler",
+        "time": "2026-12-07T05:24:34.565Z"
+      },
+      {
+        "key": "report-history-hydrate:银山实验|9.4|解洪旭|-::2022级-9年级-2025-2026-上学期-期末-2026-01-31|2022级-9年级-2025-2026-下学期-一模-2026-04-16::2022级-9年级-2025-2026-下学期-中考-2026-07-28",
+        "type": "scheduled",
+        "durationMs": 0.3,
+        "blockedMs": 0.3,
+        "networkWaitMs": 0,
+        "queuedMs": 3963.4,
         "status": "ok",
         "phase": "smoke-deep:student-overview",
-        "time": "2026-12-07T02:43:31.907Z"
+        "time": "2026-12-07T05:24:36.007Z"
+      },
+      {
+        "key": "module-entry:comparison-panel-collapse-enter",
+        "type": "scheduled",
+        "durationMs": 0.2,
+        "blockedMs": 0.2,
+        "networkWaitMs": 0,
+        "queuedMs": 235.7,
+        "status": "ok",
+        "phase": "smoke-deep:student-overview",
+        "time": "2026-12-07T05:24:36.065Z"
+      },
+      {
+        "key": "module-entry:prerequisite-status-enter",
+        "type": "scheduled",
+        "durationMs": 0,
+        "blockedMs": 0,
+        "networkWaitMs": 0,
+        "queuedMs": 235.9,
+        "status": "ok",
+        "phase": "smoke-deep:student-overview",
+        "time": "2026-12-07T05:24:36.065Z"
       },
       {
         "key": "module-entry:student-details-enter-init",
@@ -3273,21 +3229,21 @@
         "durationMs": 0.7,
         "blockedMs": 0.6,
         "networkWaitMs": 0.1,
-        "queuedMs": 88.5,
+        "queuedMs": 70.8,
         "status": "ok",
         "phase": "",
-        "time": "2026-12-07T02:43:32.173Z"
+        "time": "2026-12-07T05:24:36.484Z"
       },
       {
         "key": "data-manager-status-render",
         "type": "scheduled",
-        "durationMs": 4.8,
-        "blockedMs": 4.2,
-        "networkWaitMs": 0.6,
-        "queuedMs": 215.8,
+        "durationMs": 5.2,
+        "blockedMs": 4.5,
+        "networkWaitMs": 0.7,
+        "queuedMs": 201.1,
         "status": "ok",
         "phase": "smoke-dm:student",
-        "time": "2026-12-07T02:43:32.448Z"
+        "time": "2026-12-07T05:24:36.725Z"
       },
       {
         "key": "module-entry:student-details-render-primary",
@@ -3295,54 +3251,54 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 275.3,
+        "queuedMs": 282.4,
         "status": "ok",
         "phase": "smoke-dm:student",
-        "time": "2026-12-07T02:43:32.448Z"
+        "time": "2026-12-07T05:24:36.766Z"
       },
       {
         "key": "module-entry:comparison-panel-collapse-enter",
         "type": "scheduled",
-        "durationMs": 0.1,
-        "blockedMs": 0.1,
+        "durationMs": 0,
+        "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 174.3,
+        "queuedMs": 129.6,
         "status": "ok",
         "phase": "smoke-dm:student",
-        "time": "2026-12-07T02:43:32.561Z"
+        "time": "2026-12-07T05:24:36.847Z"
       },
       {
         "key": "module-entry:prerequisite-status-enter",
         "type": "scheduled",
-        "durationMs": 0.1,
+        "durationMs": 0,
         "blockedMs": 0,
-        "networkWaitMs": 0.1,
-        "queuedMs": 174.4,
+        "networkWaitMs": 0,
+        "queuedMs": 162.8,
         "status": "ok",
         "phase": "smoke-dm:student",
-        "time": "2026-12-07T02:43:32.561Z"
+        "time": "2026-12-07T05:24:36.880Z"
       },
       {
         "key": "module-entry:student-diagnosis-runtime-prewarm",
         "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
+        "durationMs": 0.1,
+        "blockedMs": 0.1,
         "networkWaitMs": 0,
-        "queuedMs": 501.8,
+        "queuedMs": 531.1,
         "status": "ok",
         "phase": "smoke-dm:student",
-        "time": "2026-12-07T02:43:32.674Z"
+        "time": "2026-12-07T05:24:37.014Z"
       },
       {
         "key": "data-manager-status-render",
         "type": "scheduled",
-        "durationMs": 1.4,
-        "blockedMs": 1,
+        "durationMs": 1.3,
+        "blockedMs": 0.9,
         "networkWaitMs": 0.4,
-        "queuedMs": 103.3,
+        "queuedMs": 95.9,
         "status": "ok",
         "phase": "smoke-dm:teacher",
-        "time": "2026-12-07T02:43:32.981Z"
+        "time": "2026-12-07T05:24:37.272Z"
       },
       {
         "key": "module-entry:student-details-render-fallback",
@@ -3350,10 +3306,10 @@
         "durationMs": 0.1,
         "blockedMs": 0.1,
         "networkWaitMs": 0,
-        "queuedMs": 900.1,
+        "queuedMs": 900.2,
         "status": "ok",
         "phase": "smoke-dm:teacher",
-        "time": "2026-12-07T02:43:33.073Z"
+        "time": "2026-12-07T05:24:37.384Z"
       },
       {
         "key": "module-entry:student-details-compare-selects",
@@ -3361,10 +3317,10 @@
         "durationMs": 0,
         "blockedMs": 0,
         "networkWaitMs": 0,
-        "queuedMs": 1423.9,
+        "queuedMs": 1438.8,
         "status": "ok",
         "phase": "smoke-dm:targets",
-        "time": "2026-12-07T02:43:33.597Z"
+        "time": "2026-12-07T05:24:37.922Z"
       },
       {
         "key": "data-manager-status-render",
@@ -3372,32 +3328,32 @@
         "durationMs": 0.2,
         "blockedMs": 0.2,
         "networkWaitMs": 0,
-        "queuedMs": 98.7,
+        "queuedMs": 100,
         "status": "ok",
         "phase": "smoke-dm:targets",
-        "time": "2026-12-07T02:43:33.637Z"
+        "time": "2026-12-07T05:24:37.963Z"
       },
       {
         "key": "module-entry:student-diagnosis-report-prewarm",
         "type": "scheduled",
-        "durationMs": 0,
-        "blockedMs": 0,
+        "durationMs": 0.1,
+        "blockedMs": 0.1,
         "networkWaitMs": 0,
-        "queuedMs": 2600.1,
+        "queuedMs": 2600.2,
         "status": "ok",
         "phase": "smoke-dm:params",
-        "time": "2026-12-07T02:43:34.772Z"
+        "time": "2026-12-07T05:24:39.083Z"
       },
       {
         "key": "data-manager-status-render",
         "type": "scheduled",
-        "durationMs": 2.4,
-        "blockedMs": 2.4,
+        "durationMs": 2.3,
+        "blockedMs": 2.3,
         "networkWaitMs": 0,
-        "queuedMs": 80.1,
+        "queuedMs": 80.2,
         "status": "ok",
         "phase": "smoke-dm:sql",
-        "time": "2026-12-07T02:43:34.910Z"
+        "time": "2026-12-07T05:24:39.244Z"
       },
       {
         "key": "data-manager-status-render",
@@ -3405,14 +3361,14 @@
         "durationMs": 0.2,
         "blockedMs": 0.2,
         "networkWaitMs": 0,
-        "queuedMs": 80.2,
+        "queuedMs": 80.1,
         "status": "ok",
         "phase": "smoke-dm:cloud",
-        "time": "2026-12-07T02:43:35.361Z"
+        "time": "2026-12-07T05:24:39.685Z"
       }
     ],
-    "maxScheduledTaskMs": 65.3,
-    "maxNetworkWaitMs": 6.2,
+    "maxScheduledTaskMs": 115.1,
+    "maxNetworkWaitMs": 12.1,
     "longTasks": [],
     "hotspotPrewarm": {
       "ok": true,
@@ -3438,76 +3394,76 @@
           "status": "loaded"
         }
       ],
-      "durationMs": 116
+      "durationMs": 107
     },
     "functionProfilerInstalled": [],
-    "totalMs": 21338,
+    "totalMs": 23938,
     "slowestModules": [
       {
         "id": "grade-scheduler",
-        "switchMs": 11.60000000000582,
-        "deepCheckMs": 1276,
-        "totalMs": 1287.6000000000058
+        "switchMs": 14.600000000034925,
+        "deepCheckMs": 1565,
+        "totalMs": 1579.600000000035
       },
       {
         "id": "student-overview",
-        "switchMs": 39.29999999998836,
-        "deepCheckMs": 497,
-        "totalMs": 536.2999999999884
+        "switchMs": 56.09999999997672,
+        "deepCheckMs": 480,
+        "totalMs": 536.0999999999767
       },
       {
         "id": "freshman-simulator",
-        "switchMs": 52.29999999998836,
-        "deepCheckMs": 481,
-        "totalMs": 533.2999999999884
-      },
-      {
-        "id": "report-generator",
-        "switchMs": 17.70000000001164,
-        "deepCheckMs": 326,
-        "totalMs": 343.70000000001164
-      },
-      {
-        "id": "cohort-growth",
-        "switchMs": 12.900000000023283,
-        "deepCheckMs": 324,
-        "totalMs": 336.9000000000233
+        "switchMs": 56.70000000001164,
+        "deepCheckMs": 395,
+        "totalMs": 451.70000000001164
       },
       {
         "id": "subject-balance",
-        "switchMs": 28.099999999976717,
-        "deepCheckMs": 246,
-        "totalMs": 274.0999999999767
+        "switchMs": 53.20000000001164,
+        "deepCheckMs": 365,
+        "totalMs": 418.20000000001164
+      },
+      {
+        "id": "report-generator",
+        "switchMs": 22.800000000046566,
+        "deepCheckMs": 339,
+        "totalMs": 361.80000000004657
+      },
+      {
+        "id": "cohort-growth",
+        "switchMs": 29.399999999965075,
+        "deepCheckMs": 305,
+        "totalMs": 334.3999999999651
+      },
+      {
+        "id": "teacher-analysis",
+        "switchMs": 43.70000000001164,
+        "deepCheckMs": 244,
+        "totalMs": 287.70000000001164
       },
       {
         "id": "exam-arranger",
-        "switchMs": 17.79999999998836,
-        "deepCheckMs": 252,
-        "totalMs": 269.79999999998836
-      },
-      {
-        "id": "progress-analysis",
-        "switchMs": 42.80000000001746,
-        "deepCheckMs": 202,
-        "totalMs": 244.80000000001746
+        "switchMs": 23.79999999998836,
+        "deepCheckMs": 242,
+        "totalMs": 265.79999999998836
       }
     ],
     "slowestDataManagerTabs": [
       {
         "id": "cloud",
-        "durationMs": 1108
+        "durationMs": 1104
       },
       {
         "id": "student",
-        "durationMs": 641
-      },
-      {
-        "id": "targets",
-        "durationMs": 632
+        "durationMs": 646
       },
       {
         "id": "teacher",
-        "durationMs": 630
+        "durationMs": 632
+      },
+      {
+        "id": "targets",
+        "durationMs": 627
       }
     ],
     "systemPerformanceSnapshot": {
@@ -3521,233 +3477,267 @@
       "nativeLongTasks": [
         {
           "key": "self",
-          "duration": 65,
-          "time": "2026-12-07T02:43:22.901Z"
+          "duration": 53,
+          "time": "2026-12-07T05:24:29.638Z",
+          "phase": "smoke-deep:correlation-analysis"
         },
         {
           "key": "self",
-          "duration": 231,
-          "time": "2026-12-07T02:43:23.183Z"
-        },
-        {
-          "key": "self",
-          "duration": 89,
-          "time": "2026-12-07T02:43:24.887Z",
-          "phase": "smoke-deep:analysis"
+          "duration": 79,
+          "time": "2026-12-07T05:24:29.907Z",
+          "phase": "smoke-switch:indicator"
         },
         {
           "key": "self",
           "duration": 80,
-          "time": "2026-12-07T02:43:25.087Z",
-          "phase": "smoke-deep:county-teacher-portrait"
+          "time": "2026-12-07T05:24:30.563Z",
+          "phase": "smoke-switch:seat-adjustment"
         },
         {
           "key": "self",
-          "duration": 60,
-          "time": "2026-12-07T02:43:25.202Z",
-          "phase": "smoke-switch:county-school-horizontal"
+          "duration": 76,
+          "time": "2026-12-07T05:24:30.830Z",
+          "phase": "smoke-switch:progress-analysis"
         },
         {
           "key": "self",
-          "duration": 55,
-          "time": "2026-12-07T02:43:25.356Z",
-          "phase": "smoke-switch:teacher-analysis"
+          "duration": 101,
+          "time": "2026-12-07T05:24:30.950Z"
         },
         {
           "key": "self",
-          "duration": 65,
-          "time": "2026-12-07T02:43:25.531Z",
-          "phase": "smoke-deep:teacher-analysis"
-        },
-        {
-          "key": "self",
-          "duration": 77,
-          "time": "2026-12-07T02:43:26.038Z",
-          "phase": "smoke-deep:teacher-township-ranking"
-        },
-        {
-          "key": "self",
-          "duration": 129,
-          "time": "2026-12-07T02:43:27.408Z",
+          "duration": 94,
+          "time": "2026-12-07T05:24:31.119Z",
           "phase": "smoke-deep:progress-analysis"
         },
         {
           "key": "self",
-          "duration": 62,
-          "time": "2026-12-07T02:43:27.408Z",
-          "phase": "smoke-deep:progress-analysis"
-        },
-        {
-          "key": "self",
-          "duration": 68,
-          "time": "2026-12-07T02:43:27.581Z",
-          "phase": "smoke-switch:cohort-growth"
-        },
-        {
-          "key": "self",
-          "duration": 107,
-          "time": "2026-12-07T02:43:27.747Z",
+          "duration": 88,
+          "time": "2026-12-07T05:24:31.469Z",
           "phase": "smoke-deep:cohort-growth"
         },
         {
           "key": "self",
-          "duration": 135,
-          "time": "2026-12-07T02:43:28.320Z",
+          "duration": 132,
+          "time": "2026-12-07T05:24:32.074Z",
           "phase": "smoke-deep:report-generator"
         },
         {
           "key": "self",
-          "duration": 54,
-          "time": "2026-12-07T02:43:28.563Z",
+          "duration": 58,
+          "time": "2026-12-07T05:24:32.292Z",
           "phase": "smoke-switch:freshman-simulator"
         },
         {
           "key": "self",
-          "duration": 55,
-          "time": "2026-12-07T02:43:28.907Z",
+          "duration": 61,
+          "time": "2026-12-07T05:24:32.493Z",
           "phase": "smoke-deep:freshman-simulator"
         },
         {
           "key": "self",
-          "duration": 377,
-          "time": "2026-12-07T02:43:29.956Z",
+          "duration": 61,
+          "time": "2026-12-07T05:24:32.675Z",
+          "phase": "smoke-deep:freshman-simulator"
+        },
+        {
+          "key": "self",
+          "duration": 488,
+          "time": "2026-12-07T05:24:33.802Z",
           "phase": "smoke-deep:grade-scheduler"
         },
         {
           "key": "self",
-          "duration": 304,
-          "time": "2026-12-07T02:43:30.540Z",
+          "duration": 433,
+          "time": "2026-12-07T05:24:34.517Z",
           "phase": "smoke-deep:grade-scheduler"
         },
         {
           "key": "self",
-          "duration": 67,
-          "time": "2026-12-07T02:43:30.997Z",
+          "duration": 56,
+          "time": "2026-12-07T05:24:34.794Z",
+          "phase": "smoke-switch:subject-balance"
+        },
+        {
+          "key": "self",
+          "duration": 124,
+          "time": "2026-12-07T05:24:35.163Z",
           "phase": "smoke-deep:subject-balance"
         },
         {
           "key": "self",
-          "duration": 121,
-          "time": "2026-12-07T02:43:30.997Z",
+          "duration": 234,
+          "time": "2026-12-07T05:24:35.163Z",
           "phase": "smoke-deep:subject-balance"
         },
         {
           "key": "self",
-          "duration": 80,
-          "time": "2026-12-07T02:43:31.535Z",
+          "duration": 72,
+          "time": "2026-12-07T05:24:35.318Z",
+          "phase": "smoke-switch:potential-analysis"
+        },
+        {
+          "key": "self",
+          "duration": 50,
+          "time": "2026-12-07T05:24:35.545Z",
+          "phase": "smoke-switch:mutual-aid"
+        },
+        {
+          "key": "self",
+          "duration": 60,
+          "time": "2026-12-07T05:24:35.730Z",
+          "phase": "smoke-switch:student-overview"
+        },
+        {
+          "key": "self",
+          "duration": 65,
+          "time": "2026-12-07T05:24:35.838Z",
           "phase": "smoke-deep:student-overview"
         }
       ],
       "scheduledTasks": [
         {
+          "key": "module-entry:student-details-enter-init",
+          "type": "scheduled",
+          "durationMs": 3.8,
+          "blockedMs": 3.1,
+          "networkWaitMs": 0.7,
+          "queuedMs": 65.1,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:23.490Z"
+        },
+        {
+          "key": "module-entry:comparison-panel-collapse-enter",
+          "type": "scheduled",
+          "durationMs": 0.6,
+          "blockedMs": 0.4,
+          "networkWaitMs": 0.2,
+          "queuedMs": 150,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:23.571Z"
+        },
+        {
           "key": "module-entry:prerequisite-status-enter",
           "type": "scheduled",
           "durationMs": 0.1,
           "blockedMs": 0,
           "networkWaitMs": 0.1,
-          "queuedMs": 165.5,
+          "queuedMs": 191,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:21.023Z"
+          "time": "2026-12-07T05:24:23.612Z"
         },
         {
           "key": "module-entry:student-details-county-runtime",
           "type": "scheduled",
-          "durationMs": 0.5,
+          "durationMs": 0.7,
           "blockedMs": 0.2,
-          "networkWaitMs": 0.3,
-          "queuedMs": 261.6,
+          "networkWaitMs": 0.5,
+          "queuedMs": 260.2,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:21.198Z"
+          "time": "2026-12-07T05:24:23.750Z"
         },
         {
           "key": "module-entry:student-details-render-primary",
           "type": "scheduled",
-          "durationMs": 61.1,
-          "blockedMs": 59.1,
-          "networkWaitMs": 2,
-          "queuedMs": 376.3,
+          "durationMs": 52.3,
+          "blockedMs": 50,
+          "networkWaitMs": 2.3,
+          "queuedMs": 273.4,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:21.374Z"
-        },
-        {
-          "key": "fetchCohortExamsToLocal",
-          "type": "queue",
-          "durationMs": 1476.4,
-          "blockedMs": 0.1,
-          "networkWaitMs": 1476.3,
-          "queuedMs": 41.6,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:21.737Z"
+          "time": "2026-12-07T05:24:23.815Z"
         },
         {
           "key": "module-entry:student-diagnosis-runtime-prewarm",
           "type": "scheduled",
-          "durationMs": 0.5,
+          "durationMs": 0.7,
           "blockedMs": 0.1,
-          "networkWaitMs": 0.4,
-          "queuedMs": 871.5,
+          "networkWaitMs": 0.6,
+          "queuedMs": 549.8,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:21.806Z"
+          "time": "2026-12-07T05:24:24.037Z"
         },
         {
           "key": "module-entry:student-details-render-fallback",
           "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
           "networkWaitMs": 0,
-          "queuedMs": 1282.2,
+          "queuedMs": 900.2,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:22.219Z"
+          "time": "2026-12-07T05:24:24.389Z"
+        },
+        {
+          "key": "fetchCohortExamsToLocal",
+          "type": "queue",
+          "durationMs": 1872,
+          "blockedMs": 0,
+          "networkWaitMs": 1872,
+          "queuedMs": 8.4,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:24.999Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0.2,
+          "blockedMs": 0.2,
+          "networkWaitMs": 0,
+          "queuedMs": 49.1,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:25.101Z"
+        },
+        {
+          "key": "module-entry:summary-tables",
+          "type": "scheduled",
+          "durationMs": 81.9,
+          "blockedMs": 69.4,
+          "networkWaitMs": 12.5,
+          "queuedMs": 49.1,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:25.183Z"
         },
         {
           "key": "module-entry:student-details-compare-selects",
           "type": "scheduled",
           "durationMs": 0.1,
-          "blockedMs": 0,
-          "networkWaitMs": 0.1,
-          "queuedMs": 1405.5,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:22.342Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.2,
+          "blockedMs": 0.1,
           "networkWaitMs": 0,
-          "queuedMs": 32.3,
+          "queuedMs": 1752.5,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:22.461Z"
+          "time": "2026-12-07T05:24:25.242Z"
         },
         {
-          "key": "module-entry:summary-tables",
+          "key": "module-entry:core-workflow-preheat",
           "type": "scheduled",
-          "durationMs": 45,
-          "blockedMs": 36.8,
-          "networkWaitMs": 8.2,
-          "queuedMs": 32.5,
+          "durationMs": 1.1,
+          "blockedMs": 0.1,
+          "networkWaitMs": 1,
+          "queuedMs": 2775,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:22.506Z"
+          "time": "2026-12-07T05:24:25.243Z"
         },
         {
           "key": "module-entry:summary-auto-calculate",
           "type": "scheduled",
-          "durationMs": 24.4,
-          "blockedMs": 0.3,
-          "networkWaitMs": 24.1,
-          "queuedMs": 179.4,
+          "durationMs": 18.7,
+          "blockedMs": 0.4,
+          "networkWaitMs": 18.3,
+          "queuedMs": 512.2,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:22.633Z"
+          "time": "2026-12-07T05:24:25.583Z"
         },
         {
           "key": "module-entry:comparison-panel-collapse-enter",
@@ -3755,285 +3745,54 @@
           "durationMs": 0.3,
           "blockedMs": 0.2,
           "networkWaitMs": 0.1,
-          "queuedMs": 215.4,
+          "queuedMs": 534.8,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:22.645Z"
+          "time": "2026-12-07T05:24:25.587Z"
         },
         {
-          "key": "module-entry:core-workflow-preheat",
+          "key": "module-entry:town-submodule-compare-ui",
           "type": "scheduled",
-          "durationMs": 0.6,
+          "durationMs": 0.5,
           "blockedMs": 0.1,
-          "networkWaitMs": 0.5,
-          "queuedMs": 2505.2,
+          "networkWaitMs": 0.4,
+          "queuedMs": 535.2,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:22.825Z"
+          "time": "2026-12-07T05:24:25.587Z"
         },
         {
           "key": "module-entry:analysis-entry-selects",
           "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
           "networkWaitMs": 0,
-          "queuedMs": 270.5,
+          "queuedMs": 77.1,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:23.193Z"
+          "time": "2026-12-07T05:24:25.817Z"
         },
         {
           "key": "module-entry:macro-tables:analysis-tables",
           "type": "scheduled",
-          "durationMs": 40.7,
-          "blockedMs": 36.6,
+          "durationMs": 20.5,
+          "blockedMs": 16.4,
           "networkWaitMs": 4.1,
-          "queuedMs": 273.5,
+          "queuedMs": 80.2,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:23.237Z"
-        },
-        {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 0.6,
-          "blockedMs": 0.5,
-          "networkWaitMs": 0.1,
-          "queuedMs": 369,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:23.274Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0,
-          "networkWaitMs": 0.1,
-          "queuedMs": 369.6,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:23.274Z"
-        },
-        {
-          "key": "module-entry:town-submodule-compare-ui",
-          "type": "scheduled",
-          "durationMs": 1,
-          "blockedMs": 0.2,
-          "networkWaitMs": 0.8,
-          "queuedMs": 420.1,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:23.325Z"
-        },
-        {
-          "key": "module-entry:student-diagnosis-report-prewarm",
-          "type": "scheduled",
-          "durationMs": 0.7,
-          "blockedMs": 0.1,
-          "networkWaitMs": 0.6,
-          "queuedMs": 2600.2,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:23.535Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.2,
-          "networkWaitMs": 0,
-          "queuedMs": 55.3,
-          "status": "ok",
-          "phase": "smoke-switch:analysis",
-          "time": "2026-12-07T02:43:24.697Z"
-        },
-        {
-          "key": "module-entry:summary-tables",
-          "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0.1,
-          "networkWaitMs": 0,
-          "queuedMs": 56.1,
-          "status": "ok",
-          "phase": "smoke-switch:analysis",
-          "time": "2026-12-07T02:43:24.698Z"
-        },
-        {
-          "key": "module-entry:summary-auto-calculate",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 142.2,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:24.784Z"
-        },
-        {
-          "key": "module-entry:analysis-entry-selects",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 171.5,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:24.930Z"
-        },
-        {
-          "key": "module-entry:macro-tables:analysis-tables",
-          "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0,
-          "networkWaitMs": 0.1,
-          "queuedMs": 172.6,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:24.931Z"
-        },
-        {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 1.4,
-          "blockedMs": 1.3,
-          "networkWaitMs": 0.1,
-          "queuedMs": 173.4,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:24.933Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 174.8,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:24.933Z"
-        },
-        {
-          "key": "module-entry:county-analysis-render:county-teacher-portrait",
-          "type": "scheduled",
-          "durationMs": 1.3,
-          "blockedMs": 1.3,
-          "networkWaitMs": 0,
-          "queuedMs": 153,
-          "status": "ok",
-          "phase": "smoke-switch:county-school-horizontal",
-          "time": "2026-12-07T02:43:25.255Z"
-        },
-        {
-          "key": "module-entry:town-submodule-compare-ui",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 510.9,
-          "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:25.269Z"
-        },
-        {
-          "key": "module-entry:county-analysis-render:county-school-horizontal",
-          "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0.1,
-          "networkWaitMs": 0,
-          "queuedMs": 111.6,
-          "status": "ok",
-          "phase": "smoke-switch:teacher-analysis",
-          "time": "2026-12-07T02:43:25.365Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-render-work",
-          "type": "scheduled",
-          "durationMs": 64.5,
-          "blockedMs": 64.2,
-          "networkWaitMs": 0.3,
-          "queuedMs": 0,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-analysis",
-          "time": "2026-12-07T02:43:25.502Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-auto-render",
-          "type": "scheduled",
-          "durationMs": 65.3,
-          "blockedMs": 65,
-          "networkWaitMs": 0.3,
-          "queuedMs": 16,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-analysis",
-          "time": "2026-12-07T02:43:25.502Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-render-cards",
-          "type": "scheduled",
-          "durationMs": 8.2,
-          "blockedMs": 2.2,
-          "networkWaitMs": 6,
-          "queuedMs": 12,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-analysis",
-          "time": "2026-12-07T02:43:25.522Z"
+          "time": "2026-12-07T05:24:25.840Z"
         },
         {
           "key": "module-entry:comparison-panel-collapse-enter",
           "type": "scheduled",
           "durationMs": 0.8,
-          "blockedMs": 0.5,
-          "networkWaitMs": 0.3,
-          "queuedMs": 177.9,
-          "status": "ok",
-          "phase": "smoke-switch:teacher-detail-comparison",
-          "time": "2026-12-07T02:43:25.591Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0.4,
-          "blockedMs": 0.3,
-          "networkWaitMs": 0.1,
-          "queuedMs": 178.8,
+          "blockedMs": 0.8,
+          "networkWaitMs": 0,
+          "queuedMs": 186.3,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:25.592Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-render-work",
-          "type": "scheduled",
-          "durationMs": 26.1,
-          "blockedMs": 24.2,
-          "networkWaitMs": 1.9,
-          "queuedMs": 0,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-detail-comparison",
-          "time": "2026-12-07T02:43:25.701Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-auto-render",
-          "type": "scheduled",
-          "durationMs": 26.4,
-          "blockedMs": 24.5,
-          "networkWaitMs": 1.9,
-          "queuedMs": 16.2,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-detail-comparison",
-          "time": "2026-12-07T02:43:25.701Z"
-        },
-        {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 0.3,
-          "blockedMs": 0.3,
-          "networkWaitMs": 0,
-          "queuedMs": 165.9,
-          "status": "ok",
-          "phase": "smoke-switch:teacher-township-ranking",
-          "time": "2026-12-07T02:43:25.824Z"
+          "time": "2026-12-07T05:24:25.903Z"
         },
         {
           "key": "module-entry:prerequisite-status-enter",
@@ -4041,131 +3800,43 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 208.5,
+          "queuedMs": 187.2,
           "status": "ok",
-          "phase": "smoke-deep:teacher-township-ranking",
-          "time": "2026-12-07T02:43:25.866Z"
+          "phase": "",
+          "time": "2026-12-07T05:24:25.903Z"
         },
         {
-          "key": "module-entry:teacher-analysis-role-visibility",
+          "key": "module-entry:student-diagnosis-report-prewarm",
           "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0,
-          "networkWaitMs": 0.1,
-          "queuedMs": 167.1,
+          "durationMs": 1.1,
+          "blockedMs": 0.2,
+          "networkWaitMs": 0.9,
+          "queuedMs": 2600.2,
           "status": "ok",
-          "phase": "smoke-deep:teacher-township-ranking",
-          "time": "2026-12-07T02:43:25.866Z"
+          "phase": "",
+          "time": "2026-12-07T05:24:26.088Z"
         },
         {
-          "key": "module-entry:teacher-analysis-render-work",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.1,
-          "networkWaitMs": 0.1,
-          "queuedMs": 0,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-township-ranking",
-          "time": "2026-12-07T02:43:25.931Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-auto-render",
+          "key": "module-entry:town-submodule-compare-ui",
           "type": "scheduled",
           "durationMs": 0.5,
-          "blockedMs": 0.5,
-          "networkWaitMs": 0,
-          "queuedMs": 16.1,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-township-ranking",
-          "time": "2026-12-07T02:43:25.931Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-render-township",
-          "type": "scheduled",
-          "durationMs": 31.1,
-          "blockedMs": 24.9,
-          "networkWaitMs": 6.2,
-          "queuedMs": 30.3,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-township-ranking",
-          "time": "2026-12-07T02:43:25.992Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-refresh-compare-selects",
-          "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0,
-          "networkWaitMs": 0.1,
-          "queuedMs": 542.4,
-          "status": "ok",
-          "phase": "smoke-deep:teacher-township-ranking",
-          "time": "2026-12-07T02:43:26.044Z"
-        },
-        {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 0.7,
-          "blockedMs": 0.7,
-          "networkWaitMs": 0,
-          "queuedMs": 152.5,
-          "status": "ok",
-          "phase": "smoke-switch:segment-analysis",
-          "time": "2026-12-07T02:43:26.067Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 190.1,
-          "status": "ok",
-          "phase": "smoke-switch:segment-analysis",
-          "time": "2026-12-07T02:43:26.104Z"
-        },
-        {
-          "key": "module-entry:correlation-analysis-auto",
-          "type": "scheduled",
-          "durationMs": 0.4,
-          "blockedMs": 0.4,
-          "networkWaitMs": 0,
-          "queuedMs": 32.4,
-          "status": "ok",
-          "phase": "smoke-deep:correlation-analysis",
-          "time": "2026-12-07T02:43:26.314Z"
-        },
-        {
-          "key": "module-entry:teacher-analysis-role-visibility",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.2,
-          "networkWaitMs": 0,
-          "queuedMs": 435.9,
-          "status": "ok",
-          "phase": "smoke-deep:correlation-analysis",
-          "time": "2026-12-07T02:43:26.367Z"
-        },
-        {
-          "key": "module-entry:indicator-results",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 109.9,
-          "status": "ok",
-          "phase": "smoke-deep:indicator",
-          "time": "2026-12-07T02:43:26.645Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.2,
-          "networkWaitMs": 0,
-          "queuedMs": 72.8,
+          "blockedMs": 0.3,
+          "networkWaitMs": 0.2,
+          "queuedMs": 420.2,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:26.716Z"
+          "time": "2026-12-07T05:24:26.137Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0.2,
+          "blockedMs": 0.2,
+          "networkWaitMs": 0,
+          "queuedMs": 87.1,
+          "status": "ok",
+          "phase": "smoke-switch:analysis",
+          "time": "2026-12-07T05:24:27.630Z"
         },
         {
           "key": "module-entry:summary-tables",
@@ -4173,10 +3844,98 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 73.1,
+          "queuedMs": 87.1,
+          "status": "ok",
+          "phase": "smoke-switch:analysis",
+          "time": "2026-12-07T05:24:27.630Z"
+        },
+        {
+          "key": "module-entry:analysis-entry-selects",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 176.8,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:26.716Z"
+          "time": "2026-12-07T05:24:27.819Z"
+        },
+        {
+          "key": "module-entry:county-analysis-render:county-teacher-portrait",
+          "type": "scheduled",
+          "durationMs": 2,
+          "blockedMs": 2,
+          "networkWaitMs": 0,
+          "queuedMs": 120.1,
+          "status": "ok",
+          "phase": "smoke-switch:county-school-horizontal",
+          "time": "2026-12-07T05:24:28.209Z"
+        },
+        {
+          "key": "module-entry:county-analysis-render:county-school-horizontal",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 155.6,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-analysis",
+          "time": "2026-12-07T05:24:28.496Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-render-work",
+          "type": "scheduled",
+          "durationMs": 114.4,
+          "blockedMs": 113.9,
+          "networkWaitMs": 0.5,
+          "queuedMs": 0,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-analysis",
+          "time": "2026-12-07T05:24:28.643Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-auto-render",
+          "type": "scheduled",
+          "durationMs": 115.1,
+          "blockedMs": 114.6,
+          "networkWaitMs": 0.5,
+          "queuedMs": 16.2,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-analysis",
+          "time": "2026-12-07T05:24:28.643Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-render-cards",
+          "type": "scheduled",
+          "durationMs": 14.1,
+          "blockedMs": 3.6,
+          "networkWaitMs": 10.5,
+          "queuedMs": 20,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-analysis",
+          "time": "2026-12-07T05:24:28.676Z"
+        },
+        {
+          "key": "module-entry:macro-tables:analysis-tables",
+          "type": "scheduled",
+          "durationMs": 0.1,
+          "blockedMs": 0,
+          "networkWaitMs": 0.1,
+          "queuedMs": 1076.6,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:28.718Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-render-overview",
+          "type": "scheduled",
+          "durationMs": 0.2,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0.1,
+          "queuedMs": 160.1,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.802Z"
         },
         {
           "key": "module-entry:summary-auto-calculate",
@@ -4184,21 +3943,230 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 980.1,
+          "queuedMs": 1277.7,
           "status": "ok",
-          "phase": "",
-          "time": "2026-12-07T02:43:27.623Z"
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.821Z"
         },
         {
           "key": "module-entry:town-submodule-compare-ui",
           "type": "scheduled",
-          "durationMs": 0.4,
-          "blockedMs": 0.3,
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0,
+          "queuedMs": 1181,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.823Z"
+        },
+        {
+          "key": "module-entry:comparison-panel-collapse-enter",
+          "type": "scheduled",
+          "durationMs": 0.6,
+          "blockedMs": 0.5,
           "networkWaitMs": 0.1,
-          "queuedMs": 980.3,
+          "queuedMs": 327.8,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.823Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0.6,
+          "blockedMs": 0.4,
+          "networkWaitMs": 0.2,
+          "queuedMs": 328.4,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.824Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-role-visibility",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 181.9,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.824Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-render-work",
+          "type": "scheduled",
+          "durationMs": 35.5,
+          "blockedMs": 33.5,
+          "networkWaitMs": 2,
+          "queuedMs": 0,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.915Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-auto-render",
+          "type": "scheduled",
+          "durationMs": 35.9,
+          "blockedMs": 33.9,
+          "networkWaitMs": 2,
+          "queuedMs": 16.2,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-detail-comparison",
+          "time": "2026-12-07T05:24:28.915Z"
+        },
+        {
+          "key": "module-entry:comparison-panel-collapse-enter",
+          "type": "scheduled",
+          "durationMs": 0.4,
+          "blockedMs": 0.4,
+          "networkWaitMs": 0,
+          "queuedMs": 134.8,
+          "status": "ok",
+          "phase": "smoke-switch:teacher-pairing",
+          "time": "2026-12-07T05:24:28.997Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 207.8,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-township-ranking",
+          "time": "2026-12-07T05:24:29.070Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-render-work",
+          "type": "scheduled",
+          "durationMs": 0.2,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0.1,
+          "queuedMs": 0.1,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-township-ranking",
+          "time": "2026-12-07T05:24:29.142Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-auto-render",
+          "type": "scheduled",
+          "durationMs": 0.5,
+          "blockedMs": 0.4,
+          "networkWaitMs": 0.1,
+          "queuedMs": 16.1,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-township-ranking",
+          "time": "2026-12-07T05:24:29.142Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-refresh-compare-selects",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 520.2,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-township-ranking",
+          "time": "2026-12-07T05:24:29.162Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-render-township",
+          "type": "scheduled",
+          "durationMs": 55.3,
+          "blockedMs": 43.2,
+          "networkWaitMs": 12.1,
+          "queuedMs": 35.5,
+          "status": "ok",
+          "phase": "smoke-deep:teacher-township-ranking",
+          "time": "2026-12-07T05:24:29.233Z"
+        },
+        {
+          "key": "module-entry:correlation-analysis-auto",
+          "type": "scheduled",
+          "durationMs": 0.5,
+          "blockedMs": 0.5,
+          "networkWaitMs": 0,
+          "queuedMs": 32.1,
+          "status": "ok",
+          "phase": "smoke-deep:correlation-analysis",
+          "time": "2026-12-07T05:24:29.726Z"
+        },
+        {
+          "key": "module-entry:teacher-analysis-role-visibility",
+          "type": "scheduled",
+          "durationMs": 0.2,
+          "blockedMs": 0.2,
+          "networkWaitMs": 0,
+          "queuedMs": 873.4,
+          "status": "ok",
+          "phase": "smoke-deep:indicator",
+          "time": "2026-12-07T05:24:30.015Z"
+        },
+        {
+          "key": "module-entry:indicator-results",
+          "type": "scheduled",
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0,
+          "queuedMs": 136.3,
+          "status": "ok",
+          "phase": "smoke-deep:indicator",
+          "time": "2026-12-07T05:24:30.070Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0,
+          "queuedMs": 57.4,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:27.624Z"
+          "time": "2026-12-07T05:24:30.125Z"
+        },
+        {
+          "key": "module-entry:summary-tables",
+          "type": "scheduled",
+          "durationMs": 13.7,
+          "blockedMs": 9.9,
+          "networkWaitMs": 3.8,
+          "queuedMs": 57.3,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:30.139Z"
+        },
+        {
+          "key": "module-entry:macro-tables:bottom3-tables",
+          "type": "scheduled",
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0,
+          "queuedMs": 1022.4,
+          "status": "ok",
+          "phase": "smoke-switch:cohort-growth",
+          "time": "2026-12-07T05:24:31.257Z"
+        },
+        {
+          "key": "module-entry:summary-auto-calculate",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 1401.9,
+          "status": "ok",
+          "phase": "smoke-deep:cohort-growth",
+          "time": "2026-12-07T05:24:31.470Z"
+        },
+        {
+          "key": "module-entry:town-submodule-compare-ui",
+          "type": "scheduled",
+          "durationMs": 0.3,
+          "blockedMs": 0.2,
+          "networkWaitMs": 0.1,
+          "queuedMs": 1309.3,
+          "status": "ok",
+          "phase": "smoke-deep:cohort-growth",
+          "time": "2026-12-07T05:24:31.544Z"
         },
         {
           "key": "module-entry:progress-analysis-controls",
@@ -4206,65 +4174,10 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 443.2,
+          "queuedMs": 600.9,
           "status": "ok",
           "phase": "smoke-deep:cohort-growth",
-          "time": "2026-12-07T02:43:27.871Z"
-        },
-        {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 0.4,
-          "blockedMs": 0.3,
-          "networkWaitMs": 0.1,
-          "queuedMs": 141.3,
-          "status": "ok",
-          "phase": "smoke-deep:cohort-growth",
-          "time": "2026-12-07T02:43:27.884Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 204.5,
-          "status": "ok",
-          "phase": "smoke-deep:cohort-growth",
-          "time": "2026-12-07T02:43:27.946Z"
-        },
-        {
-          "key": "module-entry:report-generator-runtime-prewarm",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.1,
-          "networkWaitMs": 0.1,
-          "queuedMs": 50,
-          "status": "ok",
-          "phase": "smoke-deep:report-generator",
-          "time": "2026-12-07T02:43:28.107Z"
-        },
-        {
-          "key": "module-entry:report-generator-selects",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.2,
-          "networkWaitMs": 0,
-          "queuedMs": 89.6,
-          "status": "ok",
-          "phase": "smoke-deep:report-generator",
-          "time": "2026-12-07T02:43:28.147Z"
-        },
-        {
-          "key": "module-entry:student-diagnosis-runtime-prewarm",
-          "type": "scheduled",
-          "durationMs": 0.2,
-          "blockedMs": 0.2,
-          "networkWaitMs": 0,
-          "queuedMs": 678.2,
-          "status": "ok",
-          "phase": "smoke-deep:freshman-simulator",
-          "time": "2026-12-07T02:43:28.735Z"
+          "time": "2026-12-07T05:24:31.544Z"
         },
         {
           "key": "module-entry:comparison-panel-collapse-enter",
@@ -4272,87 +4185,54 @@
           "durationMs": 0.6,
           "blockedMs": 0.5,
           "networkWaitMs": 0.1,
-          "queuedMs": 278.4,
+          "queuedMs": 173.8,
           "status": "ok",
-          "phase": "smoke-deep:freshman-simulator",
-          "time": "2026-12-07T02:43:28.917Z"
+          "phase": "smoke-deep:cohort-growth",
+          "time": "2026-12-07T05:24:31.638Z"
         },
         {
           "key": "module-entry:prerequisite-status-enter",
           "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
+          "durationMs": 2.3,
+          "blockedMs": 2.3,
           "networkWaitMs": 0,
-          "queuedMs": 279,
+          "queuedMs": 174.5,
           "status": "ok",
-          "phase": "smoke-deep:freshman-simulator",
-          "time": "2026-12-07T02:43:28.918Z"
+          "phase": "smoke-deep:cohort-growth",
+          "time": "2026-12-07T05:24:31.640Z"
         },
         {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 0.5,
-          "blockedMs": 0.5,
-          "networkWaitMs": 0,
-          "queuedMs": 160.1,
-          "status": "ok",
-          "phase": "smoke-deep:exam-arranger",
-          "time": "2026-12-07T02:43:29.378Z"
-        },
-        {
-          "key": "module-entry:comparison-panel-collapse-enter",
-          "type": "scheduled",
-          "durationMs": 0.5,
-          "blockedMs": 0.3,
-          "networkWaitMs": 0.2,
-          "queuedMs": 476.5,
-          "status": "ok",
-          "phase": "smoke-deep:grade-scheduler",
-          "time": "2026-12-07T02:43:29.977Z"
-        },
-        {
-          "key": "module-entry:prerequisite-status-enter",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 477,
-          "status": "ok",
-          "phase": "smoke-deep:grade-scheduler",
-          "time": "2026-12-07T02:43:29.977Z"
-        },
-        {
-          "key": "module-entry:student-diagnosis-report-prewarm",
-          "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
-          "networkWaitMs": 0,
-          "queuedMs": 2611.7,
-          "status": "ok",
-          "phase": "smoke-deep:grade-scheduler",
-          "time": "2026-12-07T02:43:30.669Z"
-        },
-        {
-          "key": "report-history-hydrate:银山实验|9.4|解洪旭|-::2022级-9年级-2025-2026-下学期-一模-2026-04-16|2022级-9年级-2025-2026-下学期-二模-2026-05-27::2022级-9年级-2025-2026-下学期-中考-2026-07-28",
+          "key": "module-entry:report-generator-selects",
           "type": "scheduled",
           "durationMs": 0.3,
           "blockedMs": 0.3,
           "networkWaitMs": 0,
-          "queuedMs": 3303.2,
+          "queuedMs": 99,
           "status": "ok",
-          "phase": "smoke-deep:student-overview",
-          "time": "2026-12-07T02:43:31.600Z"
+          "phase": "smoke-deep:report-generator",
+          "time": "2026-12-07T05:24:31.870Z"
+        },
+        {
+          "key": "module-entry:report-generator-runtime-prewarm",
+          "type": "scheduled",
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
+          "networkWaitMs": 0,
+          "queuedMs": 306.6,
+          "status": "ok",
+          "phase": "",
+          "time": "2026-12-07T05:24:32.078Z"
         },
         {
           "key": "module-entry:comparison-panel-collapse-enter",
           "type": "scheduled",
-          "durationMs": 0.5,
-          "blockedMs": 0.4,
-          "networkWaitMs": 0.1,
-          "queuedMs": 194.4,
+          "durationMs": 0.7,
+          "blockedMs": 0.5,
+          "networkWaitMs": 0.2,
+          "queuedMs": 307.2,
           "status": "ok",
-          "phase": "smoke-deep:student-overview",
-          "time": "2026-12-07T02:43:31.600Z"
+          "phase": "",
+          "time": "2026-12-07T05:24:32.078Z"
         },
         {
           "key": "module-entry:prerequisite-status-enter",
@@ -4360,10 +4240,10 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 194.9,
+          "queuedMs": 308.1,
           "status": "ok",
-          "phase": "smoke-deep:student-overview",
-          "time": "2026-12-07T02:43:31.601Z"
+          "phase": "",
+          "time": "2026-12-07T05:24:32.079Z"
         },
         {
           "key": "module-entry:student-diagnosis-runtime-prewarm",
@@ -4371,10 +4251,87 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 501.3,
+          "queuedMs": 835.1,
+          "status": "ok",
+          "phase": "smoke-deep:freshman-simulator",
+          "time": "2026-12-07T05:24:32.606Z"
+        },
+        {
+          "key": "module-entry:comparison-panel-collapse-enter",
+          "type": "scheduled",
+          "durationMs": 0.8,
+          "blockedMs": 0.8,
+          "networkWaitMs": 0,
+          "queuedMs": 141,
+          "status": "ok",
+          "phase": "smoke-deep:exam-arranger",
+          "time": "2026-12-07T05:24:33.037Z"
+        },
+        {
+          "key": "module-entry:comparison-panel-collapse-enter",
+          "type": "scheduled",
+          "durationMs": 0.6,
+          "blockedMs": 0.5,
+          "networkWaitMs": 0.1,
+          "queuedMs": 632.7,
+          "status": "ok",
+          "phase": "smoke-deep:grade-scheduler",
+          "time": "2026-12-07T05:24:33.854Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 634.4,
+          "status": "ok",
+          "phase": "smoke-deep:grade-scheduler",
+          "time": "2026-12-07T05:24:33.855Z"
+        },
+        {
+          "key": "module-entry:student-diagnosis-report-prewarm",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 2794.5,
+          "status": "ok",
+          "phase": "smoke-deep:grade-scheduler",
+          "time": "2026-12-07T05:24:34.565Z"
+        },
+        {
+          "key": "report-history-hydrate:银山实验|9.4|解洪旭|-::2022级-9年级-2025-2026-上学期-期末-2026-01-31|2022级-9年级-2025-2026-下学期-一模-2026-04-16::2022级-9年级-2025-2026-下学期-中考-2026-07-28",
+          "type": "scheduled",
+          "durationMs": 0.3,
+          "blockedMs": 0.3,
+          "networkWaitMs": 0,
+          "queuedMs": 3963.4,
           "status": "ok",
           "phase": "smoke-deep:student-overview",
-          "time": "2026-12-07T02:43:31.907Z"
+          "time": "2026-12-07T05:24:36.007Z"
+        },
+        {
+          "key": "module-entry:comparison-panel-collapse-enter",
+          "type": "scheduled",
+          "durationMs": 0.2,
+          "blockedMs": 0.2,
+          "networkWaitMs": 0,
+          "queuedMs": 235.7,
+          "status": "ok",
+          "phase": "smoke-deep:student-overview",
+          "time": "2026-12-07T05:24:36.065Z"
+        },
+        {
+          "key": "module-entry:prerequisite-status-enter",
+          "type": "scheduled",
+          "durationMs": 0,
+          "blockedMs": 0,
+          "networkWaitMs": 0,
+          "queuedMs": 235.9,
+          "status": "ok",
+          "phase": "smoke-deep:student-overview",
+          "time": "2026-12-07T05:24:36.065Z"
         },
         {
           "key": "module-entry:student-details-enter-init",
@@ -4382,21 +4339,21 @@
           "durationMs": 0.7,
           "blockedMs": 0.6,
           "networkWaitMs": 0.1,
-          "queuedMs": 88.5,
+          "queuedMs": 70.8,
           "status": "ok",
           "phase": "",
-          "time": "2026-12-07T02:43:32.173Z"
+          "time": "2026-12-07T05:24:36.484Z"
         },
         {
           "key": "data-manager-status-render",
           "type": "scheduled",
-          "durationMs": 4.8,
-          "blockedMs": 4.2,
-          "networkWaitMs": 0.6,
-          "queuedMs": 215.8,
+          "durationMs": 5.2,
+          "blockedMs": 4.5,
+          "networkWaitMs": 0.7,
+          "queuedMs": 201.1,
           "status": "ok",
           "phase": "smoke-dm:student",
-          "time": "2026-12-07T02:43:32.448Z"
+          "time": "2026-12-07T05:24:36.725Z"
         },
         {
           "key": "module-entry:student-details-render-primary",
@@ -4404,54 +4361,54 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 275.3,
+          "queuedMs": 282.4,
           "status": "ok",
           "phase": "smoke-dm:student",
-          "time": "2026-12-07T02:43:32.448Z"
+          "time": "2026-12-07T05:24:36.766Z"
         },
         {
           "key": "module-entry:comparison-panel-collapse-enter",
           "type": "scheduled",
-          "durationMs": 0.1,
-          "blockedMs": 0.1,
+          "durationMs": 0,
+          "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 174.3,
+          "queuedMs": 129.6,
           "status": "ok",
           "phase": "smoke-dm:student",
-          "time": "2026-12-07T02:43:32.561Z"
+          "time": "2026-12-07T05:24:36.847Z"
         },
         {
           "key": "module-entry:prerequisite-status-enter",
           "type": "scheduled",
-          "durationMs": 0.1,
+          "durationMs": 0,
           "blockedMs": 0,
-          "networkWaitMs": 0.1,
-          "queuedMs": 174.4,
+          "networkWaitMs": 0,
+          "queuedMs": 162.8,
           "status": "ok",
           "phase": "smoke-dm:student",
-          "time": "2026-12-07T02:43:32.561Z"
+          "time": "2026-12-07T05:24:36.880Z"
         },
         {
           "key": "module-entry:student-diagnosis-runtime-prewarm",
           "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
           "networkWaitMs": 0,
-          "queuedMs": 501.8,
+          "queuedMs": 531.1,
           "status": "ok",
           "phase": "smoke-dm:student",
-          "time": "2026-12-07T02:43:32.674Z"
+          "time": "2026-12-07T05:24:37.014Z"
         },
         {
           "key": "data-manager-status-render",
           "type": "scheduled",
-          "durationMs": 1.4,
-          "blockedMs": 1,
+          "durationMs": 1.3,
+          "blockedMs": 0.9,
           "networkWaitMs": 0.4,
-          "queuedMs": 103.3,
+          "queuedMs": 95.9,
           "status": "ok",
           "phase": "smoke-dm:teacher",
-          "time": "2026-12-07T02:43:32.981Z"
+          "time": "2026-12-07T05:24:37.272Z"
         },
         {
           "key": "module-entry:student-details-render-fallback",
@@ -4459,10 +4416,10 @@
           "durationMs": 0.1,
           "blockedMs": 0.1,
           "networkWaitMs": 0,
-          "queuedMs": 900.1,
+          "queuedMs": 900.2,
           "status": "ok",
           "phase": "smoke-dm:teacher",
-          "time": "2026-12-07T02:43:33.073Z"
+          "time": "2026-12-07T05:24:37.384Z"
         },
         {
           "key": "module-entry:student-details-compare-selects",
@@ -4470,10 +4427,10 @@
           "durationMs": 0,
           "blockedMs": 0,
           "networkWaitMs": 0,
-          "queuedMs": 1423.9,
+          "queuedMs": 1438.8,
           "status": "ok",
           "phase": "smoke-dm:targets",
-          "time": "2026-12-07T02:43:33.597Z"
+          "time": "2026-12-07T05:24:37.922Z"
         },
         {
           "key": "data-manager-status-render",
@@ -4481,32 +4438,32 @@
           "durationMs": 0.2,
           "blockedMs": 0.2,
           "networkWaitMs": 0,
-          "queuedMs": 98.7,
+          "queuedMs": 100,
           "status": "ok",
           "phase": "smoke-dm:targets",
-          "time": "2026-12-07T02:43:33.637Z"
+          "time": "2026-12-07T05:24:37.963Z"
         },
         {
           "key": "module-entry:student-diagnosis-report-prewarm",
           "type": "scheduled",
-          "durationMs": 0,
-          "blockedMs": 0,
+          "durationMs": 0.1,
+          "blockedMs": 0.1,
           "networkWaitMs": 0,
-          "queuedMs": 2600.1,
+          "queuedMs": 2600.2,
           "status": "ok",
           "phase": "smoke-dm:params",
-          "time": "2026-12-07T02:43:34.772Z"
+          "time": "2026-12-07T05:24:39.083Z"
         },
         {
           "key": "data-manager-status-render",
           "type": "scheduled",
-          "durationMs": 2.4,
-          "blockedMs": 2.4,
+          "durationMs": 2.3,
+          "blockedMs": 2.3,
           "networkWaitMs": 0,
-          "queuedMs": 80.1,
+          "queuedMs": 80.2,
           "status": "ok",
           "phase": "smoke-dm:sql",
-          "time": "2026-12-07T02:43:34.910Z"
+          "time": "2026-12-07T05:24:39.244Z"
         },
         {
           "key": "data-manager-status-render",
@@ -4514,129 +4471,130 @@
           "durationMs": 0.2,
           "blockedMs": 0.2,
           "networkWaitMs": 0,
-          "queuedMs": 80.2,
+          "queuedMs": 80.1,
           "status": "ok",
           "phase": "smoke-dm:cloud",
-          "time": "2026-12-07T02:43:35.361Z"
+          "time": "2026-12-07T05:24:39.685Z"
         }
       ],
       "longTasks": [
         {
           "key": "self",
-          "duration": 65,
-          "time": "2026-12-07T02:43:22.901Z"
+          "duration": 53,
+          "time": "2026-12-07T05:24:29.638Z",
+          "phase": "smoke-deep:correlation-analysis"
         },
         {
           "key": "self",
-          "duration": 231,
-          "time": "2026-12-07T02:43:23.183Z"
-        },
-        {
-          "key": "self",
-          "duration": 89,
-          "time": "2026-12-07T02:43:24.887Z",
-          "phase": "smoke-deep:analysis"
+          "duration": 79,
+          "time": "2026-12-07T05:24:29.907Z",
+          "phase": "smoke-switch:indicator"
         },
         {
           "key": "self",
           "duration": 80,
-          "time": "2026-12-07T02:43:25.087Z",
-          "phase": "smoke-deep:county-teacher-portrait"
+          "time": "2026-12-07T05:24:30.563Z",
+          "phase": "smoke-switch:seat-adjustment"
         },
         {
           "key": "self",
-          "duration": 60,
-          "time": "2026-12-07T02:43:25.202Z",
-          "phase": "smoke-switch:county-school-horizontal"
+          "duration": 76,
+          "time": "2026-12-07T05:24:30.830Z",
+          "phase": "smoke-switch:progress-analysis"
         },
         {
           "key": "self",
-          "duration": 55,
-          "time": "2026-12-07T02:43:25.356Z",
-          "phase": "smoke-switch:teacher-analysis"
+          "duration": 101,
+          "time": "2026-12-07T05:24:30.950Z"
         },
         {
           "key": "self",
-          "duration": 65,
-          "time": "2026-12-07T02:43:25.531Z",
-          "phase": "smoke-deep:teacher-analysis"
-        },
-        {
-          "key": "self",
-          "duration": 77,
-          "time": "2026-12-07T02:43:26.038Z",
-          "phase": "smoke-deep:teacher-township-ranking"
-        },
-        {
-          "key": "self",
-          "duration": 129,
-          "time": "2026-12-07T02:43:27.408Z",
+          "duration": 94,
+          "time": "2026-12-07T05:24:31.119Z",
           "phase": "smoke-deep:progress-analysis"
         },
         {
           "key": "self",
-          "duration": 62,
-          "time": "2026-12-07T02:43:27.408Z",
-          "phase": "smoke-deep:progress-analysis"
-        },
-        {
-          "key": "self",
-          "duration": 68,
-          "time": "2026-12-07T02:43:27.581Z",
-          "phase": "smoke-switch:cohort-growth"
-        },
-        {
-          "key": "self",
-          "duration": 107,
-          "time": "2026-12-07T02:43:27.747Z",
+          "duration": 88,
+          "time": "2026-12-07T05:24:31.469Z",
           "phase": "smoke-deep:cohort-growth"
         },
         {
           "key": "self",
-          "duration": 135,
-          "time": "2026-12-07T02:43:28.320Z",
+          "duration": 132,
+          "time": "2026-12-07T05:24:32.074Z",
           "phase": "smoke-deep:report-generator"
         },
         {
           "key": "self",
-          "duration": 54,
-          "time": "2026-12-07T02:43:28.563Z",
+          "duration": 58,
+          "time": "2026-12-07T05:24:32.292Z",
           "phase": "smoke-switch:freshman-simulator"
         },
         {
           "key": "self",
-          "duration": 55,
-          "time": "2026-12-07T02:43:28.907Z",
+          "duration": 61,
+          "time": "2026-12-07T05:24:32.493Z",
           "phase": "smoke-deep:freshman-simulator"
         },
         {
           "key": "self",
-          "duration": 377,
-          "time": "2026-12-07T02:43:29.956Z",
+          "duration": 61,
+          "time": "2026-12-07T05:24:32.675Z",
+          "phase": "smoke-deep:freshman-simulator"
+        },
+        {
+          "key": "self",
+          "duration": 488,
+          "time": "2026-12-07T05:24:33.802Z",
           "phase": "smoke-deep:grade-scheduler"
         },
         {
           "key": "self",
-          "duration": 304,
-          "time": "2026-12-07T02:43:30.540Z",
+          "duration": 433,
+          "time": "2026-12-07T05:24:34.517Z",
           "phase": "smoke-deep:grade-scheduler"
         },
         {
           "key": "self",
-          "duration": 67,
-          "time": "2026-12-07T02:43:30.997Z",
+          "duration": 56,
+          "time": "2026-12-07T05:24:34.794Z",
+          "phase": "smoke-switch:subject-balance"
+        },
+        {
+          "key": "self",
+          "duration": 124,
+          "time": "2026-12-07T05:24:35.163Z",
           "phase": "smoke-deep:subject-balance"
         },
         {
           "key": "self",
-          "duration": 121,
-          "time": "2026-12-07T02:43:30.997Z",
+          "duration": 234,
+          "time": "2026-12-07T05:24:35.163Z",
           "phase": "smoke-deep:subject-balance"
         },
         {
           "key": "self",
-          "duration": 80,
-          "time": "2026-12-07T02:43:31.535Z",
+          "duration": 72,
+          "time": "2026-12-07T05:24:35.318Z",
+          "phase": "smoke-switch:potential-analysis"
+        },
+        {
+          "key": "self",
+          "duration": 50,
+          "time": "2026-12-07T05:24:35.545Z",
+          "phase": "smoke-switch:mutual-aid"
+        },
+        {
+          "key": "self",
+          "duration": 60,
+          "time": "2026-12-07T05:24:35.730Z",
+          "phase": "smoke-switch:student-overview"
+        },
+        {
+          "key": "self",
+          "duration": 65,
+          "time": "2026-12-07T05:24:35.838Z",
           "phase": "smoke-deep:student-overview"
         }
       ]
