@@ -240,8 +240,8 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
     <script defer src="./assets/js/gateway-session-runtime.js"></script>
     <script defer src="./assets/js/edge-gateway-runtime.js"></script>
     <script defer src="./assets/js/login-shell-state-runtime.js"></script>
-    <script defer src="./assets/js/boot-runtime-runtime-ae89fc83334b.js"></script>
-    <script defer src="./assets/js/service-worker-runtime-runtime-ae89fc83334b.js"></script>
+    <script defer src="./assets/js/boot-runtime-runtime-0ceaee3621c5.js"></script>
+    <script defer src="./assets/js/service-worker-runtime-runtime-0ceaee3621c5.js"></script>
     <script defer src="./assets/js/mobile-skeleton-runtime.js"></script>
     <script defer src="./assets/js/mobile-haptic-runtime.js"></script>
     <script defer src="./assets/js/mobile-table-scroll-runtime.js"></script>
@@ -3797,22 +3797,31 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
                     <p class="adm-sub">基于成绩与任课数据批量生成一次性临时密码账号，首次登录强制改密</p>
                 </div>
                 <div class="adm-head-actions">
-                    <button type="button" class="btn btn-gray btn-sm" data-ui-action="open-account-manager"><i class="ti ti-user-search"></i> 搜索账号</button>
                     <button type="button" class="btn btn-gray btn-sm" data-ui-action="admin-view-logs"><i class="ti ti-history"></i> 操作日志</button>
                     <button type="button" class="modal-close-btn" aria-label="关闭管理员面板" data-close-modal="admin-modal">&times;</button>
                 </div>
             </div>
 
             <div class="adm-tabs" role="tablist" aria-label="账号管理功能分区">
-                <button type="button" class="adm-tab is-active" role="tab" aria-selected="true" data-ui-action="admin-switch-tab" data-ui-value="batch" data-admin-tab="batch"><i class="ti ti-users-plus"></i> 批量生成</button>
+                <button type="button" class="adm-tab is-active" role="tab" aria-selected="true" data-ui-action="admin-switch-tab" data-ui-value="directory" data-admin-tab="directory"><i class="ti ti-address-book"></i> 云端账号管理</button>
+                <button type="button" class="adm-tab" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="batch" data-admin-tab="batch"><i class="ti ti-users-plus"></i> 批量生成</button>
                 <button type="button" class="adm-tab" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="manual" data-admin-tab="manual"><i class="ti ti-user-edit"></i> 添加与导入</button>
                 <button type="button" class="adm-tab" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="cloud" data-admin-tab="cloud"><i class="ti ti-cloud-cog"></i> 备份与迁移</button>
                 <button type="button" class="adm-tab adm-tab--danger" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="security" data-admin-tab="security"><i class="ti ti-lock-cog"></i> 安全与危险区</button>
             </div>
 
             <div class="adm-body">
+                <!-- Panel 0: 云端账号管理（全量查看/查找/编辑/改密/停用/迁移/删除） -->
+                <div class="adm-panel is-active" data-admin-panel="directory">
+                    <div class="adm-card">
+                        <div id="admin-cloud-accounts-root">
+                            <div class="adm-empty">正在加载云端账号管理模块…</div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Panel 1: 批量生成与分发 -->
-                <div class="adm-panel is-active" data-admin-panel="batch">
+                <div class="adm-panel" data-admin-panel="batch" hidden>
                     <div class="adm-card">
                         <div class="adm-card-head">
                             <div>

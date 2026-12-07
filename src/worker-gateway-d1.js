@@ -9,10 +9,11 @@ import {
   buildSessionCookie, clearSessionCookie, revokeSession
 } from './worker-auth.js';
 import {
-  handleAccountSearch, handleLoginSessionList,
+  handleAccountSearch, handleAccountListAll, handleLoginSessionList,
   handleAccountUpdate, handleAccountResetPassword, handleAccountChangePassword,
   handleAccountExport, handleAccountUpsertMany,
-  handleAccountDeleteNonAdmin, handleAccountMigrationStatus
+  handleAccountDeleteNonAdmin, handleAccountSetStatus, handleAccountDelete,
+  handleAccountBatchMigrate, handleAccountMigrationStatus
 } from './worker-accounts.js';
 import {
   handleAliasList, handleAliasSave,
@@ -319,6 +320,7 @@ async function routeGatewayAction(request, env, body, ctx) {
     case 'version.update': return handleVersionUpdate(request, db, session, payload);
     case 'version.delete': return handleVersionDelete(request, db, session, payload);
     case 'account.search': return handleAccountSearch(request, db, session, payload);
+    case 'account.list_all': return handleAccountListAll(request, db, session, payload);
     case 'account.login_sessions': return handleLoginSessionList(request, db, session, payload);
     case 'account.update': return handleAccountUpdate(request, db, session, payload);
     case 'account.reset_password': return handleAccountResetPassword(request, db, session, payload);
@@ -326,6 +328,9 @@ async function routeGatewayAction(request, env, body, ctx) {
     case 'account.export': return handleAccountExport(request, db, session);
     case 'account.upsert_many': return handleAccountUpsertMany(request, db, session, payload);
     case 'account.delete_non_admin': return handleAccountDeleteNonAdmin(request, db, session);
+    case 'account.set_status': return handleAccountSetStatus(request, db, session, payload);
+    case 'account.delete': return handleAccountDelete(request, db, session, payload);
+    case 'account.batch_migrate': return handleAccountBatchMigrate(request, db, session, payload);
     case 'account.migration_status': return handleAccountMigrationStatus(request, db, session);
     case 'teacher_change.submit': return handleTeacherChangeSubmit(request, db, session, payload);
     case 'teacher_change.list': return handleTeacherChangeList(request, db, session, payload);

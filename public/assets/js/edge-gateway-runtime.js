@@ -255,6 +255,23 @@ const edgeGateway = Object.assign(root.EdgeGateway || {}, {
             keyword: String(keyword || '').trim()
         }, payload || {}));
     },
+    listAllAccounts: async function (payload = {}) {
+        return await this.request('account.list_all', payload || {});
+    },
+    setAccountsStatus: async function (usernames, isActive) {
+        return await this.request('account.set_status', {
+            usernames: Array.isArray(usernames) ? usernames : [usernames],
+            is_active: Boolean(isActive)
+        });
+    },
+    deleteAccounts: async function (usernames) {
+        return await this.request('account.delete', {
+            usernames: Array.isArray(usernames) ? usernames : [usernames]
+        });
+    },
+    batchMigrateAccounts: async function (payload = {}) {
+        return await this.request('account.batch_migrate', payload || {});
+    },
     listLoginSessions: async function (payload = {}) {
         return await this.request('account.login_sessions', payload || {});
     },

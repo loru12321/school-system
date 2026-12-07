@@ -315,6 +315,172 @@ export async function handleAccountDeleteNonAdmin(request, db, session) {
   return jsonResponse(200, { ok: true, count: Number(result?.meta?.changes || 0) }, request);
 }
 
+export async function handleAccountListAll(request, db, session, payload = {}) {
+  if (!canSearchAccounts(session)) return forbidden(request, 'No permission to list accounts');
+  const includeInactive = payload?.include_inactive !== false && canBulkManageAccounts(session);
+  const clauses = [];
+  const bindings = [];
+  if (!includeInactive) {
+    clauses.push('is_active = 1');
+  }
+  if (!isAdmin(session)) {
+    clauses.push('school = ?');
+    bindings.push(normalizeText(session.school));
+  }
+  const whereSql = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
+  const sql = `
+    SELECT ${ACCOUNT_LIST_COLUMNS} FROM system_users
+    ${whereSql}
+    ORDER BY is_active DESC, school ASC, role ASC, class_name ASC, username ASC
+    LIMIT 10000
+  `;
+  const rows = await queryRows(db, sql, bindings, normalizeDbAccountRow);
+  const records = rows
+    .filter((row) => accountVisible(session, row))
+    .map((row) => ({
+      ...sanitizeAccountRecord(row),
+      is_active: Number(row?.is_active ?? 1) !== 0,
+      last_login_at: normalizeText(row?.last_login_at) || null,
+      updated_at: normalizeText(row?.updated_at) || null
+    }));
+  return jsonResponse(200, { ok: true, records, total: records.length }, request);
+}
+
+export async function handleAccountSetStatus(request, db, session, payload = {}) {
+  if (!canBulkManageAccounts(session)) return forbidden(request, 'No permission to change account status');
+  const rawList = Array.isArray(payload.usernames) ? payload.usernames : (payload.username ? [payload.username] : []);
+  const usernames = Array.from(new Set(rawList.map((u) => normalizeText(u)).filter(Boolean)));
+  if (!usernames.length) return badRequest(request, 'usernames is required');
+  if (usernames.length > 200) return badRequest(request, '单次最多操作 200 个账号');
+  const nextActive = payload.is_active === false || Number(payload.is_active) === 0 ? 0 : 1;
+  const now = new Date().toISOString();
+  const statements = [];
+  const affected = [];
+  for (const username of usernames) {
+    const existing = await getSystemUserRow(db, username, { includeInactive: true });
+    if (!existing) continue;
+    if (!accountEditable(session, existing)) return forbidden(request, `无权操作账号 ${username}`);
+    if (!nextActive && (normalizeText(existing.role) === 'admin' || normalizeText(existing.username) === normalizeText(session.username))) {
+      return forbidden(request, `不能停用管理员或当前登录账号 (${username})`);
+    }
+    statements.push(
+      db.prepare('UPDATE system_users SET is_active = ?, updated_at = ? WHERE username = ?')
+        .bind(nextActive, now, username)
+    );
+    affected.push(username);
+  }
+  if (statements.length) await db.batch(statements);
+  if (!nextActive && affected.length) {
+    await revokeUserSessions(db, affected, { exceptSessionId: session.session_id });
+  }
+  return jsonResponse(200, { ok: true, count: affected.length, is_active: Boolean(nextActive) }, request);
+}
+
+export async function handleAccountDelete(request, db, session, payload = {}) {
+  if (!canBulkManageAccounts(session)) return forbidden(request, 'No permission to delete accounts');
+  const rawList = Array.isArray(payload.usernames) ? payload.usernames : (payload.username ? [payload.username] : []);
+  const usernames = Array.from(new Set(rawList.map((u) => normalizeText(u)).filter(Boolean)));
+  if (!usernames.length) return badRequest(request, 'usernames is required');
+  if (usernames.length > 200) return badRequest(request, '单次最多删除 200 个账号');
+  const statements = [];
+  const affected = [];
+  for (const username of usernames) {
+    const existing = await getSystemUserRow(db, username, { includeInactive: true });
+    if (!existing) continue;
+    if (!accountEditable(session, existing)) return forbidden(request, `无权删除账号 ${username}`);
+    if (normalizeText(existing.role) === 'admin' || normalizeText(existing.username) === normalizeText(session.username)) {
+      return forbidden(request, `不能删除管理员或当前登录账号 (${username})`);
+    }
+    statements.push(db.prepare('DELETE FROM system_users WHERE username = ?').bind(username));
+    affected.push(username);
+  }
+  if (statements.length) await db.batch(statements);
+  if (affected.length) {
+    await revokeUserSessions(db, affected, { exceptSessionId: session.session_id });
+  }
+  return jsonResponse(200, { ok: true, count: affected.length }, request);
+}
+
+export async function handleAccountBatchMigrate(request, db, session, payload = {}) {
+  if (!canBulkManageAccounts(session)) return forbidden(request, 'No permission to migrate accounts');
+  const rawList = Array.isArray(payload.usernames) ? payload.usernames : [];
+  const usernames = Array.from(new Set(rawList.map((u) => normalizeText(u)).filter(Boolean)));
+  if (!usernames.length) return badRequest(request, '请至少选择一个账号');
+  if (usernames.length > 500) return badRequest(request, '单次批量迁移上限为 500 个账号');
+
+  const targetSchool = normalizeText(payload.target_school);
+  const targetClass = normalizeText(payload.target_class);
+  const replaceFrom = normalizeText(payload.class_replace_from);
+  const replaceTo = normalizeText(payload.class_replace_to);
+  const targetRole = normalizeText(payload.target_role);
+  const targetRoles = Array.isArray(payload.target_roles)
+    ? payload.target_roles.map((r) => normalizeText(r)).filter(Boolean)
+    : [];
+
+  if (!targetSchool && !targetClass && !replaceFrom && !targetRole) {
+    return badRequest(request, '请至少填写一项迁移目标（学校、班级、班号前缀替换或角色）');
+  }
+  if (!isAdmin(session) && targetSchool && targetSchool !== normalizeText(session.school)) {
+    return forbidden(request, '仅管理员可跨校迁移账号');
+  }
+  if (!isAdmin(session) && (targetRole === 'admin' || targetRole === 'director')) {
+    return forbidden(request, '仅管理员可将账号调整为管理员或教务主任');
+  }
+
+  const now = new Date().toISOString();
+  const statements = [];
+  let updatedCount = 0;
+  let skippedCount = 0;
+
+  for (const username of usernames) {
+    const existing = await getSystemUserRow(db, username, { includeInactive: true });
+    if (!existing) { skippedCount += 1; continue; }
+    if (!accountEditable(session, existing)) return forbidden(request, `无权迁移账号 ${username}`);
+    if (normalizeText(existing.role) === 'admin') { skippedCount += 1; continue; }
+
+    const prevRole = normalizeText(existing.role) || 'teacher';
+    const nextRole = targetRole || prevRole;
+    let nextSchool = targetSchool || normalizeText(existing.school);
+    let nextClass = normalizeText(existing.class_name);
+    if (targetClass) {
+      nextClass = targetClass;
+    } else if (replaceFrom && nextClass.startsWith(replaceFrom)) {
+      nextClass = replaceTo + nextClass.slice(replaceFrom.length);
+    }
+    if (nextRole === 'teacher' && !nextClass) nextClass = '教师';
+    if (nextRole === 'director' || nextRole === 'admin') nextClass = '';
+    if (nextRole === 'admin') nextSchool = '系统';
+
+    const existingRoles = Array.isArray(existing.roles) ? existing.roles.map((r) => normalizeText(r)).filter(Boolean) : [prevRole];
+    const nextRoles = targetRoles.length
+      ? Array.from(new Set([nextRole, ...targetRoles]))
+      : (targetRole
+        ? (nextRole === 'class_teacher' ? ['class_teacher', 'teacher'] : [nextRole])
+        : existingRoles);
+
+    const roleError = validateAssignedRoles(session, {
+      username,
+      role: nextRole,
+      roles: nextRoles,
+      school: nextSchool,
+      class_name: nextClass
+    }, existingRoles);
+    if (roleError) return forbidden(request, `${username}: ${roleError}`);
+
+    statements.push(
+      db.prepare(`
+        UPDATE system_users
+        SET role = ?, roles_json = ?, school = ?, class_name = ?, updated_at = ?
+        WHERE username = ?
+      `).bind(nextRole, JSON.stringify(nextRoles), nextSchool, nextClass, now, username)
+    );
+    updatedCount += 1;
+  }
+
+  if (statements.length) await db.batch(statements);
+  return jsonResponse(200, { ok: true, count: updatedCount, skipped: skippedCount }, request);
+}
+
 export async function handleAccountMigrationStatus(request, db, session) {
   if (!canBulkManageAccounts(session)) return forbidden(request, 'No permission to view migration status');
   const summary = await db.prepare(`

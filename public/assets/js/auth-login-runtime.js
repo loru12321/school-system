@@ -2162,6 +2162,9 @@ window.openAdminCloudAccountModal = function () {
     if (window.Auth && typeof window.Auth.refreshCloudAccountMigrationStatus === 'function') {
         window.Auth.refreshCloudAccountMigrationStatus();
     }
+    if (typeof window.ensureCloudAccountsWorkbenchLoaded === 'function') {
+        window.ensureCloudAccountsWorkbenchLoaded(false);
+    }
 };
 
 window.RoleManager = {
