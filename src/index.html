@@ -240,8 +240,8 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
     <script defer src="./assets/js/gateway-session-runtime.js"></script>
     <script defer src="./assets/js/edge-gateway-runtime.js"></script>
     <script defer src="./assets/js/login-shell-state-runtime.js"></script>
-    <script defer src="./assets/js/boot-runtime-runtime-25245784c2fb.js"></script>
-    <script defer src="./assets/js/service-worker-runtime-runtime-25245784c2fb.js"></script>
+    <script defer src="./assets/js/boot-runtime-runtime-01458011e623.js"></script>
+    <script defer src="./assets/js/service-worker-runtime-runtime-01458011e623.js"></script>
     <script defer src="./assets/js/mobile-skeleton-runtime.js"></script>
     <script defer src="./assets/js/mobile-haptic-runtime.js"></script>
     <script defer src="./assets/js/mobile-table-scroll-runtime.js"></script>
@@ -3790,193 +3790,181 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
         </div>
     </div>
     <div id="admin-modal" class="modal" style="display: none; z-index: 60000;">
-        <div class="modal-content" style="max-width: 600px;"> <!-- 稍微调宽一点 -->
-            <div
-                style="display:flex; justify-content:space-between; align-items:flex-start; gap:18px; border-bottom:1px solid #e2e8f0; padding-bottom:14px; margin-bottom:14px; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <h3 style="color:#b91c1c; margin:0;"><i class="ti ti-shield-lock"></i> 账号管理</h3>
-                    <!-- 新增：查看日志按钮 -->
-                    <button type="button" data-ui-action="admin-view-logs"
-                        style="font-size:12px; background:#fff; border:1px solid #ccc; padding:4px 8px; border-radius:4px; cursor:pointer; display:flex; align-items:center; gap:4px;">
-                        <i class="ti ti-history"></i> 操作日志
-                    </button>
+        <div class="modal-content adm-shell">
+            <div class="adm-header">
+                <div class="adm-title-group">
+                    <h3 class="adm-title"><i class="ti ti-shield-lock"></i> 账号生成与管理工作台</h3>
+                    <p class="adm-sub">基于成绩与任课数据批量生成一次性临时密码账号，首次登录强制改密</p>
                 </div>
-                <button type="button" class="modal-close-btn" aria-label="关闭管理员面板"
-                    data-close-modal="admin-modal">&times;</button>
+                <div class="adm-head-actions">
+                    <button type="button" class="btn btn-gray btn-sm" data-ui-action="open-account-manager"><i class="ti ti-user-search"></i> 搜索账号</button>
+                    <button type="button" class="btn btn-gray btn-sm" data-ui-action="admin-view-logs"><i class="ti ti-history"></i> 操作日志</button>
+                    <button type="button" class="modal-close-btn" aria-label="关闭管理员面板" data-close-modal="admin-modal">&times;</button>
+                </div>
             </div>
 
-            <div class="info-bar" style="margin-bottom:20px;">
-                此处功能将基于您在【数据中心】上传的 Excel 数据批量生成账号。<br>
-                系统会为生成账号创建一次性临时密码，账号首次登录后必须改密。
+            <div class="adm-tabs" role="tablist" aria-label="账号管理功能分区">
+                <button type="button" class="adm-tab is-active" role="tab" aria-selected="true" data-ui-action="admin-switch-tab" data-ui-value="batch" data-admin-tab="batch"><i class="ti ti-users-plus"></i> 批量生成</button>
+                <button type="button" class="adm-tab" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="manual" data-admin-tab="manual"><i class="ti ti-user-edit"></i> 添加与导入</button>
+                <button type="button" class="adm-tab" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="cloud" data-admin-tab="cloud"><i class="ti ti-cloud-cog"></i> 备份与迁移</button>
+                <button type="button" class="adm-tab adm-tab--danger" role="tab" aria-selected="false" data-ui-action="admin-switch-tab" data-ui-value="security" data-admin-tab="security"><i class="ti ti-lock-cog"></i> 安全与危险区</button>
             </div>
 
-            <div style="display:grid; gap:15px;">
-                <!-- 功能区 1 -->
-                <div style="background:#f8fafc; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
-                    <h4 style="margin-bottom:10px; color:#334155;">1. 批量生成/重置账号</h4>
-                    <div style="margin-bottom:10px;">
-                        <label
-                            style="font-size:12px; font-weight:bold; color:#64748b; display:block; margin-bottom:5px;">
-                            请选择要生成的学校 (多选):
-                        </label>
-                        <div id="admin-gen-school-list"
-                            style="max-height:100px; overflow-y:auto; background:white; border:1px solid #cbd5e1; border-radius:4px; padding:5px; font-size:12px;">
-                            <div style="color:#999; text-align:center; padding:10px;">暂无数据，请先上传成绩</div>
-                        </div>
-                        <div style="text-align:right; margin-top:2px;">
-                            <a href="#" data-ui-action="admin-toggle-all-schools" data-ui-value="true"
-                                style="font-size:11px; color:var(--primary);">全选</a> /
-                            <a href="#" data-ui-action="admin-toggle-all-schools" data-ui-value="false"
-                                style="font-size:11px; color:var(--primary);">清空</a>
-                        </div>
-                    </div>
-                    <button class="btn btn-primary" type="button" data-ui-action="admin-generate-teacher-accounts" style="width:100%;">
-                        <i class="ti ti-user-plus"></i> 一键生成所有账号 (教师)
-                    </button>
-                    <button class="btn btn-primary" type="button" data-ui-action="admin-generate-parent-accounts" style="width:100%; margin-top:5px;">
-                        <i class="ti ti-users"></i> 一键生成所有账号 (家长)
-                    </button>
-                    <button class="btn btn-green" type="button" data-ui-action="admin-export-accounts"
-                        style="width:100%; background:#059669; color:white;">
-                        <i class="ti ti-file-export"></i> 导出账号密码表 (Excel)
-                    </button>
-                    <!-- 新增：批量同步云端按钮 -->
-                    <button class="btn btn-blue" type="button" data-ui-action="admin-sync-accounts"
-                        style="width:100%; background:#2563eb; color:white; margin-top:5px;">
-                        <i class="ti ti-cloud-upload"></i> 一键同步所有账号到云端 (Database)
-                    </button>
-                    <p style="font-size:11px; color:#64748b; margin-top:2px; text-align:center;">
-                        将本地生成的账号批量写入 Supabase 数据库，以便用户登录。
-                    </p>
-                    <!-- 新增：清空云端按钮 -->
-                    <div style="margin-top:10px; border-top:1px dashed #e2e8f0; padding-top:10px;">
-                        <button class="btn btn-danger" type="button" data-ui-action="admin-delete-cloud-accounts"
-                            style="width:100%; background:#dc2626; color:white;">
-                            <i class="ti ti-trash-x"></i> ⚠️ 清空云端所有普通账号
-                        </button>
-                        <p style="font-size:11px; color:#ef4444; margin-top:2px; text-align:center;">
-                            警告：将删除云端所有家长和教师账号（保留管理员）。
-                        </p>
-                    </div>
-                    <hr style="margin: 15px 0; border:0; border-top:1px dashed #ccc;">
-                    <h4 style="margin-bottom:10px; color:#7c3aed;">🚀 发送给家长</h4>
-                    <button class="btn btn-purple" type="button" data-ui-action="admin-export-distributable-html"
-                        style="width:100%; background:#7c3aed; color:white; font-weight:bold;">
-                        <i class="ti ti-package"></i> 生成可分发网页 (含数据)
-                    </button>
-                    <p
-                        style="font-size:11px; color:#7c3aed; margin-top:5px; background:#f3e8ff; padding:5px; border-radius:4px;">
-                        生成一个内置了成绩和账号的新HTML文件。请把这个新文件发到家长群。
-                    </p>
-                    <p style="font-size:12px; color:#666; margin-top:5px;">
-                        教师账号 = 教师姓名（一次性临时密码）<br>
-                        家长账号 = 学生姓名（一次性临时密码）
-                    </p>
-                </div>
-
-                <!-- 功能区 2: 云端账号管理 (修正版) -->
-                <div
-                    style="background:#fff; padding:15px; border:1px solid #cbd5e1; border-radius:8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-
-                    <!-- 👇👇👇 🟢 修改：增加了班主任、级部主任选项，以及右侧的 Excel 工具栏 🟢 👇👇👇 -->
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                        <h4 style="margin:0; color:#0369a1;"><i class="ti ti-cloud-upload"></i> 2. 添加/管理云端账号</h4>
-                        <div style="display:flex; gap:5px;">
-                            <button class="btn btn-sm btn-green" type="button" data-ui-action="admin-download-account-template"
-                                title="下载导入模板">
-                                <i class="ti ti-download"></i> 模板
-                            </button>
-                            <button class="btn btn-sm btn-orange"
-                                data-pick-file="accExcelInput" title="上传Excel批量导入">
-                                <i class="ti ti-file-import"></i> 导入
-                            </button>
-                            <input type="file" id="accExcelInput" accept=".xlsx,.xls" hidden
-                                data-ui-change="account-excel-upload">
-                        </div>
-                    </div>
-
-                    <div id="cloud-account-migration-card"
-                        style="margin-bottom:12px; padding:12px; border:1px solid #bfdbfe; border-radius:8px; background:#eff6ff;">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
+            <div class="adm-body">
+                <!-- Panel 1: 批量生成与分发 -->
+                <div class="adm-panel is-active" data-admin-panel="batch">
+                    <div class="adm-card">
+                        <div class="adm-card-head">
                             <div>
-                                <div style="font-size:14px; font-weight:700; color:#1d4ed8;">Cloudflare 账号迁移进度</div>
-                                <div id="cloud-account-migration-updated" style="font-size:11px; color:#64748b; margin-top:2px;">等待刷新</div>
+                                <h4>1. 选择目标学校</h4>
+                                <p>勾选需要批量生成或重置临时密码账号的学校</p>
                             </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                                <button class="btn btn-sm btn-green" type="button" data-ui-action="admin-migrate-accounts"
-                                    style="background:#16a34a; color:white;">
-                                    <i class="ti ti-key"></i> 补迁当前浏览器账号
-                                </button>
-                                <button class="btn btn-sm btn-blue" type="button" data-ui-action="admin-refresh-account-migration"
-                                    style="background:#2563eb; color:white;">
-                                    <i class="ti ti-refresh"></i> 刷新状态
-                                </button>
+                            <div class="adm-inline-actions">
+                                <button type="button" class="btn btn-gray btn-sm" data-ui-action="admin-toggle-all-schools" data-ui-value="true">全选</button>
+                                <button type="button" class="btn btn-gray btn-sm" data-ui-action="admin-toggle-all-schools" data-ui-value="false">清空</button>
                             </div>
                         </div>
-                        <div id="cloud-account-migration-status" style="font-size:13px; color:#334155; line-height:1.7;">
-                            尚未读取迁移状态。
+                        <div id="admin-gen-school-list" class="adm-school-list">
+                            <div class="adm-empty">暂无数据，请先上传成绩</div>
                         </div>
                     </div>
 
-                    <div style="display:flex; gap:5px; margin-bottom:10px;">
-                        <select id="manual-role" style="padding:8px; border:1px solid #ccc; width:30%; font-size:12px;"
-                            data-ui-change="toggle-admin-manual-input">
-                            <option value="teacher">👨‍🏫 科任教师</option>
-                            <option value="class_teacher">📋 班主任</option>
-                            <option value="grade_director">🚀 级部主任</option>
-                            <option value="director">🎓 教务主任</option>
-                            <option value="parent">👨‍👩‍👧 家长</option>
-                            <option value="admin">🔑 管理员</option>
-                        </select>
-                        <!-- 级部输入框 (默认隐藏) -->
-                        <input type="text" id="manual-grade" placeholder="级部(如:7)"
-                            style="padding:8px; border:1px solid #ccc; width:20%; display:none;">
-
-                        <select id="manual-school" style="padding:8px; border:1px solid #ccc; width:25%;">
-                            <option value="">选择所属学校</option>
-                        </select>
-                        <input type="text" id="manual-name" placeholder="账号/姓名"
-                            style="padding:8px; border:1px solid #ccc; flex:1;">
+                    <div class="adm-card">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4>2. 批量生成、导出与云端同步</h4>
+                                <p>教师账号 = 教师姓名，家长账号 = 学生姓名（均生成一次性临时密码）</p>
+                            </div>
+                        </div>
+                        <div class="adm-action-grid">
+                            <button class="btn btn-primary" type="button" data-ui-action="admin-generate-teacher-accounts"><i class="ti ti-user-plus"></i> 批量生成教师账号</button>
+                            <button class="btn btn-primary" type="button" data-ui-action="admin-generate-parent-accounts"><i class="ti ti-users"></i> 批量生成家长账号</button>
+                            <button class="btn btn-green" type="button" data-ui-action="admin-export-accounts"><i class="ti ti-file-export"></i> 导出账号密码表 (Excel)</button>
+                            <button class="btn btn-blue" type="button" data-ui-action="admin-sync-accounts"><i class="ti ti-cloud-upload"></i> 同步账号至云端</button>
+                        </div>
                     </div>
 
-                    <!-- 班级输入框 (默认隐藏，仅家长需要) -->
-                    <div id="manual-class-wrap" style="margin-bottom:10px; display:none;">
-                        <input type="text" id="manual-class" placeholder="输入班级 (如: 701，家长必填)"
-                            style="width:100%; padding:8px; border:1px solid #ccc;">
-                    </div>
-
-                    <div style="display:flex; gap:10px;">
-                        <input type="password" id="manual-pass" autocomplete="new-password" placeholder="输入临时密码"
-                            style="padding:8px; border-radius:4px; border:1px solid #ccc; width:60%;">
-                        <!-- 这里的 onclick 必须指向 Auth.addCloudAccount -->
-                        <button class="btn btn-primary" type="button" data-ui-action="admin-add-cloud-account" style="flex:1;">添加/更新</button>
-                    </div>
-                    <p style="font-size:12px; color:#999; margin-top:5px;">提示：直接写入云端数据库。账号必须唯一，首次登录后必须改密。</p>
-                </div>
-
-
-                <!-- 功能区 3 -->
-                <div style="background:#fff; padding:15px; border:1px solid #eee; border-radius:8px;">
-                    <h4 style="margin-bottom:10px; color:#333;">3. 修改管理员密码</h4>
-                    <div style="display:flex; gap:10px;">
-                        <input type="text" id="new-admin-pass" placeholder="输入新密码"
-                            style="padding:8px; flex:1; border:1px solid #cbd5e1; border-radius:4px;">
-                        <button class="btn btn-gray" type="button" data-ui-action="admin-change-password">确认修改</button>
+                    <div class="adm-card adm-card--accent">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4>3. 生成家长离线分发包</h4>
+                                <p>打包内置成绩与账号的单文件 HTML，可直接发送至家长群查阅</p>
+                            </div>
+                            <button class="btn btn-purple" type="button" data-ui-action="admin-export-distributable-html"><i class="ti ti-package"></i> 生成可分发网页</button>
+                        </div>
                     </div>
                 </div>
-                <div
-                    style="background:#f0fdf4; padding:15px; border:1px solid #86efac; border-radius:8px; margin-top:5px;">
-                    <h4 style="margin-bottom:10px; color:#166534;"><i class="ti ti-cloud-download"></i> 4. 导出云端所有账号
-                        (完整备份)</h4>
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <p style="font-size:12px; color:#15803d; margin:0; flex:1;">
-                            此功能直接从云端数据库下载，包含<strong>批量生成</strong>、<strong>手动添加</strong>及<strong>Excel导入</strong>的所有账号。<br>
-                            包含：角色、学校、班级、账号、密码状态，不再导出明文密码。
-                        </p>
-                        <button class="btn btn-green" type="button" data-ui-action="admin-export-cloud-accounts"
-                            style="background:#16a34a; color:white; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
-                            <i class="ti ti-download"></i> 下载全量账号表
-                        </button>
+
+                <!-- Panel 2: 单个添加与 Excel 导入 -->
+                <div class="adm-panel" data-admin-panel="manual" hidden>
+                    <div class="adm-card">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4>Excel 批量导入账号</h4>
+                                <p>按模板填写角色、学校、班级、姓名与临时密码后一键写入云端</p>
+                            </div>
+                            <div class="adm-inline-actions">
+                                <button class="btn btn-sm btn-green" type="button" data-ui-action="admin-download-account-template"><i class="ti ti-download"></i> 下载模板</button>
+                                <button class="btn btn-sm btn-orange" type="button" data-pick-file="accExcelInput"><i class="ti ti-file-import"></i> 上传 Excel</button>
+                                <input type="file" id="accExcelInput" accept=".xlsx,.xls" hidden data-ui-change="account-excel-upload">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="adm-card">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4>手动添加 / 更新单个云端账号</h4>
+                                <p>账号必须唯一，写入云端后首次登录须强制修改密码</p>
+                            </div>
+                        </div>
+                        <div class="adm-form-grid">
+                            <label class="adm-field">
+                                <span>角色权限</span>
+                                <select id="manual-role" data-ui-change="toggle-admin-manual-input">
+                                    <option value="teacher">科任教师</option>
+                                    <option value="class_teacher">班主任</option>
+                                    <option value="grade_director">级部主任</option>
+                                    <option value="director">教务主任</option>
+                                    <option value="parent">家长</option>
+                                    <option value="admin">管理员</option>
+                                </select>
+                            </label>
+                            <label class="adm-field">
+                                <span>所属学校</span>
+                                <select id="manual-school">
+                                    <option value="">选择所属学校</option>
+                                </select>
+                            </label>
+                            <label class="adm-field">
+                                <span>账号 / 姓名</span>
+                                <input type="text" id="manual-name" placeholder="输入教师或学生姓名">
+                            </label>
+                            <label class="adm-field">
+                                <span>临时密码</span>
+                                <input type="password" id="manual-pass" autocomplete="new-password" placeholder="至少 8 位临时密码">
+                            </label>
+                            <input type="text" id="manual-grade" class="adm-field-input" placeholder="级部 (如: 7 / 8 / 9)" style="display:none;">
+                            <div id="manual-class-wrap" class="adm-span-full" style="display:none;">
+                                <input type="text" id="manual-class" class="adm-field-input" placeholder="输入班级 (如: 8.1，班主任/家长必填)">
+                            </div>
+                        </div>
+                        <div class="adm-form-footer">
+                            <button class="btn btn-primary" type="button" data-ui-action="admin-add-cloud-account"><i class="ti ti-check"></i> 添加 / 更新账号</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: 云端备份与迁移 -->
+                <div class="adm-panel" data-admin-panel="cloud" hidden>
+                    <div class="adm-card adm-card--success">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4><i class="ti ti-cloud-download"></i> 导出云端全量账号备份</h4>
+                                <p>包含批量生成、手动添加及 Excel 导入的全部账号与密码状态（不导出明文密码）</p>
+                            </div>
+                            <button class="btn btn-green" type="button" data-ui-action="admin-export-cloud-accounts"><i class="ti ti-download"></i> 下载全量账号表</button>
+                        </div>
+                    </div>
+
+                    <div id="cloud-account-migration-card" class="adm-card">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4>Cloudflare 账号迁移进度</h4>
+                                <p id="cloud-account-migration-updated">等待刷新</p>
+                            </div>
+                            <div class="adm-inline-actions">
+                                <button class="btn btn-sm btn-green" type="button" data-ui-action="admin-migrate-accounts"><i class="ti ti-key"></i> 补迁本地账号</button>
+                                <button class="btn btn-sm btn-blue" type="button" data-ui-action="admin-refresh-account-migration"><i class="ti ti-refresh"></i> 刷新状态</button>
+                            </div>
+                        </div>
+                        <div id="cloud-account-migration-status" class="adm-status-box">尚未读取迁移状态。</div>
+                    </div>
+                </div>
+
+                <!-- Panel 4: 安全与危险区 -->
+                <div class="adm-panel" data-admin-panel="security" hidden>
+                    <div class="adm-card">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4>修改管理员密码</h4>
+                                <p>修改后将同步更新本地与云端管理员登录凭据</p>
+                            </div>
+                        </div>
+                        <div class="adm-inline-form">
+                            <input type="password" id="new-admin-pass" autocomplete="new-password" placeholder="输入新管理员密码">
+                            <button class="btn btn-primary" type="button" data-ui-action="admin-change-password">确认修改</button>
+                        </div>
+                    </div>
+
+                    <div class="adm-card adm-card--danger">
+                        <div class="adm-card-head">
+                            <div>
+                                <h4><i class="ti ti-alert-triangle"></i> 危险操作：清空云端所有普通账号</h4>
+                                <p>将删除云端全部家长与教师账号（仅保留管理员），操作前请先下载全量备份</p>
+                            </div>
+                            <button class="btn btn-danger" type="button" data-ui-action="admin-delete-cloud-accounts"><i class="ti ti-trash-x"></i> 清空普通账号</button>
+                        </div>
                     </div>
                 </div>
             </div>
