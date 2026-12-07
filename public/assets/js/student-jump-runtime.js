@@ -121,21 +121,83 @@
         return Number.isFinite(num) ? num.toFixed(digits).replace(/\.0$/, '') : '-';
     }
 
+    function resolveStudentNumericTotal(student) {
+        if (!student || typeof student !== 'object') return NaN;
+        const direct = Number(student.total);
+        if (Number.isFinite(direct)) return direct;
+        const scores = student.scores && typeof student.scores === 'object' ? Object.values(student.scores) : [];
+        let sum = 0;
+        let hasAny = false;
+        for (const v of scores) {
+            const n = Number(v);
+            if (Number.isFinite(n)) {
+                sum += n;
+                hasAny = true;
+            }
+        }
+        return hasAny ? sum : NaN;
+    }
+
+    function computeCompetitionRank(students, getScore, targetScore) {
+        if (!Number.isFinite(targetScore) || !Array.isArray(students) || !students.length) return '-';
+        let higher = 0;
+        let validCount = 0;
+        for (const item of students) {
+            const val = Number(getScore(item));
+            if (!Number.isFinite(val)) continue;
+            validCount += 1;
+            if (val > targetScore + 1e-6) higher += 1;
+        }
+        return validCount > 0 ? higher + 1 : '-';
+    }
+
     function buildStudentSubjectDialogHtml(student, subject, context = {}) {
         const subjectName = String(subject || '').trim();
         const score = subjectName ? student?.scores?.[subjectName] : null;
         const subjectRank = subjectName ? (student?.ranks?.[subjectName] || student?.subjectRanks?.[subjectName] || {}) : {};
         const totalRank = student?.ranks?.total || {};
+        let classRank = readRankValue(subjectRank, 'class');
+        let schoolRank = readRankValue(subjectRank, 'school');
+        let townshipRank = readRankValue(subjectRank, 'township');
+        let totalSchoolRank = readRankValue(totalRank, 'school');
+
+        if (classRank === '-' || schoolRank === '-' || townshipRank === '-' || totalSchoolRank === '-') {
+            const allStudents = Array.isArray(window.RAW_DATA) && window.RAW_DATA.length
+                ? window.RAW_DATA
+                : Object.values(window.SCHOOLS || {}).flatMap((entry) => (Array.isArray(entry?.students) ? entry.students : []));
+            const targetSchool = String(student?.school || '').trim();
+            const targetClass = normalizeJumpClass(student?.class);
+            const schoolStudents = getJumpSchoolStudents(targetSchool)
+                || (targetSchool ? allStudents.filter((item) => sameJumpSchoolName(item?.school, targetSchool)) : allStudents);
+            const classStudents = targetClass
+                ? schoolStudents.filter((item) => normalizeJumpClass(item?.class) === targetClass)
+                : schoolStudents;
+            const numericScore = Number(score);
+            const subjectScoreGetter = (item) => item?.scores?.[subjectName];
+            if (classRank === '-' && subjectName) {
+                classRank = computeCompetitionRank(classStudents, subjectScoreGetter, numericScore);
+            }
+            if (schoolRank === '-' && subjectName) {
+                schoolRank = computeCompetitionRank(schoolStudents, subjectScoreGetter, numericScore);
+            }
+            if (townshipRank === '-' && subjectName) {
+                townshipRank = computeCompetitionRank(allStudents, subjectScoreGetter, numericScore);
+            }
+            if (totalSchoolRank === '-') {
+                totalSchoolRank = computeCompetitionRank(schoolStudents, resolveStudentNumericTotal, resolveStudentNumericTotal(student));
+            }
+        }
+
         const gapText = Number.isFinite(Number(context.gap))
             ? `${Math.abs(Number(context.gap)).toFixed(1)} 分`
             : '-';
         const focusLabel = context.focusLabel ? String(context.focusLabel) : '学科关注';
         const scoreText = formatDialogNumber(score, 1);
         const rankCards = [
-            ['班级排名', readRankValue(subjectRank, 'class')],
-            ['校内排名', readRankValue(subjectRank, 'school')],
-            ['乡镇排名', readRankValue(subjectRank, 'township')],
-            ['总分校排', readRankValue(totalRank, 'school')]
+            ['班级排名', classRank],
+            ['校内排名', schoolRank],
+            ['乡镇排名', townshipRank],
+            ['总分校排', totalSchoolRank]
         ];
         return `
             <div class="student-subject-dialog">

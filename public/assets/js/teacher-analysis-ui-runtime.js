@@ -26,6 +26,31 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
             const num = teacherToNumber(value, 0);
             return `${num >= 0 ? '+' : ''}${num.toFixed(digits)}`;
         });
+    function teacherFormatThresholdScore(value) {
+        const num = teacherToNumber(value, NaN);
+        if (!Number.isFinite(num)) return '-';
+        return Number.isInteger(num) ? String(num) : num.toFixed(1).replace(/\.0$/, '');
+    }
+    function teacherResolveDisplayThresholds(subject, data) {
+        let src = data?.thresholds || window.THRESHOLDS?.[subject] || null;
+        if ((!src || (!Number.isFinite(teacherToNumber(src.exc, NaN)) && !Number.isFinite(teacherToNumber(src.pass, NaN))))
+            && typeof window.ThresholdRuntime?.resolvePair === 'function') {
+            src = window.ThresholdRuntime.resolvePair(subject, []);
+        }
+        src = src || {};
+        const exc = teacherToNumber(src.exc, NaN);
+        const pass = teacherToNumber(src.pass, NaN);
+        const lowRaw = teacherToNumber(src.low, NaN);
+        const low = Number.isFinite(lowRaw) ? lowRaw : (Number.isFinite(pass) ? pass * 0.6 : NaN);
+        return {
+            exc,
+            pass,
+            low,
+            excText: teacherFormatThresholdScore(exc),
+            passText: teacherFormatThresholdScore(pass),
+            lowText: teacherFormatThresholdScore(low)
+        };
+    }
     const teacherEscapeHtml = typeof window.teacherEscapeHtml === 'function'
         ? window.teacherEscapeHtml
         : ((value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
@@ -171,6 +196,9 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
                     excRate: teacherFormatPercent(data.excellentRate, 1),
                     passRate: teacherFormatPercent(data.passRate, 1),
                     lowRate: teacherFormatPercent(data.lowRate, 1),
+                    excScore: teacherResolveDisplayThresholds(subject, data).excText,
+                    passScore: teacherResolveDisplayThresholds(subject, data).passText,
+                    lowScore: teacherResolveDisplayThresholds(subject, data).lowText,
                     focusSummary: data.focusSummary || '培优0 / 临界0 / 辅差0',
                     count: data.studentCount,
                     rank,
@@ -291,8 +319,8 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
                         <div class="stat-label">质量分</div>
                     </div>
                 </div>
-                <div style="display:flex; justify-content:space-between; font-size:12px; color:#475569; margin-bottom:8px; padding:0 10px;">
-                    <span>优/及/低: ${teacherEscapeHtml(item.excRate)} / ${teacherEscapeHtml(item.passRate)} / ${teacherEscapeHtml(item.lowRate)}</span>
+                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; color:#475569; margin-bottom:8px; padding:0 10px;">
+                    <span>优(≥${teacherEscapeHtml(item.excScore)}) ${teacherEscapeHtml(item.excRate)} · 及(≥${teacherEscapeHtml(item.passScore)}) ${teacherEscapeHtml(item.passRate)} · 低(&lt;${teacherEscapeHtml(item.lowScore)}) ${teacherEscapeHtml(item.lowRate)}</span>
                     <span>镇排: <strong style="color:var(--primary)">${teacherEscapeHtml(item.rank)}</strong></span>
                 </div>
                 <div style="display:flex; justify-content:space-between; gap:8px; font-size:12px; color:#64748b; margin-bottom:6px; padding:0 10px;">
@@ -487,6 +515,7 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
             });
             const anchorId = `rank-anchor-${subject}`;
             subjectAnchors.push({ subject, anchorId, count: rankingData.length });
+            const townshipThresholds = teacherResolveDisplayThresholds(subject, null);
             htmlAll += `
                 <div id="${anchorId}" class="anchor-target analysis-anchor-panel analysis-generated-panel">
                     <div class="sub-header analysis-section-head analysis-generated-header">
@@ -507,10 +536,10 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
                                     <th>平均分</th>
                                     <th>与镇均比</th>
                                     <th>镇排</th>
-                                    <th>优秀率</th>
+                                    <th>优秀率${townshipThresholds.excText !== '-' ? `<div style="font-size:11px; font-weight:500; color:#64748b;">≥${teacherEscapeHtml(townshipThresholds.excText)}分</div>` : ''}</th>
                                     <th>与镇均比</th>
                                     <th>镇排</th>
-                                    <th>及格率</th>
+                                    <th>及格率${townshipThresholds.passText !== '-' ? `<div style="font-size:11px; font-weight:500; color:#64748b;">≥${teacherEscapeHtml(townshipThresholds.passText)}分</div>` : ''}</th>
                                     <th>与镇均比</th>
                                     <th>镇排</th>
                                 </tr>
@@ -740,11 +769,17 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
         `;
 
         Object.keys(subjectTeachers).sort(sortSubjectsFn).forEach((subject) => {
-            tableHtml += `<tr style="background:#f1f5f9; font-weight:bold; color:#64748b;"><td colspan="14" style="text-align:left; padding-left:15px;">${teacherEscapeHtml(subject)}</td></tr>`;
+            const firstTeacherData = subjectTeachers[subject]?.[0]?.data || null;
+            const subjectThresholds = teacherResolveDisplayThresholds(subject, firstTeacherData);
+            const thresholdBadge = (subjectThresholds.excText !== '-' || subjectThresholds.passText !== '-')
+                ? `<span style="margin-left:12px; font-weight:500; font-size:12px; color:#475569;">本次划线：优秀 ≥ ${teacherEscapeHtml(subjectThresholds.excText)}分 · 及格 ≥ ${teacherEscapeHtml(subjectThresholds.passText)}分 · 低分 &lt; ${teacherEscapeHtml(subjectThresholds.lowText)}分</span>`
+                : '';
+            tableHtml += `<tr style="background:#f1f5f9; font-weight:bold; color:#64748b;"><td colspan="14" style="text-align:left; padding-left:15px;">${teacherEscapeHtml(subject)}${thresholdBadge}</td></tr>`;
             subjectTeachers[subject]
                 .sort((left, right) => teacherToNumber(right.data.fairScore, 0) - teacherToNumber(left.data.fairScore, 0))
                 .forEach((item) => {
                     const data = item.data;
+                    const rowThresholds = teacherResolveDisplayThresholds(subject, data);
                     const baselineClass = teacherToNumber(data.baselineAdjustment, 0) >= 0 ? 'text-green' : 'text-red';
                     const lowStyle = teacherToNumber(data.lowRate, 0) >= 0.12 ? 'color:#dc2626; font-weight:700;' : 'color:#334155;';
                     const sampleTone = data.sampleWarning ? 'color:#b45309; font-weight:700;' : 'color:#334155;';
@@ -775,9 +810,18 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
                                 <div>${teacherFormatSigned(data.baselineAdjustment, 1)}</div>
                                 <div style="font-size:11px; color:#64748b;">覆盖 ${teacherEscapeHtml(data.baselineCoverageText || '0%')}</div>
                             </td>
-                            <td>${teacherFormatPercent(data.excellentRate, 1)}</td>
-                            <td>${teacherFormatPercent(data.passRate, 1)}</td>
-                            <td style="${lowStyle}">${teacherFormatPercent(data.lowRate, 1)}</td>
+                            <td>
+                                <div style="font-weight:700;">${teacherFormatPercent(data.excellentRate, 1)}</div>
+                                <div style="font-size:11px; color:#64748b;">≥${teacherEscapeHtml(rowThresholds.excText)}分</div>
+                            </td>
+                            <td>
+                                <div style="font-weight:700;">${teacherFormatPercent(data.passRate, 1)}</div>
+                                <div style="font-size:11px; color:#64748b;">≥${teacherEscapeHtml(rowThresholds.passText)}分</div>
+                            </td>
+                            <td style="${lowStyle}">
+                                <div>${teacherFormatPercent(data.lowRate, 1)}</div>
+                                <div style="font-size:11px; color:#64748b; font-weight:500;">&lt;${teacherEscapeHtml(rowThresholds.lowText)}分</div>
+                            </td>
                             <td title="${teacherEscapeHtml(`${data.conversionSummary || '暂无转化样本'}；${data.conversionMetrics?.detail || ''}`)}" style="font-size:12px;">
                                 <div style="font-weight:700; color:#0369a1;">${conversionText}</div>
                                 <div style="font-size:11px; color:#64748b;">${teacherEscapeHtml(data.conversionSummary || '暂无转化')}</div>
@@ -867,15 +911,16 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
 
         const thead = table.querySelector('thead');
         const tbody = table.querySelector('tbody');
+        const modalThresholds = teacherResolveDisplayThresholds(subject, data);
         if (thead) {
             thead.innerHTML = `
                 <tr>
                     <th>学科</th>
                     <th>实际均分</th>
                     <th>预计均分</th>
-                    <th>优秀率(实/预)</th>
-                    <th>及格率(实/预)</th>
-                    <th>低分率(实/预)</th>
+                    <th>优秀率(实/预)<div style="font-size:11px; font-weight:500; color:#64748b;">≥${teacherEscapeHtml(modalThresholds.excText)}分</div></th>
+                    <th>及格率(实/预)<div style="font-size:11px; font-weight:500; color:#64748b;">≥${teacherEscapeHtml(modalThresholds.passText)}分</div></th>
+                    <th>低分率(实/预)<div style="font-size:11px; font-weight:500; color:#64748b;">&lt;${teacherEscapeHtml(modalThresholds.lowText)}分</div></th>
                     <th>基线校正</th>
                 </tr>
             `;
