@@ -113,11 +113,12 @@ function canWriteSystemDataKey(session, key) {
 }
 
 function canReadSystemData(session) {
-  // Teachers, parents, and students must never receive an entire packed
-  // cohort through the generic REST surface. Leadership roles keep the
-  // analytics read path, but non-admins receive archives with other schools'
-  // student identities redacted (see worker-school-redaction.js).
-  return hasAnyRole(session, ['admin', 'director', 'grade_director']);
+  // Parents and students must never receive packed cohort archives through the
+  // generic REST surface. School-bound staff roles (director, grade_director,
+  // class_teacher, teacher) keep the read-only analytics path with other
+  // schools' student identities redacted (see worker-school-redaction.js).
+  return hasAnyRole(session, ['admin', 'director', 'grade_director'])
+    || hasAnyRole(session, ['class_teacher', 'teacher']);
 }
 
 function authorizeSystemDataRead(request, session) {

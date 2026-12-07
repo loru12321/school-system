@@ -159,8 +159,13 @@ async function run() {
     response = await handleSystemDataProxy(makeRequest('GET', baseUrl, gradeDirectorToken, undefined), env, new URL(baseUrl));
     assert.strictEqual(response.status, 200, 'grade director GET should retain the scoped analytics read path');
 
+    const parentToken = await signLocalSession(env, { username: 'student1', roles: ['parent'], school: 'A校', class_name: '8.1', exp: now + 3600 });
+
     response = await handleSystemDataProxy(makeRequest('GET', baseUrl, teacherToken, undefined), env, new URL(baseUrl));
-    assert.strictEqual(response.status, 403, 'teacher GET must not expose packed cohort archives');
+    assert.strictEqual(response.status, 200, 'teacher GET should succeed with school-scope redaction for own-school analytics');
+
+    response = await handleSystemDataProxy(makeRequest('GET', baseUrl, parentToken, undefined), env, new URL(baseUrl));
+    assert.strictEqual(response.status, 403, 'parent GET must not expose packed cohort archives');
     assert.strictEqual((await json(response)).error, 'INSUFFICIENT_ROLE');
 
     response = await handleSystemDataProxy(
