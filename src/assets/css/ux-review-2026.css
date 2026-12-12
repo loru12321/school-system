@@ -1354,3 +1354,65 @@ body.dark-mode .teacher-personal-banner {
     border-color: rgba(96, 165, 250, 0.28);
     color: #dbeafe;
 }
+
+/* Light workbench: keep dense data opaque and reserve blur for the toolbar. */
+@media screen {
+    html[data-boot-auth="logged_in"] body:not(.dark-mode) #app.app-layout > main.app-main {
+        background: radial-gradient(ellipse at 95% 0%, #ddf4f3, transparent 46%),
+            linear-gradient(155deg, #e5efff, #f4f7fc 65%) !important;
+    }
+
+    body:not(.dark-mode) #app.app-layout #main-header {
+        background: #f6faff !important;
+        border-bottom: 1px solid #d7e4f2 !important;
+
+    }
+
+    html[data-boot-auth="logged_in"] body:not(.dark-mode) #app.app-layout > #app-sidebar {
+        background: #f6f9fe !important;
+        border-right: 1px solid #dde7f3 !important;
+    }
+
+    body:not(.dark-mode) #app #app-sidebar .sidebar-menu-item.active {
+        background: #deecff !important;
+        color: #174a90 !important;
+    }
+
+    body:not(.dark-mode) #app main.app-main .section.card-box {
+        background: #fff !important;
+        border: 1px solid #dce6f2 !important;
+        border-radius: 18px !important;
+        box-shadow: 0 6px 22px #244b810a !important;
+    }
+
+    body:not(.dark-mode) #app main.app-main .analysis-chart-card {
+        background: #fff !important;
+        border: 1px solid #dce6f2 !important;
+        border-radius: 14px !important;
+
+    }
+
+    body:not(.dark-mode) #app .support-metric-strip .support-metric-card {
+        background: linear-gradient(120deg, var(--metric-wash, #e7f1ff), #fafcff) !important;
+
+        border-radius: 14px !important;
+
+    }
+    .support-metric-card-green { --metric-wash: #def5ef; }
+    .support-metric-card-purple { --metric-wash: #eeeaff; }
+    .support-metric-card-orange { --metric-wash: #fff0df; }
+    body:not(.dark-mode) #app .support-metric-card > span { color: #475d75 !important; }
+    body:not(.dark-mode) #app .support-metric-card > strong {
+        color: #173659 !important;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@media screen and (min-width: 900px) and (prefers-reduced-transparency: no-preference) {
+    @supports (backdrop-filter: blur(12px)) {
+        body:not(.dark-mode) #app.app-layout #main-header {
+            background: rgb(247 251 255 / 84%) !important;
+            backdrop-filter: blur(12px) !important;
+        }
+    }
+}
