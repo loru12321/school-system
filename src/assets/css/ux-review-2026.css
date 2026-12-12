@@ -1121,9 +1121,9 @@ html[data-boot-auth="logged_in"] body.shell-sidebar-collapsed #app.app-layout > 
 /* ==================== 频道样式的工作区头部 ==================== */
 html body #app #shell-overview {
     background: var(--yt-spec-base-background) !important;
-    border-radius: 12px !important;
-    padding: 24px !important;
-    margin-bottom: 24px !important;
+    border-radius: 18px !important;
+    padding: clamp(12px,2vw,24px) !important;
+    margin-bottom: clamp(12px,2vw,24px) !important;
     box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
 }
 
@@ -1273,8 +1273,8 @@ table th,
 .analysis-generated-table thead th,
 .fluent-table thead th,
 .subject-table thead th {
-    background: #f8fafc;
-    color: #475569;
+    background: #edf5ff;
+    color: #344e70;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -1284,18 +1284,18 @@ table th,
 .analysis-generated-table tbody tr,
 .fluent-table tbody tr,
 .subject-table tbody tr {
-    transition: background-color 140ms ease;
+    font-variant-numeric: tabular-nums;
 }
 
 .analysis-generated-table tbody tr:hover,
 .fluent-table tbody tr:hover,
 .subject-table tbody tr:hover {
-    background-color: #f8fafc;
+    background-color: #edf5ff;
 }
 
 .analysis-generated-table tbody tr.bg-highlight,
 .fluent-table tbody tr.bg-highlight {
-    background-color: #eff6ff;
+    background-color: #dcecff;
 }
 
 .section select:focus-visible,
@@ -1378,21 +1378,14 @@ body.dark-mode .teacher-personal-banner {
         color: #174a90 !important;
     }
 
-    body:not(.dark-mode) #app main.app-main .section.card-box {
+    body:not(.dark-mode) #app :is(.section.card-box,.analysis-chart-card) {
         background: #fff !important;
         border: 1px solid #dce6f2 !important;
         border-radius: 18px !important;
         box-shadow: 0 6px 22px #244b810a !important;
     }
 
-    body:not(.dark-mode) #app main.app-main .analysis-chart-card {
-        background: #fff !important;
-        border: 1px solid #dce6f2 !important;
-        border-radius: 14px !important;
-
-    }
-
-    body:not(.dark-mode) #app .support-metric-strip .support-metric-card {
+    body:not(.dark-mode) #app .support-metric-card {
         background: linear-gradient(120deg, var(--metric-wash, #e7f1ff), #fafcff) !important;
 
         border-radius: 14px !important;
@@ -1415,4 +1408,9 @@ body.dark-mode .teacher-personal-banner {
             backdrop-filter: blur(12px) !important;
         }
     }
+}
+
+@media screen and (max-width: 600px) {
+    #app .analysis-chart-grid { grid-template-columns: minmax(0,1fr) !important; }
+    #app .analysis-chart-card { min-width: 0; }
 }
