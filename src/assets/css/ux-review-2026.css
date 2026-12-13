@@ -1354,3 +1354,355 @@ body.dark-mode .teacher-personal-banner {
     border-color: rgba(96, 165, 250, 0.28);
     color: #dbeafe;
 }
+
+/* Meridian · reading surfaces, shared by the full and compact workspaces */
+:root {
+    --md-paper: #f4f6f2;
+    --md-sheet: #fff;
+    --md-ink: #132e28;
+    --md-note: #53675f;
+    --md-rule: #dce5de;
+    --md-wash: #e1f1ea;
+    --md-accent: #106758;
+    --md-fill: #105d51;
+    --md-serif: Georgia, "Songti SC", STSong, SimSun, serif;
+}
+body.dark-mode {
+    --md-paper: #101816;
+    --md-sheet: #192522;
+    --md-ink: #edf5f0;
+    --md-note: #b5c9c1;
+    --md-rule: #334840;
+    --md-wash: #223f36;
+    --md-accent: #91dec6;
+    --md-fill: #176958;
+}
+@media screen {
+    html body #app > main.app-main, html body[data-mobile-architecture] #apk-mobile-shell .apk-shell-content {
+        background: var(--md-paper) !important;
+    }
+    html body #app :is(#main-header,#app-sidebar) {
+        background: var(--md-sheet) !important;
+        border-color: var(--md-rule) !important;
+        box-shadow: none !important;
+    }
+    #app #main-header .shell-brand {
+        font: bold 23px/1 var(--md-serif) !important;
+        letter-spacing: -.05em !important;
+        color: var(--md-ink) !important;
+    }
+    #app #main-header :is(.workspace-rail-toggle,#global-search-container) {
+        background: var(--md-paper) !important;
+        border: 1px solid var(--md-rule) !important;
+        color: var(--md-note) !important;
+        box-shadow: none !important;
+    }
+    #app #app-sidebar #sidebar-nav .sidebar-menu-item {
+        color: var(--md-note) !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+    }
+    #app #app-sidebar #sidebar-nav .sidebar-menu-item:hover { background: var(--md-wash) !important; }
+    #app #app-sidebar #sidebar-nav .sidebar-menu-item.active {
+        background: var(--md-fill) !important;
+        color: white !important;
+    }
+    #app #app-sidebar #sidebar-nav .sidebar-menu-item.active :is(i,span,strong) { color: white !important; }
+
+    html body #app #shell-overview.shell-overview {
+        background: var(--md-sheet) !important;
+        border: 1px solid var(--md-rule) !important;
+        box-shadow: none !important;
+        padding: 12px 20px !important;
+        margin: 0 auto 8px !important;
+        gap: 8px !important;
+    }
+    #app #shell-overview.shell-overview .shell-overview-card--dock {
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 12px !important;
+        min-height: 44px !important;
+    }
+    #app #shell-overview #shell-category-title {
+        font: 700 27px/1.3 var(--md-serif) !important;
+        letter-spacing: .02em !important;
+        color: var(--md-ink) !important;
+    }
+    #app #shell-overview.is-navigation-compact #shell-category-kicker { display: none !important; }
+    #app #shell-overview :is(.shell-overview-context-row,.shell-overview-pills,#shell-sync-chip span) {
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+        color: var(--md-note) !important;
+    }
+    #app #shell-overview :is(#shell-module-count,#shell-cohort-chip,#shell-mode-chip,#shell-sync-chip) {
+        color: var(--md-note) !important;
+        background: var(--md-paper) !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 10px !important;
+        min-height: 28px !important;
+    }
+    #app #shell-overview #shell-sync-chip { color: var(--md-accent) !important; }
+    #app #shell-overview #shell-sync-chip span { color: inherit !important; height: auto !important; }
+    #app #shell-overview #shell-module-rail-shell {
+        border: 0 !important;
+        border-top: 1px solid var(--md-rule) !important;
+        margin: 0 !important;
+        padding: 8px 0 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-meta { margin: 0 !important; }
+    #app #shell-overview #shell-module-rail-shell :is(strong,.shell-module-rail-status) { color: var(--md-note) !important; }
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-chip,
+    html body #apk-mobile-shell .apk-shell-rail button.apk-rail-chip {
+        color: var(--md-note) !important;
+        border: 1px solid transparent !important;
+        background: transparent !important;
+        border-radius: 8px !important;
+        flex: none !important;
+        width: max-content !important;
+        padding: 7px 12px !important;
+        box-shadow: none !important;
+    }
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-chip .shell-module-rail-chip-copy,
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-chip .shell-module-rail-chip-title { color: inherit !important; }
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-chip:hover {
+        background: var(--md-paper) !important;
+        color: var(--md-accent) !important;
+    }
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-chip.is-active,
+    html body #apk-mobile-shell .apk-shell-rail button.apk-rail-chip.is-active {
+        color: white !important;
+        background: var(--md-fill) !important;
+    }
+    #app #shell-overview #shell-module-rail-shell .shell-module-rail-chip::after { content: none !important; }
+    @media (min-width: 960px) {
+        #app #shell-overview.is-navigation-compact #shell-module-rail-shell {
+            display: flex !important;
+            align-items: center;
+            gap: 10px;
+        }
+        #app #shell-overview.is-navigation-compact #shell-module-rail-shell .shell-module-rail-meta {
+            order: 2;
+            flex: none;
+        }
+        #app #shell-overview.is-navigation-compact #shell-module-rail-shell .shell-module-rail-copy,
+        #app #shell-overview.is-navigation-compact #shell-module-rail-status { display: none !important; }
+        #app #shell-overview.is-navigation-compact #shell-module-rail {
+            min-width: 0;
+            flex: 1;
+            padding: 0 !important;
+            scrollbar-width: thin !important;
+        }
+        #app .app-main > .section.active { margin-top: 0 !important; }
+    }
+    html body :is(#app,#apk-mobile-shell) .section.analysis-workspace.active {
+        color: var(--md-ink) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active :is(.sec-head,.analysis-anchor-panel,.tm-stat-card-inner,.starter-card,.teacher-card,.analysis-auxiliary-toggle) {
+        background: var(--md-sheet) !important;
+        color: var(--md-ink) !important;
+        border: 1px solid var(--md-rule) !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active :is(.sec-head h2,.tm-stat-head strong,.tm-stat-main,.starter-card h4) {
+        color: var(--md-ink) !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active .sec-head::before {
+        background: var(--md-wash) !important;
+        color: var(--md-accent) !important;
+        border: none !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active .sec-head :is(.analysis-actions,.analysis-toolbar) .btn:not(.btn-red):not(.btn-danger) {
+        background: var(--md-wash) !important;
+        color: var(--md-accent) !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active .sec-head :is(.analysis-actions,.analysis-toolbar) button.btn:first-of-type:not(.btn-red):not(.btn-danger) {
+        background: var(--md-fill) !important;
+        color: #fff !important;
+    }
+    html body #app .section.active :is(.analysis-generated-table,.fluent-table,.subject-table) thead th {
+        color: var(--md-ink) !important;
+        background: var(--md-paper) !important;
+        border-color: var(--md-rule) !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active table tbody tr.bg-highlight,
+    html body :is(#app,#apk-mobile-shell) .section.active table tbody tr.bg-highlight > td {
+        background: var(--md-wash) !important;
+        color: var(--md-ink) !important;
+    }
+    html body :is(#app,#apk-mobile-shell) .section.active table tbody tr.bg-highlight > td:first-child {
+        box-shadow: inset 3px 0 var(--md-accent) !important;
+    }
+    html body :is(#app,#apk-mobile-shell) :is(button,a,select,summary):focus-visible {
+        outline: 2px solid var(--md-accent) !important;
+        outline-offset: -2px;
+    }
+    html body #apk-mobile-shell :is(.apk-shell-topbar,.apk-shell-tabs,.apk-shell-pill,.apk-shell-icon,.apk-shell-tab) {
+        background: var(--md-sheet) !important;
+        border-color: var(--md-rule) !important;
+        color: var(--md-ink) !important;
+        box-shadow: none !important;
+    }
+    html body #apk-mobile-shell .apk-shell-tab.is-active {
+        background: var(--md-wash) !important;
+        color: var(--md-accent) !important;
+    }
+    html body[data-mobile-architecture] #apk-mobile-shell > .apk-shell-top { background: var(--md-paper) !important; }
+    html body #apk-mobile-shell #student-overview .tm-overview-actions {
+        display: flex !important;
+        flex-flow: row wrap !important;
+        gap: 6px !important;
+    }
+    html body #apk-mobile-shell #student-overview .tm-overview-actions .btn {
+        width: auto !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+    html body #student-overview #smDistribution .sm-graph strong {
+        font: 650 32px/1.2 "Arial Narrow", system-ui, sans-serif !important;
+        font-variant-numeric: tabular-nums !important;
+        color: var(--md-accent) !important;
+    }
+    html body #student-overview #smBandDetail :is(strong,b) { color: white !important; }
+}
+
+@media screen {
+    html body #app #shell-overview #shell-module-rail-shell .analysis-auxiliary-toggle,
+    html body #student-overview #smDistribution .sm-graph-head :is(button,select),
+    html body #starter-hub #starter-filter {
+        background: var(--md-paper) !important;
+        color: var(--md-accent) !important;
+        border: 1px solid var(--md-rule) !important;
+        border-radius: 8px !important;
+        font-size: 13px !important;
+        box-shadow: none !important;
+        padding: 6px 12px !important;
+        min-height: 36px !important;
+        cursor: pointer;
+    }
+    html body button#voice-fab.voice-fab:not(.listening) {
+        background: var(--md-fill) !important;
+        color: #fff !important;
+        border: 1px solid var(--md-rule) !important;
+        box-shadow: 0 4px 12px #132e2821 !important;
+        border-radius: 50% !important;
+    }
+    #app .section.active .table-anchor-jumpbar.table-anchor-jumpbar--inline {
+        background: var(--md-sheet) !important;
+        border-color: var(--md-rule) !important;
+        box-shadow: none !important;
+    }
+    #app .section.active .table-anchor-jumpbar .table-anchor-jumpbar-links button {
+        background: var(--md-paper) !important;
+        color: var(--md-note) !important;
+        border-color: var(--md-rule) !important;
+        box-shadow: none !important;
+    }
+    #app .section.active .table-anchor-jumpbar .table-anchor-jumpbar-links button.active {
+        background: var(--md-fill) !important;
+        color: white !important;
+    }
+    #app .section.active .table-anchor-jumpbar .table-anchor-jumpbar-links button:hover {
+        border-color: var(--md-accent) !important;
+    }
+    #app .section.active .table-anchor-jumpbar .table-anchor-jumpbar-head strong { color: var(--md-ink) !important; }
+    #app .section.active .table-anchor-jumpbar .table-anchor-jumpbar-head span { color: var(--md-note) !important; }
+    #smDistribution .sm-display { margin-left: auto; }
+    #smDistribution small { margin-left: 8px; }
+    html body #student-overview #smDistribution small { color: var(--md-note) !important; }
+    html body #student-overview #smDistribution .sm-display button[aria-pressed="true"],
+    html body #starter-hub button#starter-filter[aria-pressed="true"] {
+        background: var(--md-fill) !important;
+        color: #fff !important;
+    }
+    #starter-hub .starter-progress {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 12px 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--md-accent);
+        font-variant-numeric: tabular-nums;
+    }
+    #starter-progress { flex: 1; min-width: 32px; height: 10px; accent-color: var(--md-accent); }
+    #starter-hub #starter-task-list .task-item[hidden] { display: none !important; }
+    html body #starter-hub :is(.starter-status-strip,.starter-entry-btn,.starter-card,.task-item) {
+        color: var(--md-ink) !important;
+        background: var(--md-sheet) !important;
+        border-color: var(--md-rule) !important;
+        box-shadow: none !important;
+    }
+    html body #starter-hub #starter-status-panel .status-item {
+        background: var(--md-paper) !important;
+        border: 0 !important;
+        color: var(--md-note) !important;
+        padding: 12px !important;
+        gap: 5px !important;
+    }
+    #starter-hub #starter-status-panel .status-item strong,
+    #starter-hub .starter-entry-grid .starter-entry-btn span { color: var(--md-ink) !important; }
+    html body #starter-hub :is(.starter-entry-btn i,.starter-card h4 i) { color: var(--md-accent) !important; }
+    html body #starter-hub .starter-card .task-item.done,
+    html body #starter-hub .starter-entry-grid .starter-entry-btn:hover,
+    #starter-hub #starter-status-panel .status-badge.badge-ok,
+    #student-overview .tm-stat-card-inner .status-chip.ok {
+        background: var(--md-wash) !important;
+        color: var(--md-accent) !important;
+        border-color: var(--md-rule) !important;
+    }
+    html body #starter-hub .starter-card .task-item.done .dot { background: var(--md-accent) !important; box-shadow: none !important; }
+    html body #starter-hub .starter-card::before { background: var(--md-accent) !important; }
+    html body #app #summary #tb-summary thead th,
+    html body #app #analysis .analysis-content-stack table thead th {
+        background: var(--md-paper) !important;
+        color: var(--md-ink) !important;
+        border-color: var(--md-rule) !important;
+    }
+    #app #summary #tb-summary tr.bg-highlight > td:first-child::before { background: var(--md-accent) !important; }
+    html body #app .section.active .analysis-shell-head :is(.analysis-toolbar,.analysis-actions),
+    html body #apk-mobile-shell .section.active .analysis-shell-head .analysis-actions,
+    html body #apk-mobile-shell #student-overview .analysis-shell-head .analysis-action-stack {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html body #app .section.active .analysis-shell-head .btn:enabled:hover {
+        box-shadow: inset 0 0 0 1px var(--md-accent) !important;
+    }
+    body.dark-mode #app .section.analysis-workspace.active { border-color: transparent !important; }
+    body.dark-mode #app .section .analysis-anchor-panel :is(h3,h4,.sub-header) { color: var(--md-ink) !important; }
+    html body[data-mobile-architecture] #apk-mobile-shell .apk-shell-top .apk-shell-rail {
+        background: var(--md-paper) !important;
+        gap: 5px !important;
+    }
+    html body[data-mobile-architecture] #apk-mobile-shell .apk-shell-top .apk-shell-title { color: var(--md-ink) !important; }
+    html body[data-mobile-architecture] #apk-mobile-shell .apk-shell-top :is(.apk-shell-subtitle,.apk-shell-kicker) { color: var(--md-note) !important; }
+    @media (min-width: 1100px) {
+        #starter-hub .starter-tier--primary { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important; }
+    }
+    @media (max-width: 850px) {
+        #smDistribution small { margin-left: 0; }
+        #smDistribution .sm-graph-head { flex-wrap: wrap; }
+        #smDistribution .sm-graph-head > div:first-child { flex: 1 1 100px; }
+        html body #student-overview #smDistribution .sm-graph-head :is(button,select) {
+            width: auto !important;
+            min-width: 58px !important;
+            min-height: 42px !important;
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        #smBandDetail:not([hidden]) { animation: md-reveal .18s ease-out; }
+        @keyframes md-reveal { from { opacity: 0; transform: translateY(4px); } }
+    }
+}

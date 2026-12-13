@@ -240,8 +240,8 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
     <script defer src="./assets/js/gateway-session-runtime.js"></script>
     <script defer src="./assets/js/edge-gateway-runtime.js"></script>
     <script defer src="./assets/js/login-shell-state-runtime.js"></script>
-    <script defer src="./assets/js/boot-runtime-runtime-03ab9e1082c8.js"></script>
-    <script defer src="./assets/js/service-worker-runtime-runtime-03ab9e1082c8.js"></script>
+    <script defer src="./assets/js/boot-runtime-runtime-96c9627ff47e.js"></script>
+    <script defer src="./assets/js/service-worker-runtime-runtime-96c9627ff47e.js"></script>
     <script defer src="./assets/js/mobile-skeleton-runtime.js"></script>
     <script defer src="./assets/js/mobile-haptic-runtime.js"></script>
     <script defer src="./assets/js/mobile-table-scroll-runtime.js"></script>
@@ -611,10 +611,37 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
                         <small>银山实验学校 · 教学数据工作台</small>
                     </div>
                 </div>
+                <svg class="meridian-plate" aria-hidden="true" focusable="false" viewBox="0 0 540 286" fill="none">
+                    <defs>
+                        <pattern id="atlas-lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                            <path d="M0 0V5" stroke="#0b6055" stroke-width="1.6"/>
+                        </pattern>
+                        <path id="atlas-page" d="M270 247Q181 170 40 181L40 58Q183 36 270 146Q357 36 500 58V181Q359 170 270 247Z"/>
+                        <clipPath id="atlas-edge"><use href="#atlas-page"/></clipPath>
+                    </defs>
+                    <g stroke="#46746d" stroke-width=".8" opacity=".55">
+                        <circle cx="270" cy="144" r="135"/>
+                        <circle cx="270" cy="144" r="115" stroke-dasharray="1 5"/>
+                        <path d="M0 144H540M270 0V286M12 139V149M528 139V149"/>
+                    </g>
+                    <circle cx="337" cy="72" r="39" fill="#d9955c"/>
+                    <use href="#atlas-page" y="17" fill="#123e36"/>
+                    <use href="#atlas-page" y="12" fill="#e6d9b8"/>
+                    <use href="#atlas-page" y="7" fill="#fffcf2" stroke="#37665d"/>
+                    <g clip-path="url(#atlas-edge)">
+                        <path fill="#c7ddd0" d="M40 28H500V255H40Z"/>
+                        <path fill="#85b7a6" d="M40 72L158 132L201 105L270 164L359 89L409 119L500 55V258H40Z"/>
+                        <path fill="url(#atlas-lines)" d="M40 168Q130 50 270 177Q412 53 500 135V255H40Z"/>
+                        <path fill="#32796a" d="M40 98Q157 177 270 173Q433 89 500 158V262H40Z"/>
+                        <path fill="#124b42" d="M40 154Q180 121 270 201Q381 186 500 84V260H40Z"/>
+                        <path fill="#f3ebcd" d="M270 246Q175 198 251 182Q299 169 223 160Q320 166 264 185Q204 202 270 246"/>
+                        <path d="M270 146V247" stroke="#fff" opacity=".5"/>
+                    </g>
+                </svg>
                 <div class="login-clean-copy">
                     <span>学校数据工作台</span>
                     <h1>Meridian</h1>
-                    <p>把联考数据、教师画像、成长轨迹和家校沟通整理成清楚、可信、可行动的教学视图。</p>
+                    <p>查看联考成绩、教师画像与学生成长记录。</p>
                 </div>
             </section>
 
@@ -1036,6 +1063,11 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
                 <div class="starter-tier starter-tier--primary">
                     <div class="starter-card starter-card--tasks">
                         <h4><i class="ti ti-checklist"></i> 任务清单</h4>
+                        <div class="starter-progress">
+                            <output id="starter-progress-label" aria-live="polite">正在读取任务</output>
+                            <progress id="starter-progress" aria-label="数据准备进度"></progress>
+                            <button type="button" id="starter-filter" aria-controls="starter-task-list" aria-pressed="false">只看待办</button>
+                        </div>
                         <ul id="starter-task-list" class="task-list">
                             <li class="task-item" data-task="term"><span class="dot"></span>选择学期与届别</li>
                             <li class="task-item" data-task="scores"><span class="dot"></span>导入成绩数据</li>
@@ -4936,6 +4968,9 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
                     <div class="sm-graph" style="flex: 1; min-width: 0;">
                         <div class="sm-graph-head" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                             <div><b style="font-size: 15px;">本次成绩分布</b> <small></small></div>
+                            <div class="sm-display">
+                                <button type="button" aria-pressed="false" aria-label="显示分段占比">占比</button>
+                            </div>
                             <select aria-label="分布科目" style="max-width: 42%; min-height: 34px;"></select>
                         </div>
                         <output style="display: block; margin-top: 6px;"></output>
@@ -4961,7 +4996,7 @@ table.analysis-table-dense tbody tr:nth-child(3) td:not(:first-child) {
                 </details>
 
                 <div class="analysis-anchor-panel" style="margin-bottom:14px;">
-                    <div style="font-weight:800; color:#0f172a; margin-bottom:10px;">当前学情依据</div>
+                    <div style="font-weight:800; color:var(--md-ink); margin-bottom:10px;">当前学情依据</div>
                     <div class="tm-context-grid">
                         <div id="smCtxSchool"></div>
                         <div id="smCtxClass"></div>

@@ -2,8 +2,8 @@
     const root = window;
     const nav = root.navigator;
     const loc = root.location;
-    const SERVICE_WORKER_VERSION = 'runtime-03ab9e1082c8';
-    const SERVICE_WORKER_PATH = './sw-runtime-03ab9e1082c8.js';
+    const SERVICE_WORKER_VERSION = 'runtime-96c9627ff47e';
+    const SERVICE_WORKER_PATH = './sw-runtime-96c9627ff47e.js';
     const ALLOWED_HOSTS = new Set([
         'schoolsystem.com.cn',
         'www.schoolsystem.com.cn',

@@ -529,50 +529,6 @@ body.dark-mode .shell-overview-card--dock {
     text-transform: none !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-styleboard,
-#login-overlay[data-login-skin="clean"] .login-look-grid,
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    position: relative !important;
-    z-index: 2 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-styleboard {
-    display: grid !important;
-    gap: 14px !important;
-    grid-column: 2 !important;
-    grid-row: 2 / 4 !important;
-    align-self: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card,
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    border: 1px solid rgba(222, 230, 240, 0.92) !important;
-    border-radius: 18px !important;
-    background: rgba(255, 255, 255, 0.88) !important;
-    color: #161823 !important;
-    box-shadow: 0 16px 36px rgba(22, 24, 35, 0.08) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card strong,
-#login-overlay[data-login-skin="clean"] .login-look-card span:first-child,
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip strong {
-    color: #161823 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card span:last-child,
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip span {
-    color: #667488 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    display: flex !important;
-    justify-content: space-between !important;
-    gap: 12px !important;
-    padding: 16px 18px !important;
-}
-
 #login-overlay[data-login-skin="clean"] .login-clean-panel {
     border-radius: 22px !important;
     border: 1px solid rgba(222, 230, 240, 0.96) !important;
@@ -584,11 +540,6 @@ body.dark-mode .shell-overview-card--dock {
     #login-overlay[data-login-skin="clean"] .login-clean-shell,
     #login-overlay[data-login-skin="clean"] .login-clean-stage {
         grid-template-columns: 1fr !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-column: 1 !important;
-        grid-row: auto !important;
     }
 
     #login-overlay[data-login-skin="clean"] .login-clean-stage::before,
@@ -603,10 +554,6 @@ body.dark-mode .shell-overview-card--dock {
     #login-overlay[data-login-skin="clean"] .login-clean-copy h1 {
         white-space: normal !important;
         font-size: clamp(40px, 12vw, 62px) !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        transform: none !important;
     }
 }
 
@@ -653,28 +600,6 @@ body.dark-mode .shell-overview-card--dock {
     text-shadow: none !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-look-card {
-    min-height: 78px !important;
-    display: grid !important;
-    grid-template-columns: auto 1fr !important;
-    grid-template-rows: auto auto !important;
-    column-gap: 12px !important;
-    align-items: center !important;
-    padding: 13px 14px !important;
-    border-radius: 14px !important;
-    background: rgba(255, 255, 255, 0.92) !important;
-    border: 1px solid rgba(221, 227, 236, 0.96) !important;
-    box-shadow: 0 16px 34px rgba(22, 24, 35, 0.10) !important;
-    backdrop-filter: blur(18px) saturate(150%) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card strong {
-    margin: 0 !important;
-    color: #161823 !important;
-    font-size: 16px !important;
-    letter-spacing: 0 !important;
-}
-
 @media (max-width: 900px) {
     #login-overlay[data-login-skin="clean"],
     body.dark-mode #login-overlay[data-login-skin="clean"] {
@@ -697,17 +622,6 @@ body.dark-mode .shell-overview-card--dock {
     #login-overlay[data-login-skin="clean"] .login-clean-stage::before,
     #login-overlay[data-login-skin="clean"] .login-clean-stage::after {
         display: none !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-column: 1 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        justify-self: stretch !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-look-card {
-        min-height: 66px !important;
     }
 
     #login-overlay[data-login-skin="clean"] .login-clean-copy h1 {
@@ -798,71 +712,11 @@ body.dark-mode .shell-overview-card--dock {
     color: #ffffff !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-look-card {
-    min-height: 104px !important;
-    padding: 14px !important;
-    border-radius: 12px !important;
-    background: rgba(255, 255, 255, 0.085) !important;
-    border: 1px solid rgba(255, 255, 255, 0.13) !important;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16) !important;
-    backdrop-filter: blur(18px) saturate(150%) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card strong {
-    display: block !important;
-    margin-top: 14px !important;
-    color: #ffffff !important;
-    font-size: 18px !important;
-    letter-spacing: 0 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card small {
-    display: block !important;
-    margin-top: 6px !important;
-    color: rgba(248, 250, 252, 0.62) !important;
-    font-size: 12px !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    grid-column: 1 / -1 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip span {
-    min-height: 36px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 999px !important;
-    color: rgba(248, 250, 252, 0.82) !important;
-    background: rgba(255, 255, 255, 0.075) !important;
-    border: 1px solid rgba(255, 255, 255, 0.11) !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-}
-
 @media (max-width: 900px) {
     #login-overlay[data-login-skin="clean"] .login-clean-stage {
         min-height: 360px !important;
         gap: 14px !important;
         padding: 22px !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-template-columns: 1fr !important;
-        gap: 8px !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-look-card {
-        min-height: 76px !important;
-        padding: 12px !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-look-card strong {
-        margin-top: 8px !important;
-        font-size: 16px !important;
     }
 
     #login-overlay[data-login-skin="clean"] .login-rhythm-strip,
@@ -1151,13 +1005,6 @@ body.dark-mode #login-overlay[data-login-skin="clean"] {
     #login-overlay[data-login-skin="clean"] .login-clean-stage::after {
         display: none !important;
     }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-column: 1 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        justify-self: stretch !important;
-    }
 }
 
 /* True final login override: Instagram-like light product preview, not a dark poster. */
@@ -1179,13 +1026,6 @@ body.dark-mode #login-overlay[data-login-skin="clean"] {
     #login-overlay[data-login-skin="clean"] .login-clean-stage::before,
     #login-overlay[data-login-skin="clean"] .login-clean-stage::after {
         display: none !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-column: 1 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        justify-self: stretch !important;
     }
 }
 
@@ -1862,80 +1702,6 @@ body.dark-mode #login-overlay[data-login-skin="clean"] {
     line-height: 1.02 !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-styleboard {
-    grid-column: 1 / 3 !important;
-    align-self: center !important;
-    justify-self: end !important;
-    width: min(360px, 40%) !important;
-    margin-right: clamp(10px, 5vw, 70px) !important;
-    position: relative !important;
-    z-index: 5 !important;
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card {
-    min-height: 78px !important;
-    display: grid !important;
-    grid-template-columns: auto 1fr !important;
-    grid-template-rows: auto auto !important;
-    column-gap: 12px !important;
-    align-items: center !important;
-    padding: 13px 14px !important;
-    border-radius: 14px !important;
-    background: rgba(255, 255, 255, 0.92) !important;
-    border: 1px solid rgba(221, 227, 236, 0.96) !important;
-    box-shadow: 0 16px 34px rgba(22, 24, 35, 0.10) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card span {
-    grid-row: 1 / 3 !important;
-    width: 34px !important;
-    height: 34px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    border-radius: 11px !important;
-    background: rgba(37, 244, 238, 0.18) !important;
-    color: #007a73 !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card small {
-    margin: 3px 0 0 !important;
-    color: #7a8598 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card--warm span {
-    background: rgba(255, 189, 89, 0.20) !important;
-    color: #9a5f00 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card--mint span {
-    background: rgba(254, 44, 85, 0.12) !important;
-    color: #c0183f !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    display: flex !important;
-    gap: 8px !important;
-    flex-wrap: wrap !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip span {
-    height: 30px !important;
-    padding: 0 12px !important;
-    border-radius: 999px !important;
-    color: #38445a !important;
-    background: rgba(255, 255, 255, 0.86) !important;
-    border: 1px solid rgba(221, 227, 236, 0.95) !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-}
-
 @media (max-width: 900px) {
     #login-overlay[data-login-skin="clean"] .login-clean-shell {
         width: 100% !important;
@@ -1953,13 +1719,6 @@ body.dark-mode #login-overlay[data-login-skin="clean"] {
     #login-overlay[data-login-skin="clean"] .login-clean-stage::before,
     #login-overlay[data-login-skin="clean"] .login-clean-stage::after {
         display: none !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-column: 1 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        justify-self: stretch !important;
     }
 }
 
@@ -2176,42 +1935,7 @@ body.shell-dashboard {
     letter-spacing: 0 !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-look-card::before {
-    display: block !important;
-    inset: 18px auto 18px 14px !important;
-    width: 4px !important;
-    height: auto !important;
-    border-radius: 999px !important;
-    background: linear-gradient(180deg, #fe2c55, #25f4ee) !important;
-    opacity: 1 !important;
-    filter: none !important;
-    transform: none !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card::after {
-    display: none !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card span,
-#login-overlay[data-login-skin="clean"] .login-look-card strong,
-#login-overlay[data-login-skin="clean"] .login-look-card small {
-    color: #161823 !important;
-    text-shadow: none !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card span:last-child,
-#login-overlay[data-login-skin="clean"] .login-look-card small {
-    color: #667488 !important;
-}
-
 /* TRUE EOF login micro-polish: keep preview pills on one line. */
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip span,
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip strong {
-    white-space: nowrap !important;
-    font-size: 11px !important;
-    line-height: 1.2 !important;
-}
 
 /* TRUE EOF login layout repair: separate copy from preview so nothing overlaps. */
 #login-overlay[data-login-skin="clean"] .login-clean-stage {
@@ -2250,12 +1974,6 @@ body.shell-dashboard {
     line-height: 1.75 !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: center !important;
-}
-
 @media (max-width: 1180px) {
     #login-overlay[data-login-skin="clean"] .login-clean-stage {
         grid-template-columns: minmax(0, 1fr) !important;
@@ -2280,128 +1998,6 @@ body.shell-dashboard {
 }
 
 /* TRUE EOF login preview redesign: remove the crude phone outline and use a quiet feed panel. */
-
-#login-overlay[data-login-skin="clean"] .login-styleboard {
-    position: relative !important;
-    z-index: 2 !important;
-    grid-column: 2 !important;
-    align-self: center !important;
-    justify-self: end !important;
-    width: min(300px, 100%) !important;
-    min-height: 440px !important;
-    display: grid !important;
-    align-content: center !important;
-    gap: 12px !important;
-    padding: 18px !important;
-    margin: 0 !important;
-    transform: none !important;
-    border-radius: 26px !important;
-    border: 1px solid rgba(218, 226, 236, 0.9) !important;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 252, 255, 0.92)),
-        radial-gradient(circle at 16% 8%, rgba(254, 44, 85, 0.08), transparent 26%),
-        radial-gradient(circle at 86% 96%, rgba(37, 244, 238, 0.10), transparent 30%) !important;
-    box-shadow: 0 24px 54px rgba(22, 24, 35, 0.09) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-styleboard::before {
-    content: "" !important;
-    display: block !important;
-    width: 42px !important;
-    height: 4px !important;
-    margin: 0 auto 4px !important;
-    border-radius: 999px !important;
-    background: rgba(22, 24, 35, 0.18) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-grid {
-    display: grid !important;
-    gap: 10px !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card {
-    min-height: 78px !important;
-    display: grid !important;
-    grid-template-columns: 34px minmax(0, 1fr) !important;
-    grid-template-rows: auto auto !important;
-    column-gap: 12px !important;
-    align-content: center !important;
-    padding: 14px 16px !important;
-    border-radius: 16px !important;
-    border: 1px solid rgba(224, 231, 241, 0.92) !important;
-    background: rgba(255, 255, 255, 0.88) !important;
-    background-image: none !important;
-    color: #161823 !important;
-    box-shadow: none !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card::before,
-#login-overlay[data-login-skin="clean"] .login-look-card::after {
-    display: none !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card span:first-child {
-    grid-row: 1 / 3 !important;
-    width: 34px !important;
-    height: 34px !important;
-    display: inline-grid !important;
-    place-items: center !important;
-    border-radius: 12px !important;
-    background: rgba(22, 24, 35, 0.06) !important;
-    color: #161823 !important;
-    font-size: 12px !important;
-    font-weight: 800 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card strong {
-    grid-column: 2 !important;
-    margin: 0 !important;
-    color: #161823 !important;
-    font-size: 15px !important;
-    line-height: 1.2 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card small,
-#login-overlay[data-login-skin="clean"] .login-look-card span:last-child {
-    grid-column: 2 !important;
-    margin: 4px 0 0 !important;
-    color: #667488 !important;
-    font-size: 12px !important;
-    line-height: 1.2 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip span {
-    min-height: 34px !important;
-    display: inline-grid !important;
-    place-items: center !important;
-    padding: 0 8px !important;
-    border-radius: 999px !important;
-    border: 1px solid rgba(224, 231, 241, 0.96) !important;
-    background: rgba(255, 255, 255, 0.82) !important;
-    color: #283244 !important;
-    font-size: 11px !important;
-    font-weight: 800 !important;
-    white-space: nowrap !important;
-}
-
-@media (max-width: 1180px) {
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        grid-column: 1 !important;
-        justify-self: stretch !important;
-        width: 100% !important;
-        min-height: auto !important;
-    }
-}
 
 /* TRUE EOF favorite palette pass: soften pure black into graphite and keep accents small. */
 
@@ -2716,15 +2312,6 @@ tr.selected,
 #login-overlay[data-login-skin="clean"] .login-clean-copy span,
 #login-overlay[data-login-skin="clean"] .login-clean-eyebrow {
     color: var(--ds-favorite-rose) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-styleboard {
-    border-color: rgba(218, 227, 239, 0.94) !important;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 252, 255, 0.92)),
-        radial-gradient(circle at 16% 10%, rgba(254, 44, 85, 0.08), transparent 28%),
-        radial-gradient(circle at 88% 92%, rgba(33, 214, 207, 0.12), transparent 32%),
-        radial-gradient(circle at 54% 100%, rgba(255, 184, 106, 0.10), transparent 24%) !important;
 }
 
 /* TRUE EOF console discipline pass: reduce card noise and make the starter workspace feel designed. */
@@ -3136,80 +2723,6 @@ tr.selected,
     line-height: 1.85 !important;
 }
 
-#login-overlay[data-login-skin="clean"] .login-styleboard {
-    position: absolute !important;
-    z-index: 4 !important;
-    top: 50% !important;
-    right: clamp(34px, 5vw, 62px) !important;
-    grid-column: auto !important;
-    align-self: auto !important;
-    justify-self: auto !important;
-    width: min(292px, 100%) !important;
-    min-height: 494px !important;
-    padding: 18px !important;
-    gap: 11px !important;
-    border-radius: 30px !important;
-    border: 1px solid rgba(209, 219, 232, 0.9) !important;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 252, 255, 0.96)),
-        radial-gradient(circle at 20% 10%, rgba(37, 220, 214, 0.13), transparent 28%),
-        radial-gradient(circle at 88% 92%, rgba(254, 44, 85, 0.08), transparent 30%) !important;
-    box-shadow: 0 26px 58px rgba(52, 70, 96, 0.14) !important;
-    transform: translateY(-50%) rotate(2.2deg) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-styleboard::before {
-    width: 40px !important;
-    height: 4px !important;
-    margin: 2px auto 8px !important;
-    background: rgba(36, 42, 56, 0.14) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card {
-    min-height: 92px !important;
-    grid-template-columns: 38px minmax(0, 1fr) !important;
-    padding: 16px !important;
-    border-radius: 18px !important;
-    background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.92)) !important;
-    border: 1px solid rgba(218, 227, 238, 0.95) !important;
-    box-shadow: 0 10px 26px rgba(52, 70, 96, 0.07) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card span:first-child {
-    width: 38px !important;
-    height: 38px !important;
-    border-radius: 13px !important;
-    color: #242a38 !important;
-    background: linear-gradient(135deg, rgba(37, 220, 214, 0.20), rgba(254, 44, 85, 0.07)) !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card strong {
-    color: #242a38 !important;
-    font-size: 16px !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-look-card small {
-    color: #667488 !important;
-    font-size: 12px !important;
-    letter-spacing: 0 !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip {
-    margin-top: 2px !important;
-    grid-template-columns: 1fr !important;
-    gap: 8px !important;
-}
-
-#login-overlay[data-login-skin="clean"] .login-rhythm-strip span {
-    min-height: 36px !important;
-    justify-content: flex-start !important;
-    padding: 0 14px !important;
-    border-radius: 12px !important;
-    background: rgba(255, 255, 255, 0.76) !important;
-    color: #38445a !important;
-}
-
 #login-overlay[data-login-skin="clean"] .login-clean-card {
     border-radius: 26px !important;
     box-shadow: 0 28px 70px rgba(52, 70, 96, 0.13) !important;
@@ -3253,15 +2766,5 @@ tr.selected,
 
     #login-overlay[data-login-skin="clean"] .login-clean-copy h1 {
         font-size: clamp(46px, 13vw, 72px) !important;
-    }
-
-    #login-overlay[data-login-skin="clean"] .login-styleboard {
-        position: relative !important;
-        top: auto !important;
-        right: auto !important;
-        grid-column: 1 !important;
-        width: 100% !important;
-        min-height: auto !important;
-        transform: none !important;
     }
 }

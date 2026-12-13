@@ -688,6 +688,7 @@ function smRenderDistribution({ rawData, context }) {
     const plot = root.querySelector('.sm-plot');
     const panel = root.querySelector('aside');
     const summary = root.querySelector('output');
+    const shareButton = root.querySelector('.sm-display button');
     root.querySelector('small').textContent = [context.schoolText, context.classText].filter(Boolean).join(' · ');
 
     function draw() {
@@ -695,6 +696,9 @@ function smRenderDistribution({ rawData, context }) {
         panel.hidden = true;
         plot.replaceChildren();
         plot.onclick = null;
+        root.onkeydown = null;
+        shareButton.disabled = !data;
+        shareButton.onclick = null;
         if (!data) {
             summary.textContent = rawData.length ? '当前范围暂无有效分数' : '导入成绩后可查看分布';
             return;
@@ -711,17 +715,36 @@ function smRenderDistribution({ rawData, context }) {
                 <span>${min === max ? min : b.low + '–' + b.high}</span>
             </button>`).join('');
         const buttons = [...plot.children];
+        function updateUnits(percent) {
+            shareButton.setAttribute('aria-pressed', String(percent));
+            buttons.forEach((button, i) => {
+                const n = bins[i].count;
+                const ratio = (100 * n / count).toFixed(1) + '%';
+                button.firstElementChild.textContent = percent ? ratio : n;
+                button.setAttribute('aria-label', label(i) + '，' + n + ' 人，占 ' + ratio);
+            });
+        }
+        updateUnits(shareButton.getAttribute('aria-pressed') === 'true');
+        shareButton.onclick = () => updateUnits(shareButton.getAttribute('aria-pressed') !== 'true');
+        root.onkeydown = event => {
+            if (event.key !== 'Escape' || panel.hidden || event.target === select) return;
+            event.preventDefault();
+            event.stopPropagation();
+            panel.querySelector('button').click();
+        };
         function show(index) {
             buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
             panel.hidden = index < 0;
             if (panel.hidden) return;
             const bin = bins[index];
             const share = (100 * bin.count / count).toFixed(1);
+            const below = bins.slice(0, index).reduce((n, group) => n + group.count, 0);
             panel.innerHTML = `<button type="button" aria-label="关闭分段详情">×</button>
                 <b>${label(index)}</b>
                 <div><strong>${bin.count}</strong> 人 · 占 ${share}%</div>
                 <div class="sm-share"><i style="width:${share}%"></i></div>
-                段内均分 ${(bin.sum / bin.count).toFixed(1)} 分`;
+                段内均分 ${(bin.sum / bin.count).toFixed(1)} 分
+                <div>低于本段 ${below} 人 · 高于本段 ${count - below - bin.count} 人</div>`;
             panel.querySelector('button').onclick = () => {
                 show(-1);
                 buttons[index].focus();
