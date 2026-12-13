@@ -149,5 +149,44 @@ function runCountyRuntimeAliasTest() {
     assert.ok(!highlightedRows[0].includes('乙校'));
 }
 
+async function testRosterRefresh(useHistory) {
+    const context = createContext();
+    const currentMap = context.TEACHER_MAP;
+    const currentSchools = context.TEACHER_SCHOOL_MAP;
+    context.TEACHER_MAP = { '8.1_数学': '上届教师' };
+    context.TEACHER_SCHOOL_MAP = { '8.1_数学': '甲校' };
+    context.location = { protocol: 'http:', hostname: '127.0.0.1' };
+    context.getPreferredTeacherTermId = () => '2026-2027_上学期_9年级';
+    context.resolveTeacherHistoryEntry = () => useHistory
+        ? { key: context.getPreferredTeacherTermId(), map: currentMap, schoolMap: currentSchools }
+        : null;
+    context.setTeacherMap = map => { context.TEACHER_MAP = map; };
+    context.setTeacherSchoolMap = map => { context.TEACHER_SCHOOL_MAP = map; };
+    context.DataManagerTeacherRuntime = require('../public/assets/js/data-manager-teacher-runtime.js')(context);
+    context.DataManager = { ensureTeacherMap: cloud => context.DataManagerTeacherRuntime.ensureTeacherMap(null, cloud) };
+    let loads = 0;
+    context.CloudManager = {
+        async loadTeachers(options) {
+            loads++;
+            assert.strictEqual(options.schoolName, '甲校');
+            assert.strictEqual(options.preferRemote, true);
+            context.setTeacherMap(currentMap);
+            context.setTeacherSchoolMap(currentSchools);
+            return true;
+        }
+    };
+    context.setTimeout = (fn, delay) => setTimeout(fn, delay).unref();
+    vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../public/assets/js/county-analysis-runtime.js'), 'utf8'), context);
+    const runtime = context.CountyAnalysisRuntime;
+    const result = await runtime.ensureTeacherContextForCountyAnalysis(true);
+    assert.strictEqual(result.hasTeacherStats, true);
+    assert.strictEqual(loads, useHistory ? 0 : 1);
+    const stats = runtime.buildCountyTeacherStats();
+    assert.deepStrictEqual(Object.keys(stats), ['甲校教师']);
+    assert.strictEqual(stats.甲校教师.数学.avg, 85);
+}
+
 runCountyRuntimeAliasTest();
-console.log('county analysis school alias runtime tests passed');
+Promise.all([testRosterRefresh(true), testRosterRefresh(false)])
+    .then(() => console.log('county analysis school alias and roster refresh tests passed'))
+    .catch(error => { console.error(error); process.exitCode = 1; });
