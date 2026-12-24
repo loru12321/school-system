@@ -1286,7 +1286,7 @@
         const cid = normalizeCohortId(cohortId || getCurrentCohortId());
         if (!cid) return null;
         const { data, error } = await selectSystemData({
-            select: 'key,content,updated_at',
+            select: 'key,updated_at',
             kind: 'exam',
             cohortId: cid,
             order: 'updated_at',
@@ -1294,11 +1294,13 @@
             limit: COHORT_EXAM_LATEST_META_LIMIT
         });
         if (error) throw error;
-        return (data || []).filter(row => {
-            if (!row?.key || !row?.content) return false;
+        const best = (data || []).filter(row => {
+            if (!row?.key) return false;
             if (isIgnoredExamKey(row.key)) return false;
             return extractCohortIdFromKey(row.key) === cid;
         }).sort(compareExamRowsByExamOrder)[0] || null;
+        if (!best?.key) return null;
+        return await fetchWorkspaceSnapshotRow(best.key, { preferCache: true });
     }
 
     async function hydrateSplitWorkspacePayload(key, metaPayload) {
