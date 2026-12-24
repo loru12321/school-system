@@ -1,3 +1,4 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 try {
     require.resolve('playwright');
@@ -13,7 +14,7 @@ const { chromium } = require('playwright');
     const page = await browser.newPage({ viewport: { width: 1440, height: 1800 } });
     const baseUrl = process.env.SMOKE_URL || 'https://schoolsystem.com.cn/';
     const user = process.env.SMOKE_USER || 'admin';
-    const pass = process.env.SMOKE_PASS || 'admin123';
+    const pass = requireSmokePassword();
 
     await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 60000 });
     await page.fill('#login-user', user);

@@ -1,3 +1,4 @@
+import smokeCredentials from './smoke-credentials.js';
 const origin = (process.env.PROD_ORIGIN || 'https://schoolsystem.com.cn').replace(/\/+$/, '');
 
 if (!/^https:\/\/(www\.)?schoolsystem\.com\.cn$/i.test(origin)) {
@@ -56,7 +57,7 @@ const gatewayLogin = await fetchWithTimeout('/api/gateway', {
     action: 'login',
     payload: {
       username: process.env.SMOKE_USER || 'admin',
-      password: process.env.SMOKE_PASS || 'admin123'
+      password: smokeCredentials.requireSmokePassword()
     }
   })
 });

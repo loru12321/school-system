@@ -1,9 +1,10 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { chromium } = require('playwright');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 
 const url = process.env.SMOKE_URL || 'https://schoolsystem.com.cn/';
 const user = process.env.SMOKE_USER || 'admin';
-const pass = process.env.SMOKE_PASS || 'admin123';
+const pass = requireSmokePassword();
 
 (async () => {
     const browser = await chromium.launch({ headless: true });

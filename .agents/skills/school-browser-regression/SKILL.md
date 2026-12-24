@@ -32,7 +32,7 @@ Use these unless the task clearly needs different credentials or cohort:
 
 ```powershell
 $env:SMOKE_USER='admin'
-$env:SMOKE_PASS='admin123'
+$env:SMOKE_PASS='<从密码管理器获取，勿提交>'
 $env:SMOKE_COHORT_YEAR='2022'
 ```
 
