@@ -2015,6 +2015,9 @@ async function switchCohort(cohortId, options = {}) {
     if (current === cohortKey && currentExamId && hasReadyData && readyDataMatchesTarget) {
         const readyGuard = beginCohortSwitchGuard(targetCohortId || cohortId);
         lockRuntimeCohortId(cohortId);
+        // CohortManager.switchTo clears the exam id before calling us; restore it,
+        // since this path returns without reloading the cohort.
+        persistWorkspaceExamIdentity(currentExamId, COHORT_DB, { cohortId: targetCohortId || cohortId });
         tryAutoEnterReadyCohortWorkspace();
         completeCohortSwitch(readyGuard);
         return true;

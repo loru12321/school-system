@@ -276,8 +276,63 @@ assert.ok(
     'cloud archive responses must not restore an older cohort after a newer selection'
 );
 
+// CohortManager.switchTo clears the exam id and then calls switchCohort. When the
+// cohort is already loaded, switchCohort returns early and must put the id back.
+async function testReselectingLoadedCohortKeepsExamId() {
+    const slice = (startMarker, endMarker) => {
+        const start = appSource.indexOf(startMarker);
+        const end = appSource.indexOf(endMarker, start);
+        assert.ok(start >= 0 && end > start, `app runtime should contain ${startMarker}`);
+        return appSource.slice(start, end);
+    };
+    const source = [
+        slice('function persistWorkspaceExamIdentity(', 'window.persistWorkspaceExamIdentity ='),
+        slice('async function switchCohort(', '    const switchGuard = beginCohortSwitchGuard(') + '    return "full-switch";\n}'
+    ].join('\n');
+    const examId = '2024级-8年级-2025-2026-上学期-期中-2025-11-10';
+    const run = async (targetCohort) => {
+        const storage = { CURRENT_EXAM_ID: '' };
+        const cohortIdOf = (value) => (String(value || '').match(/20\d{2}/) || [''])[0];
+        let examIdAtAutoEnter = null;
+        const context = {
+            console: { warn() {} },
+            CURRENT_COHORT_ID: targetCohort,
+            CURRENT_EXAM_ID: '',
+            COHORT_DB: { currentExamId: examId },
+            RAW_DATA: [{ name: 'A' }],
+            normalizeCompareCohortId: cohortIdOf,
+            inferCohortIdFromValue: cohortIdOf,
+            getAppCohortKey: (id) => `cohort::${id}`,
+            readWorkspaceProjectKey: () => 'cohort::2024',
+            readWorkspaceCohortId: () => targetCohort,
+            readWorkspaceExamId: () => storage.CURRENT_EXAM_ID,
+            writeWorkspaceExamId: (id) => { storage.CURRENT_EXAM_ID = id; return id; },
+            beginCohortSwitchGuard: () => ({}),
+            completeCohortSwitch() {},
+            lockRuntimeCohortId() {},
+            tryAutoEnterReadyCohortWorkspace() { examIdAtAutoEnter = context.CURRENT_EXAM_ID; }
+        };
+        context.window = context;
+        vm.runInNewContext(source, context, { filename: 'switch-cohort-ready-path.js' });
+        const result = await context.switchCohort(targetCohort, { skipConfirm: true });
+        return { result, current: context.CURRENT_EXAM_ID, stored: storage.CURRENT_EXAM_ID, examIdAtAutoEnter };
+    };
+
+    assert.deepStrictEqual(
+        await run('2024'),
+        { result: true, current: examId, stored: examId, examIdAtAutoEnter: examId },
+        're-selecting the loaded cohort must restore its exam id before entering the workspace'
+    );
+    assert.deepStrictEqual(
+        await run('2023'),
+        { result: 'full-switch', current: '', stored: '', examIdAtAutoEnter: null },
+        'selecting another cohort must not reuse the loaded exam id'
+    );
+}
+
 testSchoolLoginRequiresCohort()
     .then(testGraduateCohortSurvivesBootHandoff)
+    .then(testReselectingLoadedCohortKeepsExamId)
     .then(() => console.log('login cohort runtime tests passed'))
     .catch((error) => {
         console.error(error);
