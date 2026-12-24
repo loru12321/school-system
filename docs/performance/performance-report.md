@@ -4,13 +4,13 @@ This report is generated from browser smoke-test performance samples. It is mean
 
 ## Latest Run
 
-- Commit: `ad053d06cb92`
-- Recorded at: 2026-12-13T08:54:15.434Z
-- Total smoke time: 21789 ms (+1785 ms vs previous)
-- Login: 2761 ms
-- App ready: 2009 ms
+- Commit: `a473b6ccfd96`
+- Recorded at: 2026-12-24T05:52:04.757Z
+- Total smoke time: 21652 ms (-137 ms vs previous)
+- Login: 2780 ms
+- App ready: 2013 ms
 - Native long tasks: 0, max 0 ms
-- Scheduled task samples: 53, max end-to-end 67.5 ms, max derived network wait 6 ms
+- Scheduled task samples: 52, max end-to-end 46.8 ms, max derived network wait 6.6 ms
 - Budget failures: 0
 - Errors: 0
 
@@ -18,19 +18,20 @@ This report is generated from browser smoke-test performance samples. It is mean
 
 | Module | Switch | Deep check | Total |
 | --- | --- | --- | --- |
-| `grade-scheduler` | 10 ms | 1341 ms | 1351 ms |
-| `freshman-simulator` | 50.19999999998254 ms | 525 ms | 575.1999999999825 ms |
-| `student-overview` | 23.39999999999418 ms | 530 ms | 553.3999999999942 ms |
-| `report-generator` | 17.400000000023283 ms | 350 ms | 367.4000000000233 ms |
-| `cohort-growth` | 21.300000000017462 ms | 325 ms | 346.30000000001746 ms |
-| `subject-balance` | 31.39999999999418 ms | 231 ms | 262.3999999999942 ms |
-| `exam-arranger` | 0.8999999999941792 ms | 226 ms | 226.89999999999418 ms |
-| `correlation-analysis` | 10.39999999999418 ms | 196 ms | 206.39999999999418 ms |
+| `grade-scheduler` | 10.70000000006985 ms | 1349 ms | 1359.7000000000698 ms |
+| `freshman-simulator` | 38.09999999997672 ms | 568 ms | 606.0999999999767 ms |
+| `student-overview` | 51.59999999997672 ms | 509 ms | 560.5999999999767 ms |
+| `report-generator` | 14.400000000023283 ms | 335 ms | 349.4000000000233 ms |
+| `subject-balance` | 38.09999999997672 ms | 272 ms | 310.0999999999767 ms |
+| `cohort-growth` | 19.599999999976717 ms | 275 ms | 294.5999999999767 ms |
+| `exam-arranger` | 18.099999999976717 ms | 235 ms | 253.09999999997672 ms |
+| `correlation-analysis` | 15.199999999953434 ms | 222 ms | 237.19999999995343 ms |
 
 ## Recent Runs
 
 | Commit | Total | Login | App ready | Native long tasks | Scheduled tasks | Budget failures | Errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `a473b6ccfd96` | 21652 ms | 2780 ms | 2013 ms | 0 | 52 | 0 | 0 |
 | `ad053d06cb92` | 21789 ms | 2761 ms | 2009 ms | 0 | 53 | 0 | 0 |
 | `e45ee8ce9510` | 20004 ms | 2453 ms | 2045 ms | 0 | 59 | 0 | 0 |
 | `ffe332338d9f` | 23888 ms | 2887 ms | 2020 ms | 0 | 62 | 0 | 0 |
@@ -45,7 +46,6 @@ This report is generated from browser smoke-test performance samples. It is mean
 | `322c68c146b4` | 25309 ms | 2773 ms | 2010 ms | 0 | 63 | 0 | 0 |
 | `0bb3b1fb48d1` | 22893 ms | 7129 ms | 3 ms | 0 | 55 | 0 | 0 |
 | `76a9f63a0af8` | 24635 ms | 6562 ms | 3 ms | 0 | 62 | 0 | 0 |
-| `18a9dd30b0e2` | 26400 ms | 8640 ms | 6 ms | 0 | 57 | 0 | 0 |
 
 ## Data Files
 
