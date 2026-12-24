@@ -30,9 +30,29 @@ function assert(condition, message) {
 
 const checks = [];
 
-const home = await fetchWithTimeout('/');
-const homeText = await home.text();
-const bootRuntimePath = homeText.match(/\.\/assets\/js\/(boot-runtime-runtime-[0-9a-f]{12}\.js)/)?.[1] || '';
+// Right after a deployment some edge nodes can still miss the new bundle, so
+// re-read the page and its boot script for a short while before failing.
+const SHELL_ATTEMPTS = 6;
+const SHELL_RETRY_MS = 5000;
+
+async function readShell() {
+  const response = await fetchWithTimeout('/');
+  const text = await response.text();
+  const bootPath = text.match(/\.\/assets\/js\/(boot-runtime-runtime-[0-9a-f]{12}\.js)/)?.[1] || '';
+  const boot = bootPath ? await fetchWithTimeout(`/assets/js/${bootPath}`) : null;
+  return { home: response, homeText: text, bootRuntimePath: bootPath, bootRuntime: boot };
+}
+
+let shell = null;
+for (let attempt = 1; attempt <= SHELL_ATTEMPTS; attempt += 1) {
+  shell = await readShell();
+  if (shell.home.status === 200 && shell.bootRuntime?.status === 200) break;
+  if (attempt < SHELL_ATTEMPTS) {
+    console.warn(`[verify] shell not ready (home ${shell.home.status}, boot ${shell.bootRuntime?.status ?? 'missing'}), retry ${attempt}/${SHELL_ATTEMPTS - 1}`);
+    await new Promise((resolve) => setTimeout(resolve, SHELL_RETRY_MS));
+  }
+}
+const { home, homeText, bootRuntimePath, bootRuntime } = shell;
 checks.push(['home_status', home.status === 200]);
 checks.push(['home_charset', /text\/html;\s*charset=utf-8/i.test(home.headers.get('content-type') || '')]);
 checks.push(['home_app_root', homeText.includes('id="app"')]);
@@ -40,7 +60,6 @@ checks.push(['home_login_overlay', homeText.includes('id="login-overlay"')]);
 checks.push(['home_boot_runtime', Boolean(bootRuntimePath)]);
 
 if (bootRuntimePath) {
-  const bootRuntime = await fetchWithTimeout(`/assets/js/${bootRuntimePath}`);
   checks.push(['boot_runtime_status', bootRuntime.status === 200]);
 }
 

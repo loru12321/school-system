@@ -194,6 +194,33 @@ assertCacheControl('/icon.svg', SHORT, 'unversioned static assets should get sho
     'unversioned runtime module must keep Cloudflare-CDN-Cache-Control: no-store');
 }
 
+// Error responses inherit the path's immutable policy from public/_headers and
+// must never be cached: a 404 seen mid-deployment would otherwise stick for a year.
+for (const [assetPath, status] of [
+  [`/assets/js/boot-runtime-runtime-${RUNTIME_VERSION}.js`, 404],
+  [`/assets/js/app.js?v=runtime-${RUNTIME_VERSION}`, 404],
+  ['/style-DKN0ss9n.css', 404],
+  ['/assets/vendor/chart.js/chart.umd.min.js', 503]
+]) {
+  const failed = protectAssetResponse(
+    new Request(`https://schoolsystem.com.cn${assetPath}`),
+    new Response('missing', { status, headers: { 'Cache-Control': IMMUTABLE } })
+  );
+  assert.strictEqual(failed.status, status, `${assetPath} should keep its error status`);
+  for (const header of ['cache-control', 'cdn-cache-control', 'cloudflare-cdn-cache-control']) {
+    assert.strictEqual(failed.headers.get(header), 'no-store', `${status} ${assetPath} must not be cached (${header})`);
+  }
+}
+
+// Revalidation hits are not errors and keep their caching headers.
+{
+  const notModified = protectAssetResponse(
+    new Request('https://schoolsystem.com.cn/style-DKN0ss9n.css'),
+    new Response(null, { status: 304, headers: { 'Cache-Control': IMMUTABLE } })
+  );
+  assert.strictEqual(notModified.headers.get('cache-control'), IMMUTABLE, '304 should keep the cached policy');
+}
+
 console.log(JSON.stringify({
   ok: true,
   immutable: [
