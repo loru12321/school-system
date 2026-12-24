@@ -932,8 +932,8 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
     }
 
     function shouldAttemptTeacherCloudLoad() {
-        const host = String(window.location?.hostname || '').trim().toLowerCase();
-        return host && host !== '127.0.0.1' && host !== 'localhost';
+        // The local HTTP preview also serves the school's gateway via its proxy.
+        return ['http:', 'https:'].includes(window.location?.protocol);
     }
 
     function isCountyTeacherContextStillActive(token) {
@@ -1006,9 +1006,14 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
             }
 
             const termId = typeof window.getPreferredTeacherTermId === 'function' ? String(window.getPreferredTeacherTermId() || '').trim() : '';
-            const staleMap = hasTeacherAssignments() && termId && window.DataManagerTeacherRuntime?.isTeacherMapCompatibleWithTerm
-                && !window.DataManagerTeacherRuntime.isTeacherMapCompatibleWithTerm(window.TEACHER_MAP, termId);
-
+            const isStale = () => !!(termId && window.DataManagerTeacherRuntime?.isTeacherMapCompatibleWithTerm
+                && !window.DataManagerTeacherRuntime.isTeacherMapCompatibleWithTerm(getScopedTeacherAssignmentsForCounty().map, termId));
+            const needsRoster = () => !hasTeacherAssignments() || isStale();
+            if (needsRoster() && window.DataManager?.ensureTeacherMap) {
+                // Resolve the current term from teaching history before requesting it remotely.
+                changed = window.DataManager.ensureTeacherMap(false) || changed;
+            }
+            const staleMap = isStale();
             if ((!hasTeacherAssignments() || staleMap)
                 && shouldAttemptTeacherCloudLoad()
                 && window.CloudManager
@@ -1018,7 +1023,7 @@ var uiDeclaredAttrs = globalThis.uiDeclaredAttrs || (globalThis.uiDeclaredAttrs 
                         background: true, toast: false, blocking: false, force: staleMap, preferRemote: staleMap, schoolName
                     }), 10000, false);
                     changed = !!loaded || changed;
-                    if ((!hasTeacherAssignments() || staleMap) && schoolName) {
+                    if (needsRoster() && schoolName) {
                         const fallbackLoaded = await withTimeout(window.CloudManager.loadTeachers({
                             background: true, toast: false, blocking: false, force: staleMap, preferRemote: staleMap, schoolName: ''
                         }), 10000, false);

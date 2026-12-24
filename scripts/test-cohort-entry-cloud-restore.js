@@ -1,4 +1,5 @@
 const assert = require('assert');
+const vm = require('node:vm');
 const fs = require('fs');
 const path = require('path');
 
@@ -321,10 +322,27 @@ assert.ok(
     'snapshot apply should avoid a duplicate full recompute when its processed metrics are already usable'
 );
 
-assert.ok(
-    /const payload = await parsePayloadOffMainThread\(row\.content\);[\s\S]*writeCachedWorkspaceSnapshot\(row\.key, payload, \{ updatedAt: row\.updated_at \}\)/.test(cloudWorkspaceSource),
-    'cohort exam background sync should persist downloaded exam shards into the shared local cache'
+const examSync = cloudWorkspaceSource.match(/fetchCohortExamsToLocal:\s*async function\b[\s\S]*?(?=fetchAllCohortExams:)/)?.[0] || '';
+assert.match(
+    examSync,
+    /const payload = await parsePayloadOffMainThread\(row\.content\);[\s\S]*?scheduleCachedWorkspaceSnapshotWrite\(row\.key, payload, \{ updatedAt: row\.updated_at \}\);[\s\S]*?upsertCloudExamSnapshot\(db, row\.key, payload,/,
+    'cohort sync should schedule each parsed exam shard with its remote timestamp before merging it'
 );
+
+const cacheScheduler = cloudWorkspaceSource.match(/function scheduleCachedWorkspaceSnapshotWrite\b[\s\S]*?\n    \}/)?.[0] || '';
+const pendingWrites = [];
+const writes = [];
+const scheduleWrite = vm.runInNewContext(`(${cacheScheduler})`, {
+    scheduleBackgroundCloudTask: task => pendingWrites.push(task),
+    writeCachedWorkspaceSnapshot: async (...args) => { writes.push(args); }
+});
+const shard = { data: [{ total: 85 }] };
+const metadata = { updatedAt: '2026-01-01T00:00:00Z' };
+scheduleWrite('exam-1', shard, metadata);
+assert.strictEqual(writes.length, 0, 'cache writes must not block foreground hydration');
+assert.strictEqual(pendingWrites.length, 1, 'schedule one background write per exam shard');
+pendingWrites[0]();
+assert.deepStrictEqual(writes, [['exam-1', shard, metadata]], 'persist the shard and remote timestamp under the original key');
 
 assert.ok(
     (appSource.match(/CohortExamHydrationScheduler\.schedule\([\s\S]{0,260}?minCount: 2,/g) || []).length >= 4,

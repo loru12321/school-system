@@ -147,7 +147,6 @@ async function main() {
         ...process.env,
         SMOKE_URL: process.env.SMOKE_URL || `http://127.0.0.1:${server.address().port}/`,
         SMOKE_USER: process.env.SMOKE_USER || 'admin',
-        SMOKE_PASS: process.env.SMOKE_PASS || 'admin123',
         SMOKE_COHORT_YEAR: process.env.SMOKE_COHORT_YEAR || '2022'
     };
     // 学年翻篇预警：届别按 9 月 1 日翻年，入学年 + 3 < 当前学年起点即已毕业。

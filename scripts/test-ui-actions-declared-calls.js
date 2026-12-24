@@ -51,7 +51,17 @@ function createHarness() {
     DataManager: { name: 'DM' }
   };
   const panels = { townSubExam3Wrap: { style: { display: 'none' } }, anchor1: { scrollIntoView: (options) => calls.push(['scrollIntoView', options.behavior]) } };
-  const document = { addEventListener: (type, handler) => { listeners[type] = handler; }, getElementById: (id) => panels[id] || null };
+  const document = {
+    addEventListener(type, handler) { listeners[type] = handler; },
+    getElementById(id) { return panels[id] || null; },
+    createElement(tag) { return { tagName: tag.toUpperCase(), ...createElement({}) }; },
+    head: {
+      appendChild(element) {
+        if (element.id) panels[element.id] = element;
+        return element;
+      }
+    }
+  };
   const context = { window, document, console: { warn: () => {}, log: () => {} }, localStorage: { setItem() {} } };
   vm.createContext(context);
   vm.runInContext(runtimeSource, context);
@@ -63,7 +73,9 @@ function createHarness() {
   return { calls, dispatch, panels, context };
 }
 
-const { calls, dispatch } = createHarness();
+const { calls, dispatch, panels } = createHarness();
+assert.strictEqual(panels['adm-workbench-style'].tagName, 'STYLE');
+assert.match(panels['adm-workbench-style'].textContent, /#admin-modal/);
 dispatch('click', createElement({ uiAction: 'call', uiCall: 'doQuery' }));
 dispatch('click', createElement({ uiAction: 'call', uiCall: 'addConflictPair', uiArgs: '["adj"]' }));
 dispatch('click', createElement({ uiAction: 'call', uiCall: 'CloudManager.loadTeachers', uiArgs: '[{"force":true,"preferRemote":true}]' }));

@@ -475,10 +475,6 @@ table th {
     text-align: center !important;
 }
 
-.login-mobile-highlights {
-    display: none !important;
-}
-
 .login-portal-grid {
     width: 100%;
     max-width: 540px;
@@ -1096,17 +1092,6 @@ body[data-platform-shell="apple"] .login-auth-card {
     max-width: min(100%, 460px) !important;
 }
 
-body[data-platform-shell="apple"] .login-mobile-highlights {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-}
-
-body[data-platform-shell="apple"] .login-mobile-highlights span {
-    background: rgba(255, 255, 255, 0.74) !important;
-    border-color: rgba(15, 23, 42, 0.06) !important;
-}
-
 body[data-platform-shell="apple"] .login-portal-grid {
     margin-top: 18px !important;
 }
@@ -1197,10 +1182,6 @@ body[data-platform-shell="apple"] .login-portal-grid,
 body[data-platform-shell="apple"] .login-auth-card {
         width: 100% !important;
         max-width: 100% !important;
-    }
-
-    body[data-platform-shell="apple"] .login-mobile-highlights {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
 }
 
@@ -1535,11 +1516,6 @@ body[data-platform-shell="apple"] #login-overlay[data-login-layout="portal-modal
 
 body[data-platform-shell="apple"] #login-overlay[data-login-layout="portal-modal"] .login-system-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-
-body[data-platform-shell="apple"] #login-overlay[data-login-layout="portal-modal"] .login-mobile-highlights {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 }
 
 body[data-platform-shell="apple"] #login-overlay[data-login-layout="portal-modal"] .login-portal-grid {

@@ -60,7 +60,7 @@ assert.ok(selectedCohortSetupEnd > selectedCohortIndex, 'selected cohort setup m
 const selectedCohortSetup = authLoginJs.slice(selectedCohortIndex, selectedCohortSetupEnd);
 assert.match(
   selectedCohortSetup,
-  /enterCohortFromMask\(\{\s*fastEnter:\s*false,\s*requireCloudData:\s*true\s*\}\)/,
+  /enterCohortFromMask\(\{\s*cohortYear:\s*selectedLoginCohort,\s*fastEnter:\s*false,\s*requireCloudData:\s*true\s*\}\)/,
   'school login selected cohort entry must wait for cloud cohort data so first login lands on the selected data page'
 );
 

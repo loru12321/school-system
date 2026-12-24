@@ -388,9 +388,32 @@ function updateStatusPanel() {
         if (key === 'analysis') done = TEACHER_STATS && Object.keys(TEACHER_STATS).length > 0;
         item.classList.toggle('done', done);
     });
+    updateStarterProgress(tasks);
     renderActionLogs();
     scanDataIssues();
     updateRoleHint();
     updateUploadWorkbenchStatus();
 }
 window.updateStatusPanel = updateStatusPanel;
+
+
+function updateStarterProgress(tasks) {
+    const filter = document.getElementById('starter-filter');
+    const meter = document.getElementById('starter-progress');
+    const label = document.getElementById('starter-progress-label');
+    if (!filter || !meter || !label || !tasks.length) return;
+    const completed = Array.from(tasks).filter(item => item.classList.contains('done')).length;
+    meter.max = tasks.length;
+    meter.value = completed;
+    function render(pendingOnly) {
+        filter.setAttribute('aria-pressed', String(pendingOnly));
+        filter.textContent = pendingOnly ? '显示全部' : '只看待办';
+        label.textContent = completed === tasks.length ? '全部完成' :
+            pendingOnly ? `待办 ${tasks.length - completed} 项` : `已完成 ${completed} / ${tasks.length}`;
+        tasks.forEach(item => {
+            item.hidden = pendingOnly && item.classList.contains('done');
+        });
+    }
+    render(filter.getAttribute('aria-pressed') === 'true');
+    filter.onclick = () => render(filter.getAttribute('aria-pressed') !== 'true');
+}

@@ -1,3 +1,4 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 try {
     require.resolve('playwright');
@@ -11,7 +12,7 @@ const { chromium } = require('playwright');
 
 const url = String(process.env.SMOKE_URL || 'https://schoolsystem.com.cn/').trim();
 const user = String(process.env.SMOKE_USER || 'admin').trim();
-const pass = String(process.env.SMOKE_PASS || 'admin123').trim();
+const pass = requireSmokePassword();
 const cohort = String(process.env.SMOKE_COHORT_YEAR || '2022').trim();
 
 async function ensureLoggedIn(page) {

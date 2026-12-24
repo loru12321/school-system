@@ -641,9 +641,130 @@ function bindStudentOverviewActions() {
     });
 }
 
+function smScoreDistribution(rows, subject) {
+    const scores = [];
+    let min = Infinity, max = -Infinity, sum = 0;
+    for (const row of rows) {
+        const raw = subject ? row.scores?.[subject] : row.total;
+        if (typeof raw !== 'number' && !(typeof raw === 'string' && raw.trim())) continue;
+        const score = Number(raw);
+        if (!Number.isFinite(score) || score < 0) continue;
+        min = Math.min(min, score);
+        max = Math.max(max, score);
+        sum += score;
+        scores.push(score);
+    }
+    if (!scores.length) return null;
+
+    // Round the interval up to a readable 1, 2, 5 or 10 × power of ten.
+    const target = Math.max(1, (max - min) / 8);
+    const scale = 10 ** Math.floor(Math.log10(target));
+    const step = scale * [1, 2, 5, 10].find(n => n * scale >= target);
+    const start = Math.floor(min / step) * step;
+    const size = Math.max(1, Math.ceil((max - start) / step));
+    const bins = Array.from({ length: size }, (_, i) => ({
+        low: start + i * step, high: start + (i + 1) * step, count: 0, sum: 0
+    }));
+    for (const score of scores) {
+        // Only the final interval includes its upper boundary.
+        const bin = bins[Math.min(size - 1, Math.floor((score - start) / step))];
+        bin.count++;
+        bin.sum += score;
+    }
+    return { bins, min, max, count: scores.length, mean: sum / scores.length };
+}
+
+function smRenderDistribution({ rawData, context }) {
+    const root = document.getElementById('smDistribution');
+    if (!root) return;
+    const selectedClass = normalizeClass(context.classValue || '');
+    const rows = rawData.filter(row => row && smSchoolMatches(row.school, context.schoolValue)
+        && (!selectedClass || normalizeClass(row.class || '') === selectedClass));
+    const select = root.querySelector('select');
+    const subjects = Array.isArray(window.SUBJECTS) ? window.SUBJECTS : [];
+    const previous = select.value;
+    select.replaceChildren(new Option('总分', ''), ...subjects.map(s => new Option(s, s)));
+    if (subjects.includes(previous)) select.value = previous;
+    const plot = root.querySelector('.sm-plot');
+    const panel = root.querySelector('aside');
+    const summary = root.querySelector('output');
+    const shareButton = root.querySelector('.sm-display button');
+    root.querySelector('small').textContent = [context.schoolText, context.classText].filter(Boolean).join(' · ');
+
+    function draw() {
+        const data = smScoreDistribution(rows, select.value);
+        panel.hidden = true;
+        plot.replaceChildren();
+        plot.onclick = null;
+        root.onkeydown = null;
+        shareButton.disabled = !data;
+        shareButton.onclick = null;
+        if (!data) {
+            summary.textContent = rawData.length ? '当前范围暂无有效分数' : '导入成绩后可查看分布';
+            return;
+        }
+        const { bins, count, mean, min, max } = data;
+        const peak = Math.max(...bins.map(b => b.count));
+        const label = i => min === max ? min + ' 分' :
+            bins[i].low + ' ≤ 分数 ' + (i === bins.length - 1 ? '≤ ' : '< ') + bins[i].high;
+        summary.innerHTML = `<strong>${mean.toFixed(1)}</strong> 平均分 · ${count} 人 · ${min}–${max} 分`;
+        plot.innerHTML = bins.map((b, i) => `
+            <button type="button" data-bin="${i}" aria-pressed="false" aria-controls="smBandDetail"
+                aria-label="${label(i)}，${b.count} 人" ${b.count ? '' : 'disabled'}>
+                <span>${b.count}</span><i style="height:${b.count * 85 / peak}px"></i>
+                <span>${min === max ? min : b.low + '–' + b.high}</span>
+            </button>`).join('');
+        const buttons = [...plot.children];
+        function updateUnits(percent) {
+            shareButton.setAttribute('aria-pressed', String(percent));
+            buttons.forEach((button, i) => {
+                const n = bins[i].count;
+                const ratio = (100 * n / count).toFixed(1) + '%';
+                button.firstElementChild.textContent = percent ? ratio : n;
+                button.setAttribute('aria-label', label(i) + '，' + n + ' 人，占 ' + ratio);
+            });
+        }
+        updateUnits(shareButton.getAttribute('aria-pressed') === 'true');
+        shareButton.onclick = () => updateUnits(shareButton.getAttribute('aria-pressed') !== 'true');
+        root.onkeydown = event => {
+            if (event.key !== 'Escape' || panel.hidden || event.target === select) return;
+            event.preventDefault();
+            event.stopPropagation();
+            panel.querySelector('button').click();
+        };
+        function show(index) {
+            buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+            panel.hidden = index < 0;
+            if (panel.hidden) return;
+            const bin = bins[index];
+            const share = (100 * bin.count / count).toFixed(1);
+            const below = bins.slice(0, index).reduce((n, group) => n + group.count, 0);
+            panel.innerHTML = `<button type="button" aria-label="关闭分段详情">×</button>
+                <b>${label(index)}</b>
+                <div><strong>${bin.count}</strong> 人 · 占 ${share}%</div>
+                <div class="sm-share"><i style="width:${share}%"></i></div>
+                段内均分 ${(bin.sum / bin.count).toFixed(1)} 分
+                <div>低于本段 ${below} 人 · 高于本段 ${count - below - bin.count} 人</div>`;
+            panel.querySelector('button').onclick = () => {
+                show(-1);
+                buttons[index].focus();
+            };
+        }
+        plot.onclick = event => {
+            const button = event.target.closest('button');
+            if (!button || button.disabled) return;
+            show(button.getAttribute('aria-pressed') === 'true' ? -1 : Number(button.dataset.bin));
+            button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        };
+    }
+    select.onchange = draw;
+    draw();
+}
+
 function renderStudentOverview() {
     const model = smBuildOverviewModel();
     const { context } = model;
+    smRenderDistribution(model);
     const renderSignature = JSON.stringify({
         school: context.schoolValue,
         className: context.classValue,

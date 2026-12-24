@@ -1,3 +1,4 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const assert = require('assert');
 const fs = require('fs');
@@ -9,7 +10,7 @@ const minimumRawDataRows = Math.max(1, Number(process.env.CALC_SNAPSHOT_MIN_RAW_
 const minimumSchoolCount = Math.max(1, Number(process.env.CALC_SNAPSHOT_MIN_SCHOOLS || 14));
 const minimumCountyTeacherRankRows = Math.max(1, Number(process.env.CALC_SNAPSHOT_MIN_COUNTY_TEACHER_RANK_ROWS || 80));
 const user = process.env.SMOKE_USER || 'admin';
-const pass = process.env.SMOKE_PASS || 'admin123';
+const pass = requireSmokePassword();
 const snapshotCohortYear = String(process.env.SMOKE_COHORT_YEAR || '2022').trim();
 const traceEnabled = /^(1|true|yes)$/i.test(String(process.env.CALC_SNAPSHOT_TRACE || ''));
 const startedAt = Date.now();

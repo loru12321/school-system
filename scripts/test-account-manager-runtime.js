@@ -135,11 +135,14 @@ async function run() {
     const rootDir = path.resolve(__dirname, '..');
     const html = fs.readFileSync(path.join(rootDir, 'src/index.html'), 'utf8');
     const authLogin = fs.readFileSync(path.join(rootDir, 'public/assets/js/auth-login-runtime.js'), 'utf8');
-    assert.ok(html.includes('一键生成所有账号 (教师)'), 'account manager should expose a teacher-only bulk generation button');
-    assert.ok(html.includes('一键生成所有账号 (家长)'), 'account manager should expose a parent-only bulk generation button');
+    const bulkButtons = [...html.matchAll(/<button\b[^>]*data-ui-action="(admin-generate-[^"]*accounts)"[^>]*>([\s\S]*?)<\/button>/g)]
+        .map(([, action, body]) => [action, body.replace(/<[^>]+>/g, '').trim()])
+        .sort(([a], [b]) => a.localeCompare(b));
+    assert.deepStrictEqual(bulkButtons, [
+        ['admin-generate-parent-accounts', '批量生成家长账号'],
+        ['admin-generate-teacher-accounts', '批量生成教师账号']
+    ], 'each bulk generation button must name the account type its action generates');
     assert.ok(!html.includes('一键生成所有账号 (教师+家长)'), 'combined teacher+parent bulk generation button should be removed');
-    assert.ok(html.includes('data-ui-action="admin-generate-teacher-accounts"'), 'teacher bulk button should call the teacher-only entry');
-    assert.ok(html.includes('data-ui-action="admin-generate-parent-accounts"'), 'parent bulk button should call the parent-only entry');
     assert.ok(authLogin.includes("generateTeacherAccounts: function ()"), 'Auth should expose a teacher-only account generator');
     assert.ok(authLogin.includes("generateParentAccounts: function ()"), 'Auth should expose a parent-only account generator');
     assert.ok(authLogin.includes("options.accountType === 'teacher'"), 'account generation should support teacher-only scope');

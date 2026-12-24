@@ -1,3 +1,4 @@
+import smokeCredentials from './smoke-credentials.js';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 
@@ -52,7 +53,7 @@ async function login() {
       action: 'login',
       payload: {
         username: process.env.SMOKE_USER || 'admin',
-        password: process.env.SMOKE_PASS || 'admin123'
+        password: smokeCredentials.requireSmokePassword()
       }
     })
   });

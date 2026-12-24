@@ -63,6 +63,8 @@ jobs:
           PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
           SMOKE_OUTPUT_PATH: docs/performance/latest-smoke.json
           SMOKE_PERF_STRICT: "true"
+          SMOKE_USER: ${{ secrets.SMOKE_USER || 'admin' }}
+          SMOKE_PASS: ${{ secrets.SMOKE_PASS }}
         run: npm run smoke:modules:local
 
       - name: Update trend report

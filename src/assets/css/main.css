@@ -12750,3 +12750,66 @@ body.dark-mode .version-center-meta-list > div {
 /* Hover states formerly set by inline onmouseover/onmouseout (CSP without 'unsafe-inline'). */
 /* Freshman scheme hover, formerly inline onmouseover (CSP). Report rows rely on the global tr:hover rule. */
 .fb-opt:hover { background: #f0fdf4; }
+
+/* Student overview · score distribution */
+#smDistribution {
+    --bar: #bddbd3;
+    --selected: #0f766e;
+    --muted: #526963;
+    padding: 16px;
+    background: #fff;
+    color: #162d28;
+    border: 1px solid #dfe5e2;
+}
+body.dark-mode #smDistribution {
+    --bar: #40645d;
+    --selected: #66d6be;
+    --muted: #cce0da;
+    background: #15201e;
+    color: #eef8f5;
+    border-color: #314740;
+}
+#smDistribution small, #smDistribution output { font-size: 12px; color: var(--muted); }
+.sm-graph strong, #smBandDetail strong { color: var(--selected); font-size: 26px; }
+#smDistribution .sm-plot button {
+    display: flex;
+    flex: 1 0 62px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 8px 0;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-size: 12px;
+    cursor: pointer;
+}
+#smDistribution button:focus-visible { outline: 2px solid var(--selected); outline-offset: -2px; }
+.sm-plot button:disabled { cursor: default; }
+.sm-plot i {
+    background: var(--bar);
+    width: min(70%, 72px);
+    min-height: 2px;
+    border-radius: 6px 6px 2px 2px;
+}
+#smDistribution .sm-plot button:is(:hover,[aria-pressed="true"]) { color: var(--selected) !important; font-weight: 700; }
+.sm-plot button:is(:hover,[aria-pressed="true"]) i { background: var(--selected); }
+#smBandDetail {
+    flex: 0 0 26%;
+    min-width: 200px;
+    background: linear-gradient(130deg,#134e4a,#204869);
+    color: white;
+    border-radius: 10px;
+    padding: 18px;
+    line-height: 2;
+}
+#smBandDetail strong { color: white; }
+#smBandDetail button { float: right;  width: 32px; height: 32px; font-size: 20px; }
+#smBandDetail .sm-share { background: #ffffff30; height: 6px; border-radius: 6px; margin: 4px 0 12px; }
+#smBandDetail i { display: block; height: 100%; border-radius: inherit; background: #97f0cd; }
+@media (max-width: 850px) {
+    #smDistribution { flex-direction: column; padding: 12px; }
+    #smDistribution small { display: block; }
+    #smBandDetail { flex-basis: auto; min-width: 0; }
+}

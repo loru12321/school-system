@@ -1,3 +1,4 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 try {
     require.resolve('playwright');
@@ -5425,7 +5426,7 @@ window.__resolveSmokeRuntimeExamId = resolveSmokeRuntimeExamId;
 window.__resolveSmokeRuntimeTermId = resolveSmokeRuntimeTermId;`);
 
     const user = process.env.SMOKE_USER || 'admin';
-    const pass = process.env.SMOKE_PASS || 'admin123';
+    const pass = requireSmokePassword();
     const errors = [];
     const recentFailedRequests = [];
     const recentAnonymousSessionVerifies = [];

@@ -1,3 +1,4 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 try {
     require.resolve('playwright');
@@ -12,7 +13,7 @@ const { chromium } = require('playwright');
 
 const SMOKE_URL = process.env.SMOKE_URL || 'https://schoolsystem.com.cn/';
 const SMOKE_USER = process.env.SMOKE_USER || 'admin';
-const SMOKE_PASS = process.env.SMOKE_PASS || 'admin123';
+const SMOKE_PASS = requireSmokePassword();
 
 function xmlTextToList(xml) {
     return String(xml || '')
