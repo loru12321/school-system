@@ -149,7 +149,20 @@ async function openModule(page, id) {
     await page.waitForFunction((moduleId) => {
         const section = document.getElementById(moduleId);
         return !!section && section.classList.contains('active') && getComputedStyle(section).display !== 'none';
-    }, id, { timeout: 45000 });
+    }, id, { timeout: 45000 }).catch(async (error) => {
+        // Presence flags only: CI logs are public, so never print school or student values.
+        const state = await page.evaluate(() => ({
+            activeSection: document.querySelector('.section.active')?.id || '',
+            cohortId: String(window.CURRENT_COHORT_ID || ''),
+            hasExamId: !!(window.CURRENT_EXAM_ID || localStorage.getItem('CURRENT_EXAM_ID')),
+            hasTermId: !!(window.CURRENT_TERM_ID || localStorage.getItem('CURRENT_TERM_ID')),
+            hasSchool: typeof MY_SCHOOL !== 'undefined' && !!MY_SCHOOL,
+            rawDataLen: Array.isArray(window.RAW_DATA) ? window.RAW_DATA.length : 0,
+            switching: !!window.__COHORT_SWITCH_IN_PROGRESS__,
+            dialog: window.Swal?.isVisible?.() ? String(window.Swal.getTitle?.()?.textContent || '').trim() : ''
+        })).catch(() => null);
+        throw new Error(`openModule(${id}) failed: ${error.message}; state=${JSON.stringify(state)}`);
+    });
     await page.waitForTimeout(500);
 }
 
