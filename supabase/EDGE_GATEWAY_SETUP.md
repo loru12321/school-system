@@ -88,7 +88,7 @@ Recommended test order:
   "action": "login",
   "payload": {
     "username": "admin",
-    "password": "admin123"
+    "password": "<password>"
   }
 }
 ```

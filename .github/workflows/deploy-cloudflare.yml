@@ -42,6 +42,11 @@ jobs:
       - name: Install font build tooling
         run: python -m pip install fonttools brotli
 
+      - name: Require smoke credentials before deploying
+        env:
+          SMOKE_PASS: ${{ secrets.SMOKE_PASS }}
+        run: node -e "require('./scripts/smoke-credentials').requireSmokePassword()"
+
       - name: Build release surface
         run: npm run build
 
@@ -57,4 +62,7 @@ jobs:
         run: npx wrangler deploy
 
       - name: Run post-deploy production smoke
+        env:
+          SMOKE_USER: ${{ secrets.SMOKE_USER || 'admin' }}
+          SMOKE_PASS: ${{ secrets.SMOKE_PASS }}
         run: npm run smoke:prod-minimal

@@ -1,3 +1,4 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const assert = require('assert');
 const fs = require('fs');
@@ -529,7 +530,7 @@ async function login(page) {
         assertContainsNoForbidden('login overlay', loginText);
 
         await page.fill('#login-user', process.env.SMOKE_USER || 'admin');
-        await page.fill('#login-pass', process.env.SMOKE_PASS || 'admin123');
+        await page.fill('#login-pass', requireSmokePassword());
         await selectSmokeLoginCohort(page);
         await page.click('#login-submit-button');
     }

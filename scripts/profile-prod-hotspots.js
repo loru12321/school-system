@@ -1,9 +1,10 @@
+const { requireSmokePassword } = require('./smoke-credentials');
 const { selectSmokeLoginCohort } = require('./select-smoke-login-cohort');
 const { chromium } = require('playwright');
 
 const URL = process.env.SMOKE_URL || 'https://schoolsystem.com.cn/';
 const USER = process.env.SMOKE_USER || 'admin';
-const PASS = process.env.SMOKE_PASS || 'admin123';
+const PASS = requireSmokePassword();
 const TARGETS = (process.env.PROFILE_MODULES || 'summary,correlation-analysis,report-generator,freshman-simulator,student-overview')
   .split(',')
   .map((item) => item.trim())

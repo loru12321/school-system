@@ -94,6 +94,12 @@ for (const file of migrationScripts) {
     assert.ok(!source.includes('admin123'), `${file} must not carry a shared default administrator password`);
     assert.ok(source.includes("requireSecretEnv('MIGRATION_ADMIN_PASS')"), `${file} must require an explicit migration administrator password`);
 }
+for (const name of fs.readdirSync(__dirname).filter((file) => /\.(js|mjs|cjs)$/.test(file))) {
+    assert.ok(!/SMOKE_PASS\s*(\|\||\?\?)\s*['"`][^'"`]/.test(read(`scripts/${name}`)), `scripts/${name} must not fall back to a default SMOKE_PASS`);
+}
+const { requireSmokePassword } = require('./smoke-credentials');
+assert.throws(() => requireSmokePassword({}), /SMOKE_PASS is required/, 'smoke scripts must fail closed without SMOKE_PASS');
+assert.strictEqual(requireSmokePassword({ SMOKE_PASS: 'from-env' }), 'from-env');
 assert.ok(boot.includes("getBootStorageValue('SUPABASE_DIRECT_LOCAL') !== 'true'"), 'localhost should use the same-origin proxy unless direct local Supabase is explicitly requested');
 const retiredSupabaseProjectRef = ['dpwsxxgo', 'jpqevzwyxrot'].join('');
 assert.ok(!boot.includes(retiredSupabaseProjectRef), 'boot runtime should not hardcode the legacy Supabase project ref');
