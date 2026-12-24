@@ -87,9 +87,9 @@ function renderIGCharts(stu) {
                     datasets: [{
                         label: '能力值',
                         data: data,
-                        backgroundColor: 'rgba(37, 99, 235, 0.2)', // 蓝色填充
-                        borderColor: '#2563eb',
-                        pointBackgroundColor: '#2563eb',
+                        backgroundColor: 'rgba(50, 103, 178, 0.2)', // 蓝色填充
+                        borderColor: '#3267b2',
+                        pointBackgroundColor: '#3267b2',
                         pointBorderColor: '#fff',
                         borderWidth: 2
                     }]
@@ -243,7 +243,7 @@ function renderHistoryChart(student) {
     const data = history.map(h => h.rank);
 
     // 定义点的颜色和大小 (真实数据用蓝色)
-    const pointColors = data.map(() => '#2563eb');
+    const pointColors = data.map(() => '#3267b2');
     const pointRadii = data.map(() => 5);
 
     // 如果有预测数据，追加到数组末尾
@@ -267,7 +267,7 @@ function renderHistoryChart(student) {
                 label: '全镇排名 (越低越好)',
                 data: data,
                 // 样式配置
-                backgroundColor: isUnstable ? 'rgba(220, 38, 38, 0.1)' : 'rgba(37, 99, 235, 0.1)',
+                backgroundColor: isUnstable ? 'rgba(220, 38, 38, 0.1)' : 'rgba(50, 103, 178, 0.1)',
                 borderWidth: 2,
                 pointBackgroundColor: '#fff',
                 pointBorderColor: pointColors, // 使用动态颜色数组
@@ -286,7 +286,7 @@ function renderHistoryChart(student) {
                         // 预测线段用橙色
                         if (prediction && ctx.p1DataIndex === data.length - 1) return '#f59e0b';
                         // 波动生用红色，普通生用蓝色
-                        return isUnstable ? '#dc2626' : '#2563eb';
+                        return isUnstable ? '#dc2626' : '#3267b2';
                     }
                 }
             }]
@@ -334,7 +334,7 @@ function renderRadarChart(student, passedHistory = null) {
     const ctx = document.getElementById('radarChart'); if (!ctx) return;
     if (!window.Chart) {
         const holder = ctx.parentElement;
-        if (holder) holder.innerHTML = '<div style="text-align:center; color:#94a3b8; font-size:12px; padding:20px;">?????????????</div>';
+        if (holder) holder.innerHTML = '<div style="text-align:center; color:#94a3b8; font-size:12px; padding:20px;">图表组件未加载，请刷新页面后重试。</div>';
         return;
     }
     if (radarChartInstance) { radarChartInstance.destroy(); }
@@ -355,9 +355,9 @@ function renderRadarChart(student, passedHistory = null) {
         label: formatComparisonExamLabel(getEffectiveCurrentExamId(), 'Current'),
         data: currentData,
         fill: true,
-        backgroundColor: 'rgba(37, 99, 235, 0.2)',
-        borderColor: '#2563eb',
-        pointBackgroundColor: '#2563eb',
+        backgroundColor: 'rgba(50, 103, 178, 0.2)',
+        borderColor: '#3267b2',
+        pointBackgroundColor: '#3267b2',
         pointBorderColor: '#fff',
         pointRadius: 4,
         borderWidth: 2,
@@ -383,9 +383,9 @@ function renderRadarChart(student, passedHistory = null) {
                 data: previousData,
                 fill: false,
                 borderDash: [6, 4],
-                borderColor: '#f97316',
+                borderColor: '#c66a23',
                 pointBackgroundColor: '#fff',
-                pointBorderColor: '#f97316',
+                pointBorderColor: '#c66a23',
                 pointRadius: 4,
                 pointStyle: 'rectRot',
                 borderWidth: 1.5,
@@ -436,7 +436,7 @@ function renderVarianceChart(student, passedHistory = null) {
     if (!ctx) return;
     if (!window.Chart) {
         const holder = ctx.parentElement;
-        if (holder) holder.innerHTML = '<div style="text-align:center; color:#94a3b8; font-size:12px; padding:20px;">?????????????</div>';
+        if (holder) holder.innerHTML = '<div style="text-align:center; color:#94a3b8; font-size:12px; padding:20px;">图表组件未加载，请刷新页面后重试。</div>';
         return;
     }
     if (varianceChartInstance) varianceChartInstance.destroy();
@@ -497,7 +497,7 @@ function renderVarianceChart(student, passedHistory = null) {
             label: formatComparisonExamLabel(latestHistoryEntry?.examLabel || latestHistoryEntry?.examId, 'Previous'),
             data: zScoresPrev,
             backgroundColor: 'rgba(249, 115, 22, 0.4)',
-            borderColor: '#f97316',
+            borderColor: '#c66a23',
             borderWidth: 1,
             borderRadius: 3,
             barPercentage: 0.5,
@@ -731,7 +731,7 @@ function renderStudentInsightOverview(model) {
                 <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; color:#64748b; font-weight:700;">真实定位</div>
                     <div style="font-size:18px; font-weight:800; color:#0f172a; margin-top:6px;">${typeof insightModel.effectiveRank === 'number' ? `第 ${insightModel.effectiveRank} 名` : '-'}</div>
-                    <div style="font-size:11px; color:#2563eb; margin-top:4px;">${insightModel.scopeText}百分位 ${insightModel.percentile !== null ? insightModel.percentile.toFixed(0) + '%' : '-'}</div>
+                    <div style="font-size:11px; color:#3267b2; margin-top:4px;">${insightModel.scopeText}百分位 ${insightModel.percentile !== null ? insightModel.percentile.toFixed(0) + '%' : '-'}</div>
                 </div>
                 <div style="background:#ffffff; border:1px solid #fde68a; border-radius:12px; padding:12px 14px;">
                     <div style="font-size:11px; color:#64748b; font-weight:700;">当前走势</div>
