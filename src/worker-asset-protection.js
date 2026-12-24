@@ -89,6 +89,21 @@ function getStaticAssetCacheControl(url) {
   return 'public, max-age=3600, stale-while-revalidate=86400';
 }
 
+// public/_headers matches by path, so a 404 for a hashed asset inherits its
+// `immutable` policy. A browser that asks for a new bundle while a deployment
+// is still propagating would then keep that 404 for a year.
+function preventErrorCaching(response) {
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-store');
+  headers.set('CDN-Cache-Control', 'no-store');
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
@@ -96,6 +111,7 @@ function getStaticAssetCacheControl(url) {
 /**
  * Apply HTML and static asset protections to a response fetched from ASSETS.
  * - Forces no-store / CDN-no-store on HTML shell responses.
+ * - Forces no-store on error responses so a missing asset is never cached.
  * - Injects immutable / long-lived Cache-Control on versioned static assets.
  *
  * @param {Request} request  The original incoming request.
@@ -103,6 +119,7 @@ function getStaticAssetCacheControl(url) {
  * @returns {Response}
  */
 export function protectAssetResponse(request, response) {
+  if (response && response.status >= 400) return preventErrorCaching(response);
   const protectedHtml = protectHtmlResponse(request, response);
   if (!protectedHtml || !protectedHtml.ok || shouldProtectHtmlResponse(request, protectedHtml)) {
     return protectedHtml;
