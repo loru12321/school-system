@@ -111,37 +111,11 @@ export async function syncReferencedAssets({
     console.log(`Synced asset: ${sourcePath} -> ${targetPath} (${sourceCode.length}B -> ${minified.code.length}B)`);
   }
 
-  // Merge the 89 ordered APP_MODULES into a single precompressed bundle so
-  // cold loads on high-RTT networks fetch 1 JS file instead of 89 sequential
-  // Worker-handled requests. Individual files remain in dist/assets/js/ for
-  // fallback and offline builds.
-  const bootSourcePath = path.join(sourceJsDir, 'boot-runtime.js');
-  if (fs.existsSync(bootSourcePath)) {
-    const bootSrc = fs.readFileSync(bootSourcePath, 'utf8');
-    const appModulesMatch = bootSrc.match(/var\s+APP_MODULES\s*=\s*\[([\s\S]*?)\]\s*\.map\s*\(\s*bootJs\s*\)/);
-    if (appModulesMatch) {
-      const moduleNames = Array.from(appModulesMatch[1].matchAll(/'([^']+\.js)'/g)).map((m) => m[1]);
-      if (moduleNames.length > 0) {
-        const parts = [];
-        let missing = false;
-        for (const name of moduleNames) {
-          const builtPath = path.join(targetJsDir, name);
-          if (!fs.existsSync(builtPath)) {
-            missing = true;
-            console.warn(`[sync-public-assets] app-core-bundle skipped missing module: ${name}`);
-            break;
-          }
-          parts.push(fs.readFileSync(builtPath, 'utf8'));
-        }
-        if (!missing) {
-          const bundleCode = `${parts.join(';\n')};\nwindow.__APP_CORE_BUNDLE_LOADED__=true;\n`;
-          const bundlePath = path.join(targetJsDir, 'app-core-bundle.js');
-          await writeFileWithRetry(bundlePath, bundleCode, 'utf8');
-          console.log(`Built app-core-bundle.js: ${moduleNames.length} modules -> ${bundleCode.length}B`);
-        }
-      }
-    }
-  }
+  // NOTE: Do not concatenate the ordered APP_MODULES into one classic script.
+  // These modules rely on separate-script evaluation: direct concatenation
+  // hoists later modules' function declarations above their top-level `const`
+  // bindings, so early module code calls functions that hit TDZ errors and the
+  // whole core runtime fails to initialize. Keep loading them individually.
 
   for (const fileName of rootPublicFiles) {
     const sourcePath = path.join(projectRoot, 'public', fileName);

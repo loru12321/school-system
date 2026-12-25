@@ -3,7 +3,7 @@ var DIRECT_SUPABASE_KEY = String(window.PUBLIC_SUPABASE_KEY || '').trim();
 var DIRECT_EDGE_GATEWAY_URL = DIRECT_SUPABASE_URL ? DIRECT_SUPABASE_URL + '/functions/v1/edu-gateway-v2' : '';
 var DIRECT_PROXY_ORIGIN = 'https://schoolsystem.com.cn';
 var DIRECT_CLOUDFLARE_GATEWAY_URL = 'https://schoolsystem.com.cn/api/edu-gateway';
-var BOOT_ASSET_VERSION_FALLBACK = 'runtime-c1d12a66c3e1';
+var BOOT_ASSET_VERSION_FALLBACK = 'runtime-d663ebc4f026';
 
 // 每次进入都重新验证账号密码和届别，仅清理当前会话/工作区身份。
 (function forceFreshLoginEntry() {
@@ -520,26 +520,29 @@ window.__LOGIN_PREFETCH__ = true;
 scheduleIdleBootTask(() => {
     if (window.__APP_MODULES_LOADED__) return;
     if (!shouldPrefetchLoginModules()) return;
-    if (!isLocalFileRuntime()) {
-        prefetchAppModuleList([bootJs('app-core-bundle.js')], 'lh');
-        return;
-    }
     const limit = Math.min(getLoginModulePrefetchLimit(), APP_MODULES.length);
     if (limit <= 0) return;
-    prefetchAppModuleList(APP_MODULES.slice(0, Math.min(8, limit)), 'lh');
+    const firstBatchLimit = Math.min(8, limit);
+    prefetchAppModuleList(APP_MODULES.slice(0, firstBatchLimit), 'lh');
+    if (limit <= firstBatchLimit) return;
+    let cursor = firstBatchLimit;
+    const prefetchNextChunk = () => {
+        if (window.__APP_MODULES_LOADED__ || cursor >= limit) return;
+        const next = Math.min(limit, cursor + 8);
+        prefetchAppModuleList(APP_MODULES.slice(cursor, next), 'lh2');
+        cursor = next;
+        if (cursor < limit) scheduleIdleBootTask(prefetchNextChunk, 500);
+    };
+    scheduleIdleBootTask(prefetchNextChunk, 500);
 }, LOGIN_MODULE_PREFETCH_DELAY_MS);
 }
 
 function prewarmLoginTransitionModules() {
 if (window.__LOGIN_TRANSITION_PREFETCH_STARTED__) return;
 if (!shouldPrefetchLoginModules()) return;
-window.__LOGIN_TRANSITION_PREFETCH_STARTED__ = true;
-if (!isLocalFileRuntime()) {
-    preloadAppModuleList([bootJs('app-core-bundle.js')], 'login-transition');
-    return;
-}
 const limit = Math.min(getAppModulePreloadLimit(), APP_MODULES.length);
 if (limit <= 0) return;
+window.__LOGIN_TRANSITION_PREFETCH_STARTED__ = true;
 prefetchAppModuleList(APP_MODULES.slice(0, limit), 'login-transition');
 preloadAppModuleList(LOGIN_TRANSITION_TAIL_MODULES, 'login-transition-tail');
 }
@@ -843,8 +846,15 @@ if (BOOT_VENDOR_MODULES.length) {
     }));
 }
 
-function loadAppCoreBundle(){if(isLocalFileRuntime())return Promise.resolve(false);if(window.__APP_CORE_BUNDLE_LOADED__===true)return Promise.resolve(true);return new Promise((r)=>{const s=document.createElement('script');s.src=getVersionedAssetPath(bootJs('app-core-bundle.js'));let d=0;const f=(ok)=>{if(d)return;d=1;clearTimeout(t);if(ok&&window.__APP_CORE_BUNDLE_LOADED__===true){APP_MODULES.forEach((m)=>markBootScriptState(m,'loaded',s));window.wrapXlsxRuntimeExports?.();r(true);}else r(false);};const t=setTimeout(()=>f(0),15000);s.onload=()=>f(1);s.onerror=()=>f(0);document.head.appendChild(s);});}
-if(APP_MODULES.length){if(loaderText)loaderText.textContent='正在加载核心组件包...';if(!(await loadAppCoreBundle())){await loadOrderedBootScripts(APP_MODULES,{onProgress:(n)=>{loadedCount=BOOT_VENDOR_MODULES.length+n;if(loaderText)loaderText.textContent=`正在初始化核心组件 (${loadedCount}/${total})...`;}});}}
+if (APP_MODULES.length) {
+    if (loaderText) loaderText.textContent = `正在并行准备核心组件 (${loadedCount}/${total})...`;
+    await loadOrderedBootScripts(APP_MODULES, {
+        onProgress: (moduleLoadedCount) => {
+            loadedCount = BOOT_VENDOR_MODULES.length + moduleLoadedCount;
+            if (loaderText) loaderText.textContent = `正在初始化核心组件 (${loadedCount}/${total})...`;
+        }
+    });
+}
 markAppModulesReady();
 if (loaderText) loaderText.textContent = '核心组件就绪，正在同步状态...';
 bootDebugLog('[boot-runtime] All modules loaded');

@@ -352,10 +352,10 @@ function updateStatusPanel() {
     if (!document.getElementById('starter-status-panel')) return;
     const panel = document.getElementById('starter-status-panel');
     const termId = readCurrentTermId() || (typeof getTermId === 'function' ? getTermId(getExamMetaFromUI()) : '');
-    const examId = CURRENT_EXAM_ID || readWorkspaceExamId() || '未选择';
-    const cohortId = CURRENT_COHORT_ID || readWorkspaceCohortId() || '未选择';
+    const examId = (typeof CURRENT_EXAM_ID !== 'undefined' && CURRENT_EXAM_ID) || readWorkspaceExamId() || '未选择';
+    const cohortId = (typeof CURRENT_COHORT_ID !== 'undefined' && CURRENT_COHORT_ID) || readWorkspaceCohortId() || '未选择';
     const mySchool = readCurrentSchool() || '未选择';
-    const hasScores = RAW_DATA && RAW_DATA.length > 0;
+    const hasScores = typeof RAW_DATA !== 'undefined' && Array.isArray(RAW_DATA) && RAW_DATA.length > 0;
     const teacherCount = window.TEACHER_MAP ? Object.keys(window.TEACHER_MAP).length : 0;
     const syncCloud = localStorage.getItem('CLOUD_SYNC_AT');
     const syncTeacher = localStorage.getItem('TEACHER_SYNC_AT');
@@ -385,7 +385,7 @@ function updateStatusPanel() {
         if (key === 'scores') done = hasScores;
         if (key === 'teacher') done = teacherCount > 0;
         if (key === 'school') done = !!mySchool && mySchool !== '未选择';
-        if (key === 'analysis') done = TEACHER_STATS && Object.keys(TEACHER_STATS).length > 0;
+        if (key === 'analysis') done = typeof TEACHER_STATS !== 'undefined' && TEACHER_STATS && Object.keys(TEACHER_STATS).length > 0;
         item.classList.toggle('done', done);
     });
     updateStarterProgress(tasks);
@@ -395,6 +395,16 @@ function updateStatusPanel() {
     updateUploadWorkbenchStatus();
 }
 window.updateStatusPanel = updateStatusPanel;
+if (typeof document !== 'undefined') {
+    const _initStarterStatus = () => {
+        try { updateStatusPanel(); } catch (_) {}
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', _initStarterStatus, { once: true });
+    } else {
+        setTimeout(_initStarterStatus, 0);
+    }
+}
 
 
 function updateStarterProgress(tasks) {
